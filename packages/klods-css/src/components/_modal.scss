@@ -67,6 +67,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--klods-space-4);
+    // Never taller than the window: a long body scrolls instead, keeping the
+    // header, ✕ and actions in view
+    max-height: calc(100dvh - 2 * var(--klods-space-6));
   }
 
   .klods-modal__header {
@@ -134,6 +137,12 @@
   .klods-modal__body {
     color: var(--klods-color-muted);
     line-height: var(--klods-line-height);
+    min-height: 0;
+    overflow-y: auto;
+    // Scrolling clips whatever reaches outside it, so a little room keeps the
+    // focus rings of what's inside in view, without moving anything
+    padding: var(--klods-space-1);
+    margin: calc(-1 * var(--klods-space-1));
   }
 
   .klods-modal__actions {
