@@ -284,7 +284,10 @@ export function renderThemesSection(): KlodsNode {
         li(["No attribute — follows the visitor's operating system: light or dark."]),
         li([code("light"), " — clean, neutral light theme, whatever the system says."]),
         li([code("dark"), " — high-contrast dark theme, whatever the system says."]),
-        li([code("playful"), " — pink and round."]),
+        li([
+          code("playful"),
+          " — pink and round, in Comic Sans. Where there's no Comic Sans, it uses Comic Neue on Linux or Chalkboard on iPhones and iPads, if they're there.",
+        ]),
         li([code("brutalist"), " — black borders, hard shadows."]),
       ]),
       p("Roll your own by overriding any of the --klods-* tokens. No compile step required."),
