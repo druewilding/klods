@@ -117,3 +117,11 @@ test("a menu from a toolbar on the right stays inside the window", async ({ page
   await page.keyboard.press("Escape");
   await expect(menus).toHaveCount(0);
 });
+
+test("an input stack shows the focus around the whole frame", async ({ page }) => {
+  await page.goto("/klods/#input-stack", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  const preview = page.locator("#input-stack .docs-example__preview");
+  await preview.getByRole("textbox", { name: "Description" }).focus();
+  await expect(preview).toHaveScreenshot(["default", "input-stack-focused.png"]);
+});

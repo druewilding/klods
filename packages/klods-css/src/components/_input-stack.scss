@@ -1,0 +1,47 @@
+@layer klods.components {
+  // ── Input stack ───────────────────────────────────────────────────────
+  // Inputs, selects and textareas one above another in one frame, with a line
+  // between them. The frame shows the focus for all of them, like one input.
+  .klods-input-stack {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--klods-color-bg);
+    border: 1px solid var(--klods-color-border);
+    border-radius: var(--klods-radius-sm);
+    transition:
+      border-color var(--klods-transition),
+      box-shadow var(--klods-transition);
+  }
+
+  .klods-input-stack:hover {
+    border-color: var(--klods-color-muted);
+  }
+
+  // As a focused input looks
+  .klods-input-stack:focus-within {
+    border-color: var(--klods-color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--klods-color-accent) 20%, transparent);
+  }
+
+  // The frame has the border and the focus, so the controls in it don't
+  .klods-input-stack :is(.klods-input, .klods-select, .klods-textarea) {
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .klods-input-stack :is(.klods-input, .klods-select, .klods-textarea):not(:disabled) {
+    background: transparent;
+  }
+
+  // A line between each one and the one above. It stays the same color on
+  // hover and focus, since the frame shows those.
+  .klods-input-stack > :not(:first-child) {
+    border-top: 1px solid var(--klods-color-border);
+  }
+
+  .klods-input-stack :is(.klods-input, .klods-select, .klods-textarea):is(:hover, :focus) {
+    border-color: var(--klods-color-border);
+  }
+}
