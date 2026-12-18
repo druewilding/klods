@@ -112,17 +112,36 @@ npm test         # runs klods-js unit tests
 # Accessibility audit — axe-core on every docs example, all 4 themes (~1 min)
 cd apps/docs && CI=true npm run test:a11y
 
-# Visual regression — screenshot every example (all 4 themes)
-cd apps/docs && CI=true npm run test:visual
-
-# Visual regression — default theme only (fast, ~12s)
-cd apps/docs && CI=true npm run test:visual:pr
-
-# Update baseline snapshots after intentional visual changes
-cd apps/docs && CI=true npm run test:visual:update
 ```
 
 > Use `CI=true` locally to force a fresh preview server instead of reusing any running dev server.
+
+### Visual regression tests
+
+These take a screenshot of every docs example and compare it with the saved one in `apps/docs/tests/visual/snapshots`. Text is drawn a little differently on each system, so the tests always run in Linux, in [Playwright's Docker image](https://playwright.dev/docs/docker). That way your computer and GitHub make exactly the same pixels, and the screenshots show what Linux readers see, fonts included.
+
+You need Docker. On a Mac, [OrbStack](https://orbstack.dev) is quick and light:
+
+```sh
+brew install --cask orbstack
+```
+
+Open OrbStack once to finish setting it up, then check it works with `docker run --rm hello-world`. Docker Desktop works too.
+
+Then build the docs, and run the tests:
+
+```sh
+npm run build
+cd apps/docs
+
+npm run test:visual:pr       # the default theme (~20s)
+npm run test:visual          # all 4 themes
+npm run test:visual:update   # after a change you meant to make: save new screenshots
+```
+
+The first run downloads the image (about 2 GB). Its version always matches `@playwright/test`'s, so when Playwright is updated, the next run downloads the new one, and the screenshots may need saving again. When a test fails, `npx playwright show-report` shows each change, with the old and new screenshots side by side.
+
+Commit the new screenshots with your change. GitHub runs the same tests on every pull request (the default theme) and on `main` (all themes).
 
 ## License
 
