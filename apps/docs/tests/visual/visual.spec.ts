@@ -79,3 +79,41 @@ test("a right-click menu opens at the click, with its submenu beside it", async 
   await page.keyboard.press("Escape");
   await expect(menus).toHaveCount(0);
 });
+
+test("a toolbar button's ▾ opens its menu underneath", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 480 });
+  await page.goto("/klods/#toolbar-with-a-menu", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page
+    .locator("#toolbar-with-a-menu .docs-example__preview")
+    .getByRole("button", { name: "Pull options" })
+    .click();
+
+  const menus = page.locator(".klods-menu--floating");
+  await expect(menus).toHaveCount(1);
+  await expect(menus.getByRole("menuitem", { name: "Pull", exact: true })).toBeFocused();
+
+  await expect(page).toHaveScreenshot(["default", "toolbar-menu-open.png"]);
+
+  await page.keyboard.press("Escape");
+  await expect(menus).toHaveCount(0);
+});
+
+test("a menu from a toolbar on the right stays inside the window", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 480 });
+  await page.goto("/klods/#toolbar-on-the-right", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page
+    .locator("#toolbar-on-the-right .docs-example__preview")
+    .getByRole("button", { name: "Push options" })
+    .click();
+
+  const menus = page.locator(".klods-menu--floating");
+  await expect(menus).toHaveCount(1);
+  await expect(menus.getByRole("menuitem", { name: "Push", exact: true })).toBeFocused();
+
+  await expect(page).toHaveScreenshot(["default", "toolbar-on-the-right-menu-open.png"]);
+
+  await page.keyboard.press("Escape");
+  await expect(menus).toHaveCount(0);
+});

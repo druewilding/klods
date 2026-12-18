@@ -96,6 +96,11 @@ function place(menuEl: HTMLElement, x: number, y: number, altX = x, altY = y) {
   menuEl.style.top = `${Math.max(EDGE, Math.min(top, innerHeight - height - EDGE))}px`;
 }
 
+// An element's name for screen readers: its aria-label, or else its text. A
+// button with only an icon, like a toolbar's ▾, has just the aria-label.
+const nameOf = (node: Element | null | undefined) =>
+  (node?.getAttribute("aria-label") ?? node?.textContent)?.trim() || undefined;
+
 const entries = (menuEl: HTMLElement) => [
   ...menuEl.querySelectorAll<HTMLButtonElement>(":scope > .klods-menu__item:not(:disabled)"),
 ];
@@ -103,12 +108,13 @@ const entries = (menuEl: HTMLElement) => [
 /**
  * Opens a menu of `items`: at the click for a right-click (`contextmenu`), or
  * under the element that opened it for any other event, such as a button's
- * click, and above it if there's no room below. It stays inside the window,
- * and shows above everything else, open dialogs too. ↑ and ↓ move through the
- * items, and Escape or Tab closes it, as do a click outside it, clicking the
- * button that opened it again, scrolling the page, resizing the window or the
- * window losing focus. The focus then goes back to where it was. Only one menu
- * is open at a time.
+ * click, and above it if there's no room below. Without room to the right,
+ * it lines up with the element's right edge instead. It stays inside the
+ * window, and shows above everything else, open dialogs too. ↑ and ↓ move
+ * through the items, and Escape or Tab closes it, as do a click outside it,
+ * clicking the button that opened it again, scrolling the page, resizing the
+ * window or the window losing focus. The focus then goes back to where it
+ * was. Only one menu is open at a time.
  */
 export function showMenu(event: Event, items: MenuEntry[]): void {
   event.preventDefault();
@@ -126,6 +132,9 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   // goes in the dialog
   const clicked = origin ?? (event.target instanceof Element ? event.target : null);
   const host = clicked?.closest("dialog[open]") ?? document.body;
+  // The menu is named after the element that opened it, or the button that was
+  // right-clicked, like a toolbar button with a menu
+  const namedAfter = trigger ?? (origin?.matches("button") ? origin : null);
 
   // The open menus, the first one and then each submenu
   const panels: { el: HTMLElement; opener: HTMLButtonElement | null }[] = [];
@@ -143,7 +152,7 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   function openPanel(list: MenuEntry[], level: number, opener: HTMLButtonElement | null) {
     closeFrom(level);
     // Named after the item or button that opened it, for screen readers
-    const name = (opener?.querySelector(".klods-menu__label") ?? trigger)?.textContent?.trim() || undefined;
+    const name = nameOf(opener?.querySelector(".klods-menu__label") ?? namedAfter);
     const panel = menu(
       // A popover, so it shows in the top layer, above everything else
       { class: "klods-menu--floating", popover: "manual", "aria-label": name },
@@ -203,11 +212,12 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   }
 
   const root = openPanel(items, 0, null);
-  const { height } = root.getBoundingClientRect();
-  // Under the element that opened it, or where the right-click was
+  const { width, height } = root.getBoundingClientRect();
+  // Under the element that opened it, or where the right-click was. Without
+  // room to the right, its right edge lines up with the element's.
   if (trigger) {
     const rect = trigger.getBoundingClientRect();
-    place(root, rect.left, rect.bottom + BUTTON_GAP, rect.left, rect.top - height - BUTTON_GAP);
+    place(root, rect.left, rect.bottom + BUTTON_GAP, rect.right - width, rect.top - height - BUTTON_GAP);
     trigger.setAttribute("aria-expanded", "true");
   } else {
     const { clientX = 0, clientY = 0 } = event as MouseEvent;

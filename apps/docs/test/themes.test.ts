@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { compile } from "sass";
@@ -34,5 +34,26 @@ describe("playful theme", () => {
         true
       );
     }
+  });
+});
+
+describe("component tokens", () => {
+  // Every theme sets them all, so the light theme's rule has them all. The
+  // colors, like --klods-color-link and --klods-code-keyword, aren't one
+  // component's.
+  const rule = css.split("[data-theme=light] {")[1]?.split("}")[0] ?? "";
+  const tokens = [...rule.matchAll(/(--klods-[\w-]+):/g)]
+    .map((match) => match[1]!)
+    .filter((token) => !/^--klods-(color|code)-/.test(token));
+
+  it("are all listed on the Themes page", () => {
+    const themesPage = readFileSync(fileURLToPath(new URL("../src/pages/themes.ts", import.meta.url)), "utf8");
+    expect(tokens).toContain("--klods-toolbar-count-size");
+    expect(tokens.filter((token) => !themesPage.includes(`${token}:`))).toEqual([]);
+  });
+
+  it.each(["light", "dark", "playful", "brutalist"])("include the toolbar's, in the %s theme", (theme) => {
+    expect(themeToken(theme, "--klods-toolbar-count-size")).toBe("1rem");
+    expect(themeToken(theme, "--klods-toolbar-label-size")).toBe("0.6875rem");
   });
 });

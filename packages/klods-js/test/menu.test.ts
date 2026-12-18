@@ -227,4 +227,13 @@ describe("showMenu from a button", () => {
     expect(menuEl.style.top).toBe(`${window.innerHeight - 40 - 100 - 4}px`);
     expect(menuEl.style.left).toBe("10px");
   });
+
+  it("lines up with the button's right edge when there's no room to the right", () => {
+    const right = window.innerWidth - 20;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains("klods-menu") ? new DOMRect(0, 0, 200, 100) : new DOMRect(right - 30, 10, 30, 30);
+    });
+    actionsButton().click();
+    expect((open()[0] as HTMLElement).style.left).toBe(`${right - 200}px`);
+  });
 });

@@ -1,0 +1,79 @@
+@layer klods.components {
+  // ── Toolbar ───────────────────────────────────────────────────────────
+  // A row of icon buttons with short labels underneath, in groups with a line
+  // between them, like the top of a desktop app.
+  .klods-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--klods-space-2);
+  }
+
+  .klods-toolbar__group {
+    display: flex;
+    align-items: center;
+  }
+
+  .klods-toolbar__group + .klods-toolbar__group {
+    padding-left: var(--klods-space-2);
+    border-left: 1px solid var(--klods-color-border);
+  }
+
+  // A ghost button, with the label under the icon
+  .klods-button.klods-toolbar__button {
+    flex-direction: column;
+    gap: calc(var(--klods-space-1) / 2);
+    min-width: var(--klods-toolbar-button-min-width);
+    padding: var(--klods-space-1) var(--klods-space-2);
+    border-radius: var(--klods-radius-md);
+  }
+
+  .klods-toolbar__icon {
+    position: relative;
+    display: flex;
+  }
+
+  // A small number in the icon's top-right corner, like on an app's icon. It
+  // sticks out above and to the right by part of its size, so a bigger one
+  // moves out with it.
+  .klods-toolbar__count {
+    position: absolute;
+    top: calc(var(--klods-toolbar-count-size) * -0.375);
+    right: calc(var(--klods-toolbar-count-size) * -0.75);
+    min-width: var(--klods-toolbar-count-size);
+    height: var(--klods-toolbar-count-size);
+    padding-inline: var(--klods-space-1);
+    color: var(--klods-toolbar-count-fg);
+    background: var(--klods-toolbar-count-bg);
+    border-radius: var(--klods-radius-pill);
+    font-size: var(--klods-toolbar-count-font-size);
+    font-weight: 700;
+    line-height: var(--klods-toolbar-count-size);
+    text-align: center;
+  }
+
+  .klods-toolbar__label {
+    font-size: var(--klods-toolbar-label-size);
+    font-weight: 500;
+    line-height: var(--klods-line-height-tight);
+  }
+
+  // A button with a ▾ beside it, joined into one
+  .klods-toolbar__split {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .klods-toolbar__split > .klods-button.klods-toolbar__button {
+    padding-right: var(--klods-space-1);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .klods-button.klods-toolbar__more {
+    padding: 0 var(--klods-space-1);
+    color: var(--klods-color-muted);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+}
