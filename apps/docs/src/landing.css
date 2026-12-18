@@ -1,0 +1,205 @@
+/* The landing page's own styles. Everything else comes from klods. */
+
+.landing {
+  overflow-x: clip;
+}
+
+.landing .klods-content {
+  padding-block: var(--klods-space-8);
+}
+
+/* More room above each section's line, and below it, than klods gives */
+.landing .klods-section + .klods-section {
+  margin-block-start: var(--klods-space-8);
+  padding-block-start: var(--klods-space-8);
+}
+
+.landing h1,
+.landing h2,
+.landing .klods-lead {
+  margin: 0;
+}
+
+.landing h2 {
+  font-size: var(--klods-font-size-2xl);
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--klods-space-8);
+}
+
+/* A soft glow in the accent color behind the top of the page */
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--klods-space-8) * -2) calc(var(--klods-gutter) * -1) auto;
+  height: calc(var(--klods-space-8) * 9);
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in srgb, var(--klods-color-accent) 18%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.landing-hero__text,
+.landing-hero__text .klods-stack {
+  align-items: center;
+  text-align: center;
+}
+
+.landing-hero__text {
+  max-width: var(--klods-content-narrow);
+  margin-inline: auto;
+}
+
+.landing-hero__title {
+  font-size: clamp(var(--klods-font-size-3xl), 10vw, calc(var(--klods-font-size-3xl) * 2.2));
+  line-height: var(--klods-line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+.landing-hero__lead {
+  font-size: var(--klods-font-size-xl);
+}
+
+.landing-hero__actions {
+  justify-content: center;
+}
+
+.landing-hero__install {
+  margin: 0;
+  max-width: 100%;
+  font-size: var(--klods-font-size-sm);
+  user-select: all;
+}
+
+/* ── Demo ─────────────────────────────────────────────────────────────── */
+
+.landing-demo {
+  width: 100%;
+  max-width: calc(var(--klods-content-narrow) * 1.25);
+  margin-inline: auto;
+}
+
+.landing-demo__bar {
+  justify-content: space-between;
+}
+
+.landing-demo__bar p {
+  margin: 0;
+}
+
+/* Narrow enough on a phone for all five themes to fit on one line */
+@media (max-width: 30rem) {
+  .landing-demo__bar .klods-segmented__option {
+    padding-inline: var(--klods-space-2);
+  }
+}
+
+/* The demo can have its own theme, so it sets its own colors and font */
+.landing-demo__frame {
+  overflow: hidden;
+  color: var(--klods-color-fg);
+  background: var(--klods-color-bg);
+  border: 1px solid var(--klods-color-border);
+  border-radius: var(--klods-radius-lg);
+  box-shadow: var(--klods-shadow-lg);
+  font-family: var(--klods-font-sans);
+  text-align: start;
+}
+
+.landing-app .klods-toolbar {
+  padding: var(--klods-space-2) var(--klods-space-3);
+  background: var(--klods-color-surface);
+  border-bottom: 1px solid var(--klods-color-border);
+}
+
+.landing-app__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--klods-space-5);
+  padding: var(--klods-space-4);
+}
+
+@media (max-width: 48rem) {
+  .landing-app__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Three ways ───────────────────────────────────────────────────────── */
+
+.landing-three-ways {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--klods-space-7);
+  align-items: start;
+}
+
+@media (max-width: 48rem) {
+  .landing-three-ways {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-three-ways__code {
+  min-width: 0;
+}
+
+.landing-three-ways pre {
+  margin: 0;
+  font-size: var(--klods-font-size-sm);
+}
+
+/* Long lines scroll, rather than breaking in the middle of a class name */
+.landing-three-ways pre code {
+  white-space: pre;
+}
+
+.landing-three-ways__result p {
+  margin: 0 0 var(--klods-space-3);
+}
+
+/* ── Where it's used ──────────────────────────────────────────────────── */
+
+.landing-sites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-site {
+  height: 100%;
+}
+
+.landing-site p {
+  margin: 0;
+  color: var(--klods-color-muted);
+}
+
+/* ── Start building ───────────────────────────────────────────────────── */
+
+/* The same room above and below, even after the section rule above */
+.landing .landing-next {
+  padding: var(--klods-space-8) var(--klods-space-5);
+  text-align: center;
+  background: var(--klods-color-surface);
+  border: 1px solid var(--klods-color-border);
+  border-radius: var(--klods-radius-lg);
+}
+
+.landing-next .klods-stack {
+  align-items: center;
+}
+
+.landing-next p {
+  margin: 0;
+}

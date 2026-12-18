@@ -1,0 +1,19 @@
+/* Styles the landing page and the docs share */
+
+.site-logo {
+  font-size: var(--klods-font-size-xl);
+}
+
+/* The link to the page you're on */
+.klods-header nav [aria-current="page"] {
+  color: var(--klods-color-accent);
+}
+
+/* The logo and the links each stay on one line, even on a phone */
+.site-header__group {
+  flex-wrap: nowrap;
+}
+
+.site-footer {
+  text-align: center;
+}

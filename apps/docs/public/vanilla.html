@@ -8,6 +8,21 @@
     <link rel="stylesheet" href="https://unpkg.com/klods-css/dist/klods.min.css" />
     <script src="https://unpkg.com/klods-css/dist/klods.js"></script>
     <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+    <style>
+      /* The same header as the docs and the landing page */
+      .site-logo {
+        font-size: var(--klods-font-size-xl);
+      }
+      .klods-header nav [aria-current="page"] {
+        color: var(--klods-color-accent);
+      }
+      .site-header__group {
+        flex-wrap: nowrap;
+      }
+      .site-footer {
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
     <div class="klods-page klods-page--with-sidebar klods-page--sticky-header">
@@ -18,59 +33,68 @@
           aria-label="Toggle sidebar"
           onclick="klods.toggleSidebar(this)"
         ></button>
-        <div class="klods-fill">
-          <a href="./" class="klods-link klods-link--plain"><strong style="font-size: 1.25rem">klods</strong></a>
-          <span class="klods-badge">vanilla HTML</span>
+        <div class="klods-cluster klods-cluster--gap-2 site-header__group">
+          <a href="./" data-href="./" class="klods-link klods-link--plain"><strong class="site-logo">klods</strong></a>
+          <span class="klods-badge klods-hide-mobile">vanilla HTML</span>
         </div>
-        <a id="docs-link" href="./" class="klods-button klods-button--ghost">← Docs</a>
-        <div class="klods-fill klods-hide-tablet">
-          <span class="klods-push"></span>
-          <div class="klods-row klods-row--inline klods-row--gap-2">
-            <div class="klods-button-group" aria-label="Theme">
-              <button type="button" class="klods-button klods-button--ghost" data-theme-id="" aria-pressed="true">
-                System
-              </button>
-              <button type="button" class="klods-button klods-button--ghost" data-theme-id="light" aria-pressed="false">
-                Light
-              </button>
-              <button type="button" class="klods-button klods-button--ghost" data-theme-id="dark" aria-pressed="false">
-                Dark
-              </button>
-              <button
-                type="button"
-                class="klods-button klods-button--ghost"
-                data-theme-id="playful"
-                aria-pressed="false"
-              >
-                Playful
-              </button>
-              <button
-                type="button"
-                class="klods-button klods-button--ghost"
-                data-theme-id="brutalist"
-                aria-pressed="false"
-              >
-                Brutalist
-              </button>
-            </div>
+        <span class="klods-push"></span>
+        <nav aria-label="klods">
+          <div class="klods-cluster klods-cluster--gap-1 site-header__group">
+            <a href="./docs/" data-href="./docs/" class="klods-button klods-button--ghost">Docs</a>
+            <a href="./vanilla.html" class="klods-button klods-button--ghost klods-hide-mobile" aria-current="page">
+              Vanilla HTML
+            </a>
+            <a href="https://github.com/druewilding/klods" class="klods-button klods-button--ghost"
+              ><span>GitHub</span
+              ><span aria-hidden="true" class="klods-icon"
+                ><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 3h4v4M13 3L7 9"
+                  />
+                  <path
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 4H4a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1v-2"
+                  /></svg></span
+            ></a>
           </div>
-        </div>
+        </nav>
       </header>
 
       <aside class="klods-sidebar">
-        <nav aria-label="Page sections">
-          <ul class="klods-toc">
-            <li><a href="#get-started" class="klods-toc__link">Get started</a></li>
-            <li><a href="#buttons" class="klods-toc__link">Buttons</a></li>
-            <li><a href="#badges" class="klods-toc__link">Badges</a></li>
-            <li><a href="#alerts" class="klods-toc__link">Alerts</a></li>
-            <li><a href="#cards" class="klods-toc__link">Cards</a></li>
-            <li><a href="#nav" class="klods-toc__link">Nav</a></li>
-            <li><a href="#table" class="klods-toc__link">Table</a></li>
-            <li><a href="#box" class="klods-toc__link">Box</a></li>
-            <li><a href="#layout" class="klods-toc__link">Layout</a></li>
-          </ul>
-        </nav>
+        <div class="klods-stack klods-stack--gap-5">
+          <div class="klods-field">
+            <label class="klods-label" for="theme-select">Theme</label>
+            <div class="klods-select-wrapper">
+              <select id="theme-select" class="klods-select">
+                <option value="">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="playful">Playful</option>
+                <option value="brutalist">Brutalist</option>
+              </select>
+            </div>
+          </div>
+          <nav aria-label="Page sections">
+            <ul class="klods-toc">
+              <li><a href="#get-started" class="klods-toc__link">Get started</a></li>
+              <li><a href="#buttons" class="klods-toc__link">Buttons</a></li>
+              <li><a href="#badges" class="klods-toc__link">Badges</a></li>
+              <li><a href="#alerts" class="klods-toc__link">Alerts</a></li>
+              <li><a href="#cards" class="klods-toc__link">Cards</a></li>
+              <li><a href="#nav" class="klods-toc__link">Nav</a></li>
+              <li><a href="#table" class="klods-toc__link">Table</a></li>
+              <li><a href="#box" class="klods-toc__link">Box</a></li>
+              <li><a href="#layout" class="klods-toc__link">Layout</a></li>
+            </ul>
+          </nav>
+        </div>
       </aside>
 
       <main class="klods-content">
@@ -91,7 +115,7 @@
                 — no build step, no bundler, no framework required.
               </div>
               <div class="klods-alert klods-alert--info">
-                This is not an exhaustive demo — <a id="full-docs-link" href="./">see the full docs</a> for every
+                This is not an exhaustive demo — <a href="./docs/" data-href="./docs/">see the full docs</a> for every
                 component and option available.
               </div>
 
@@ -100,8 +124,8 @@
                 <p>
                   With no <code>data-theme</code>, klods follows the visitor's light or dark setting. To choose a theme,
                   add <code>data-theme="light"</code>, <code>"dark"</code>, <code>"playful"</code> or
-                  <code>"brutalist"</code> to the <code>&lt;html&gt;</code> tag. Pick one at the top of this page and
-                  the code below follows.
+                  <code>"brutalist"</code> to the <code>&lt;html&gt;</code> tag. Pick one in the sidebar, and the code
+                  below follows.
                 </p>
                 <p>A simple page structure with a collapsible sidebar on mobile looks like this:</p>
                 <pre><code id="get-started-code" class="language-xml">&lt;!doctype html&gt;
@@ -404,18 +428,13 @@
         </div>
       </main>
 
-      <footer class="klods-footer">
-        <span>
-          klods · MIT ·
-          <a href="https://github.com/druewilding/klods">github.com/druewilding/klods</a>
-        </span>
+      <footer class="klods-footer site-footer">
+        <span>Made by <a href="https://www.druewilding.com/">Drue Wilding</a></span>
       </footer>
     </div>
   </body>
   <script>
-    function docsHref(theme) {
-      return theme ? "./?theme=" + theme : "./";
-    }
+    const THEMES = ["", "light", "dark", "playful", "brutalist"];
 
     function applyTheme(themeId) {
       if (themeId) document.documentElement.setAttribute("data-theme", themeId);
@@ -424,16 +443,16 @@
       const active = document.documentElement.getAttribute("data-theme") ?? "";
 
       const qs = active ? "theme=" + active : "";
-      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
 
-      for (const btn of document.querySelectorAll("[data-theme-id]")) {
-        btn.setAttribute("aria-pressed", String((btn.dataset.themeId ?? "") === active));
+      const select = document.getElementById("theme-select");
+      if (select) select.value = active;
+
+      // Links to the site's other pages open them in the same theme. Each
+      // keeps its address without the theme in data-href.
+      for (const link of document.querySelectorAll("a[data-href]")) {
+        link.setAttribute("href", link.dataset.href + (qs ? "?" + qs : ""));
       }
-
-      const docsLink = document.getElementById("docs-link");
-      if (docsLink) docsLink.href = docsHref(active);
-      const fullDocsLink = document.getElementById("full-docs-link");
-      if (fullDocsLink) fullDocsLink.href = docsHref(active);
 
       updateStarter(active);
     }
@@ -454,13 +473,13 @@
     }
 
     // Restore from URL on load
-    const initialTheme = new URLSearchParams(location.search).get("theme") ?? "";
+    // A theme that isn't one of klods' is left out
+    const urlTheme = new URLSearchParams(location.search).get("theme") ?? "";
+    const initialTheme = THEMES.includes(urlTheme) ? urlTheme : "";
     applyTheme(initialTheme);
 
-    // Wire up theme buttons
-    for (const btn of document.querySelectorAll("[data-theme-id]")) {
-      btn.addEventListener("click", () => applyTheme(btn.dataset.themeId ?? ""));
-    }
+    // Wire up the theme select
+    document.getElementById("theme-select")?.addEventListener("change", (event) => applyTheme(event.target.value));
 
     // Syntax-highlight all <pre><code> blocks (guard against CDN load failure)
     if (typeof hljs !== "undefined") hljs.highlightAll();

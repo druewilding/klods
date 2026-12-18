@@ -12,7 +12,7 @@ for (const { name: theme, param } of THEMES) {
     // Three times the usual 30 seconds: each theme screenshots every example,
     // and on main all four themes run at once
     test.slow();
-    const url = param ? `/klods/?theme=${param}` : "/klods/";
+    const url = param ? `/klods/docs/?theme=${param}` : "/klods/docs/";
     await page.goto(url, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
 
@@ -46,7 +46,7 @@ for (const { name: theme, param } of THEMES) {
 // The examples above only show what's on the page, not an open modal
 test("a long modal scrolls its body, keeping its header and actions in view", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
-  await page.goto("/klods/#modal-long-content", { waitUntil: "networkidle" });
+  await page.goto("/klods/docs/#modal-long-content", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page.locator("#modal-long-content").getByRole("button", { name: "Read the terms" }).click();
 
@@ -61,7 +61,7 @@ test("a long modal scrolls its body, keeping its header and actions in view", as
 
 test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
-  await page.goto("/klods/#menu-right-click", { waitUntil: "networkidle" });
+  await page.goto("/klods/docs/#menu-right-click", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const area = page.locator("#menu-right-click .docs-example__preview .klods-box");
   await area.click({ button: "right", position: { x: 40, y: 10 } });
@@ -82,7 +82,7 @@ test("a right-click menu opens at the click, with its submenu beside it", async 
 
 test("a toolbar button's ▾ opens its menu underneath", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
-  await page.goto("/klods/#toolbar-with-a-menu", { waitUntil: "networkidle" });
+  await page.goto("/klods/docs/#toolbar-with-a-menu", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page
     .locator("#toolbar-with-a-menu .docs-example__preview")
@@ -101,7 +101,7 @@ test("a toolbar button's ▾ opens its menu underneath", async ({ page }) => {
 
 test("a menu from a toolbar on the right stays inside the window", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
-  await page.goto("/klods/#toolbar-on-the-right", { waitUntil: "networkidle" });
+  await page.goto("/klods/docs/#toolbar-on-the-right", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page
     .locator("#toolbar-on-the-right .docs-example__preview")
@@ -119,9 +119,35 @@ test("a menu from a toolbar on the right stays inside the window", async ({ page
 });
 
 test("an input stack shows the focus around the whole frame", async ({ page }) => {
-  await page.goto("/klods/#input-stack", { waitUntil: "networkidle" });
+  await page.goto("/klods/docs/#input-stack", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const preview = page.locator("#input-stack .docs-example__preview");
   await preview.getByRole("textbox", { name: "Description" }).focus();
   await expect(preview).toHaveScreenshot(["default", "input-stack-focused.png"]);
+});
+
+// The landing page's demo, in each theme its switch has
+for (const { name: theme } of THEMES) {
+  test(`the landing page's demo in the ${theme} theme`, async ({ page }) => {
+    await page.goto("/klods/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const demo = page.locator(".landing-demo");
+    const choice = theme === "default" ? "Light" : theme[0]!.toUpperCase() + theme.slice(1);
+    await demo.getByText(choice, { exact: true }).click();
+    await page.mouse.move(0, 0);
+    const frame = demo.locator(".landing-demo__frame");
+    // Onto a whole pixel, as for the examples above, so its screenshot doesn't
+    // depend on the height of what's above it
+    await frame.evaluate((el: HTMLElement) => {
+      el.style.marginTop = "";
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.marginTop = `${Math.ceil(top) - top}px`;
+    });
+    await expect(frame).toHaveScreenshot([theme, "landing-demo.png"]);
+  });
+}
+
+test("old links to the docs' sections go on to the docs", async ({ page }) => {
+  await page.goto("/klods/#themes-builder");
+  await expect(page).toHaveURL(/\/klods\/docs\/#themes-builder$/);
 });

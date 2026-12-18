@@ -18,4 +18,4 @@ npm install klods-css
 
 The playful theme uses Comic Neue, a free font that comes with klods-css, in `dist/fonts`. Browsers only download it when the playful theme is used. If you copy `klods.css` somewhere yourself, copy the `fonts` folder next to it too, or playful falls back to Comic Sans or the system's own font.
 
-See the [docs site](https://www.druewilding.com/klods/) for the full reference.
+See the [docs site](https://www.druewilding.com/klods/docs/) for the full reference.
