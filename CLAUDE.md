@@ -194,6 +194,15 @@ Releases are made when the user chooses, and published automatically:
 - Packages version independently — `klods-css` and `klods-js` have separate changelogs and semver
 - Commit messages must follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` etc.) for Release Please to detect changes
 
+## Keeping the roadmap up to date
+
+`ROADMAP.md` is public: the landing page links to it as "See what's planned". When a change adds, finishes or drops something it mentions, update the roadmap in the same branch:
+
+- Tick off (✅) what's done, and add new work to the phase it belongs to, or to a new phase
+- Keep **Next up** to what's really planned next, and move items out of it once they're done
+- Keep the **Now** line at the top in step with the latest released versions of klods-css, klods-js and klods-ruby
+- Keep the **Status** table at the bottom in step with the phases
+
 ## Key dependencies
 
 - `sass` — SCSS compiler for `klods-css`
