@@ -23,7 +23,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Toolbar",
     description:
-      "Icon buttons with a short label under each, in groups with a line between them. Give the toolbar an `aria-label`. ← and → move between its buttons.",
+      "Icon buttons with a short label under each, in groups with a line between them. Give the toolbar an `aria-label`. It's one stop for Tab, and ← and → move between its buttons.",
     render: () =>
       toolbar({ "aria-label": "Repository" }, [
         toolbarGroup(toolbarButton({ icon: folderIcon(), label: "Open", title: "Open a folder" })),

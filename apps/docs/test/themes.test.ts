@@ -38,16 +38,17 @@ describe("playful theme", () => {
 });
 
 describe("component tokens", () => {
-  const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
-  const palettes = read("../../../packages/klods-css/src/_palettes.scss");
-  const derived = palettes.split("@mixin derived-tokens {")[1]?.split("}")[0] ?? "";
-  // The colors, like --klods-color-link, aren't one component's
-  const tokens = [...derived.matchAll(/(--klods-[\w-]+):/g)]
+  // Every theme sets them all, so the light theme's rule has them all. The
+  // colors, like --klods-color-link and --klods-code-keyword, aren't one
+  // component's.
+  const rule = css.split("[data-theme=light] {")[1]?.split("}")[0] ?? "";
+  const tokens = [...rule.matchAll(/(--klods-[\w-]+):/g)]
     .map((match) => match[1]!)
-    .filter((token) => !token.startsWith("--klods-color-"));
+    .filter((token) => !/^--klods-(color|code)-/.test(token));
 
   it("are all listed on the Themes page", () => {
-    const themesPage = read("../src/pages/themes.ts");
+    const themesPage = readFileSync(fileURLToPath(new URL("../src/pages/themes.ts", import.meta.url)), "utf8");
+    expect(tokens).toContain("--klods-toolbar-count-size");
     expect(tokens.filter((token) => !themesPage.includes(`${token}:`))).toEqual([]);
   });
 

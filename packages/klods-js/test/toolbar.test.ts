@@ -104,3 +104,86 @@ describe("toolbar behavior", () => {
     expect(document.activeElement).toBe(more);
   });
 });
+
+describe("toolbar fixes", () => {
+  afterEach(() => {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    document.body.replaceChildren();
+  });
+
+  const items = [
+    { label: "Pull with rebase", run: () => {} },
+    { label: "Pull with a merge", run: () => {} },
+  ];
+  const openMenu = () => document.querySelector<HTMLElement>(".klods-menu--floating");
+  const keyOn = (target: Element, key: string) =>
+    target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
+  it("names the ▾'s menu after the ▾, for screen readers", () => {
+    pull({ menu: items }).render(document.body).querySelector<HTMLButtonElement>(".klods-toolbar__more")!.click();
+    expect(openMenu()!.getAttribute("aria-label")).toBe("Pull options");
+  });
+
+  it("names a right-clicked button's menu after the button", () => {
+    const split = pull({ menu: items }).render(document.body);
+    split.querySelector(".klods-toolbar__button")!.dispatchEvent(new MouseEvent("contextmenu", { cancelable: true }));
+    expect(openMenu()!.getAttribute("aria-label")).toBe("Pull");
+  });
+
+  it("runs your own key and right-click handlers, as well as its own", () => {
+    const onKeyDown = vi.fn();
+    const onContextMenu = vi.fn();
+    const bar = toolbar({ onKeyDown }, [pull({ label: "A", menu: items, onContextMenu }), pull({ label: "B" })]).render(
+      document.body
+    );
+    const [a, , b] = [...bar.querySelectorAll<HTMLButtonElement>("button")];
+    a!.focus();
+    keyOn(a!, "End");
+    expect(onKeyDown).toHaveBeenCalledOnce();
+    expect(document.activeElement).toBe(b);
+    a!.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+    expect(onContextMenu).toHaveBeenCalledOnce();
+    expect(openMenu()).not.toBeNull();
+  });
+
+  it("is one stop for Tab, at the first button that can be used", () => {
+    const html = toolbar([pull({ label: "A", disabled: true }), pull({ label: "B", menu: items })]).toString();
+    const tabindexes = [...html.matchAll(/<button [^>]*>/g)].map((tag) => tag[0].match(/tabindex="(-?\d)"/)?.[1]);
+    expect(tabindexes).toEqual(["-1", undefined, "-1"]);
+  });
+
+  it("moves the stop for Tab to the button you go to", () => {
+    const bar = toolbar([pull({ label: "A" }), pull({ label: "B" })]).render(document.body);
+    const [a, b] = [...bar.querySelectorAll<HTMLButtonElement>("button")];
+    a!.focus();
+    keyOn(a!, "ArrowRight");
+    expect(document.activeElement).toBe(b);
+    expect([a!.tabIndex, b!.tabIndex]).toEqual([-1, 0]);
+  });
+
+  it("swaps ← and → in a right-to-left page", () => {
+    const buttons = [pull({ label: "A" }), pull({ label: "B" }), pull({ label: "C" })];
+    const bar = toolbar({ style: "direction: rtl" }, buttons).render(document.body);
+    const [, b, c] = [...bar.querySelectorAll<HTMLButtonElement>("button")];
+    b!.focus();
+    keyOn(b!, "ArrowLeft");
+    expect(document.activeElement).toBe(c);
+  });
+
+  it("puts class, style and hidden on the wrapper when there's a menu", () => {
+    const html = pull({ menu: items, class: "x", style: "order: 2", hidden: true, title: "Pull" }).toString();
+    expect(html).toMatch(/^<div style="order:\s?2;?" hidden class="klods-toolbar__split x"><button /);
+    expect(html).toMatch(
+      /<button [^>]*title="Pull"[^>]*class="klods-button klods-button--ghost klods-toolbar__button">/
+    );
+  });
+
+  it("opens the ▾'s menu with ↓ at its first item, and with ↑ at its last", () => {
+    const more = pull({ menu: items }).render(document.body).querySelector<HTMLButtonElement>(".klods-toolbar__more")!;
+    keyOn(more, "ArrowDown");
+    expect(document.activeElement!.textContent).toBe("Pull with rebase");
+    keyOn(document.activeElement!, "Escape");
+    keyOn(more, "ArrowUp");
+    expect(document.activeElement!.textContent).toBe("Pull with a merge");
+  });
+});

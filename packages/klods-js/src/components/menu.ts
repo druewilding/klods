@@ -96,6 +96,11 @@ function place(menuEl: HTMLElement, x: number, y: number, altX = x, altY = y) {
   menuEl.style.top = `${Math.max(EDGE, Math.min(top, innerHeight - height - EDGE))}px`;
 }
 
+// An element's name for screen readers: its aria-label, or else its text. A
+// button with only an icon, like a toolbar's ▾, has just the aria-label.
+const nameOf = (node: Element | null | undefined) =>
+  (node?.getAttribute("aria-label") ?? node?.textContent)?.trim() || undefined;
+
 const entries = (menuEl: HTMLElement) => [
   ...menuEl.querySelectorAll<HTMLButtonElement>(":scope > .klods-menu__item:not(:disabled)"),
 ];
@@ -127,6 +132,9 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   // goes in the dialog
   const clicked = origin ?? (event.target instanceof Element ? event.target : null);
   const host = clicked?.closest("dialog[open]") ?? document.body;
+  // The menu is named after the element that opened it, or the button that was
+  // right-clicked, like a toolbar button with a menu
+  const namedAfter = trigger ?? (origin?.matches("button") ? origin : null);
 
   // The open menus, the first one and then each submenu
   const panels: { el: HTMLElement; opener: HTMLButtonElement | null }[] = [];
@@ -144,7 +152,7 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   function openPanel(list: MenuEntry[], level: number, opener: HTMLButtonElement | null) {
     closeFrom(level);
     // Named after the item or button that opened it, for screen readers
-    const name = (opener?.querySelector(".klods-menu__label") ?? trigger)?.textContent?.trim() || undefined;
+    const name = nameOf(opener?.querySelector(".klods-menu__label") ?? namedAfter);
     const panel = menu(
       // A popover, so it shows in the top layer, above everything else
       { class: "klods-menu--floating", popover: "manual", "aria-label": name },
