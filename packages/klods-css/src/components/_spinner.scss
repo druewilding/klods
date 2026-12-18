@@ -1,0 +1,33 @@
+@layer klods.components {
+  // ── Spinner ───────────────────────────────────────────────────────────
+  // A ring that turns while something is happening: "Saving…", "Loading…".
+  // It's drawn in currentColor and sized in em, so it takes the color and size
+  // of the text around it. With reduced motion it turns slowly instead of
+  // stopping, so it still shows that something is happening.
+  //
+  // The ring is decoration: put text beside it that says what's happening, or
+  // give it a label.
+  .klods-spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.9em;
+    height: 0.9em;
+    border: 0.125em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -0.1em;
+    animation: klods-spin 0.8s linear infinite;
+  }
+
+  @keyframes klods-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .klods-spinner {
+      animation-duration: 2.4s;
+    }
+  }
+}
