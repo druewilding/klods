@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { compile } from "sass";
@@ -12,10 +13,26 @@ function themeToken(theme: string, token: string): string | undefined {
 }
 
 describe("playful theme", () => {
-  // Linux has no Comic Sans, nor do iPhones and iPads
-  it("falls back to Comic Neue, then Chalkboard, before a plain font", () => {
+  it("uses Comic Neue, then Comic Sans or Chalkboard while it loads", () => {
     expect(themeToken("playful", "--klods-font-sans")).toBe(
-      '"Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", ui-rounded, system-ui, sans-serif'
+      '"Comic Neue", "Comic Sans MS", "Comic Sans", "Chalkboard SE", ui-rounded, system-ui, sans-serif'
     );
+  });
+
+  // Relative to klods.css, so it works from a CDN and from npm alike
+  it("ships Comic Neue in regular, bold and both in italic", () => {
+    const faces = css.match(/@font-face\s*{[^}]*}/g) ?? [];
+    const sources = faces.map((face) => face.match(/url\("([^"]+)"\)/)?.[1]);
+    expect(sources).toEqual([
+      "fonts/comic-neue-400.woff2",
+      "fonts/comic-neue-400-italic.woff2",
+      "fonts/comic-neue-700.woff2",
+      "fonts/comic-neue-700-italic.woff2",
+    ]);
+    for (const source of sources) {
+      expect(existsSync(fileURLToPath(new URL(`../../../packages/klods-css/src/${source}`, import.meta.url)))).toBe(
+        true
+      );
+    }
   });
 });

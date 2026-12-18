@@ -10,6 +10,23 @@
 
 @use "palettes" as *;
 
+// Comic Neue, for the playful theme. It comes with klods, in fonts/ next to
+// this file and to klods.css, so playful looks the same on every system.
+// Browsers only download a file once some text uses it, so other themes
+// cost nothing. Comic Neue is free, under the SIL Open Font License
+// (fonts/comic-neue-OFL.txt).
+@each $weight in (400, 700) {
+  @each $style, $suffix in (normal: "", italic: "-italic") {
+    @font-face {
+      font-family: "Comic Neue";
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src: url("fonts/comic-neue-#{$weight}#{$suffix}.woff2") format("woff2");
+    }
+  }
+}
+
 @layer klods.themes {
   // Screen only, so pages still print in light colors
   @media screen and (prefers-color-scheme: dark) {
@@ -51,9 +68,9 @@
     --klods-radius-sm: 8px;
     --klods-radius-md: 16px;
     --klods-radius-lg: 28px;
-    // Comic Sans comes with Windows and macOS. Linux often has Comic Neue, a
-    // free font drawn after it, and iPhones and iPads have Chalkboard instead
-    --klods-font-sans: "Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
+    // Comic Neue comes with klods (see the top of this file). The others
+    // are there while it loads, or if it can't
+    --klods-font-sans: "Comic Neue", "Comic Sans MS", "Comic Sans", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
 
     --klods-code-bg: #ffeef8;
     --klods-code-fg: #2a1a3a;
