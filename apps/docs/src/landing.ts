@@ -331,6 +331,30 @@ function hero(): KlodsNode {
   ]);
 }
 
+function openSource(): KlodsNode {
+  return section({ "aria-labelledby": "open-source", class: "landing-section" }, [
+    stack({ gap: 4 }, [
+      stack({ gap: 2 }, [
+        h2({ id: "open-source" }, "Free and open source"),
+        lead(
+          "klods is free to use in anything you make, under the MIT license. It's built in the open on GitHub, and contributions are welcome: bug reports, ideas and pull requests."
+        ),
+      ]),
+      cluster({ gap: 2 }, [
+        ghostLink({ href: `${GITHUB}/issues` }, [
+          span("Report a bug or suggest an idea"),
+          externalLinkIcon({ size: "small" }),
+        ]),
+        ghostLink({ href: `${GITHUB}/blob/main/ROADMAP.md` }, [
+          span("See what's planned"),
+          externalLinkIcon({ size: "small" }),
+        ]),
+        ghostLink({ href: `${GITHUB}/blob/main/LICENSE` }, [span("MIT license"), externalLinkIcon({ size: "small" })]),
+      ]),
+    ]),
+  ]);
+}
+
 function nextSteps(): KlodsNode {
   return section({ "aria-labelledby": "next-steps", class: "landing-section landing-next" }, [
     stack({ gap: 4 }, [
@@ -348,7 +372,7 @@ function nextSteps(): KlodsNode {
 export function landing(): KlodsNode {
   return page({ stickyHeader: true, class: "landing" }, [
     siteHeader({ root: "./" }),
-    content([hero(), features(), threeWays(), usedIn(), nextSteps()]),
+    content([hero(), features(), threeWays(), usedIn(), openSource(), nextSteps()]),
     siteFooter(),
   ]);
 }
