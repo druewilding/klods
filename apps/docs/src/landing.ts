@@ -318,10 +318,7 @@ function hero(): KlodsNode {
       stack({ gap: 3 }, [
         badge({ variant: "accent", class: "landing-hero__kicker" }, "Klods is Danish for brick"),
         h1({ id: "hero-title", class: "landing-hero__title" }, "Build with bricks"),
-        lead(
-          { class: "landing-hero__lead" },
-          "Tiny, opinionated, fully themeable HTML/CSS/JS pieces that snap together like lego."
-        ),
+        lead({ class: "landing-hero__lead" }, "Tiny, themeable pieces that snap together like lego."),
       ]),
       cluster({ class: "landing-hero__actions" }, [
         a({ href: "./docs/", class: "klods-button klods-button--primary" }, "Read the docs"),

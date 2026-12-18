@@ -1,6 +1,6 @@
 # klods
 
-> Tiny, opinionated, fully themeable HTML/CSS/JS pieces that snap together like lego.
+> Tiny, themeable pieces that snap together like lego.
 
 <img src="apps/docs/public/klods-icon.svg" width="24" height="24" alt="klods logo" />
 
