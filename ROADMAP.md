@@ -2,6 +2,8 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
+**Now:** klods-css **v2.2**, klods-js **v4.2** and klods-ruby **v1.9**, with the app pieces from Phase 9 waiting for the next release. See [Next up](#next-up) for what's planned.
+
 ## Phase 0 — v0 → v1.0 (done ✅)
 
 Monorepo, `klods-css` with layout / utilities / first components, `klods-js` TS builders, self-generating docs, 6 passing tests, three working themes (`dark`, `playful`, `brutalist`). Shipped as **v1.0.0** with the GitHub repo (`druewilding/klods`), Actions CI, Changesets, and npm publishing all set up from day one.
@@ -13,8 +15,8 @@ Monorepo, `klods-css` with layout / utilities / first components, `klods-js` TS 
 1. ✅ **Plain-HTML demo page** in the docs (`/vanilla.html`) — no-JS path using only BEM classes.
 2. ✅ **Git repo** initialized and pushed to `druewilding/klods`.
 3. ✅ **GitHub Actions CI** — lint + format check + test + build on every PR (`ci.yml`).
-4. ✅ **Release Please** for independent automated versioning of `klods-css` and `klods-js` (`release.yml`).
-5. ✅ **Published to npm** — `klods-css` and `klods-js` live; now at **klods-css v1.12** / **klods-js v2.0**.
+4. ✅ **Release Please** for independent versioning of `klods-css` and `klods-js`. It runs when started by hand (`release-please.yml`), and each release is published from `release.yml`.
+5. ✅ **Published to npm** — `klods-css` and `klods-js` live; now at **klods-css v2.2** / **klods-js v4.2**.
 6. ✅ **Deploy docs** to GitHub Pages from `apps/docs/dist` via Actions (`docs.yml`).
 7. ✅ **README polish** — screenshot, one-liner installer, the "lego" pitch.
 
@@ -71,7 +73,7 @@ Shipped across **klods-js v1.9 / klods-css v1.10–v1.12**.
 
 A focused DX pass on the TypeScript builders. **Breaking change** — hence the v2 bump.
 
-1. ✅ **Optional props arg** — every builder and `el()` accepts `(children)` directly, so `cardTitle("Install")` replaces `cardTitle("Install")`. Detected at runtime via plain-prototype check, so class instances (`Date`, `URL`, …) still pass through as children.
+1. ✅ **Optional props arg** — every builder and `el()` accepts `(children)` directly, so `cardTitle("Install")` replaces `cardTitle({}, "Install")`. Detected at runtime via plain-prototype check, so class instances (`Date`, `URL`, …) still pass through as children.
 2. ✅ **HTML tag shortcuts** — new `html.ts` module exports tag-named builders (`code`, `pre`, `p`, `span`, `ul`, `li`, `strong`, `h1`–`h6`, …) so `code("npm i klods-js")` replaces `el("code", "npm i klods-js")`. Names that collide with klods components (`nav`, `button`, `form`, `header`, `footer`, `section`, `table`, …) are intentionally not re-exported — use the BEM component or `el("nav", …)` for the unstyled native element.
 3. ✅ **Void-tag safety** — `KlodsNode` constructor strips children for void tags (`img`, `br`, `hr`, `input`, …) so `.render()` and `.toString()` stay in sync.
 4. ✅ **Docs sweep** — every example in `apps/docs` rewritten to use the new shapes; the docs are the proof-of-style.
@@ -97,7 +99,7 @@ Native-first; smallest possible JS.
 
 1. ✅ **Table** — `klods-table` component with docs examples.
 2. ✅ **List** — `list`, `listItem` with leading / trailing slot conventions and `href` support for full-row navigation links.
-3. ✅ **Built-in icons** — `packages/klods-js/src/icons.ts` with 19 builders (`checkCircleIcon`, `chevDownIcon`, `chevLeftIcon`, `chevRightIcon`, `chevUpIcon`, `closeIcon`, `copyIcon`, `dangerCircleIcon`, `editIcon`, `externalLinkIcon`, `eyeIcon`, `eyeOffIcon`, `infoCircleIcon`, `menuIcon`, `plusIcon`, `searchIcon`, `trashIcon`, `userIcon`, `warningIcon`). All use `makeIcon` factory; inherit color via `currentColor`; three sizes (small / medium / large); optional accessible label. New Icons section in docs.
+3. ✅ **Built-in icons** — `packages/klods-js/src/icons.ts`, which started with 19 builders (`checkCircleIcon`, `chevDownIcon`, `chevLeftIcon`, `chevRightIcon`, `chevUpIcon`, `closeIcon`, `copyIcon`, `dangerCircleIcon`, `editIcon`, `externalLinkIcon`, `eyeIcon`, `eyeOffIcon`, `infoCircleIcon`, `menuIcon`, `plusIcon`, `searchIcon`, `trashIcon`, `userIcon`, `warningIcon`) and now has 25 (see Phase 9). All use `makeIcon` factory; inherit color via `currentColor`; three sizes (small / medium / large); optional accessible label. New Icons section in docs.
 4. ✅ **Description list** — `dl`, `dt`, `dd`.
 5. ✅ **Avatar** — image with fallback initials, sizes.
 6. ✅ **Code helpers** — `inlineCode` (`.klods-code`), `codeBlock` (`.klods-pre`), `kbd` (`.klods-kbd`), `samp` (`.klods-samp`), `varEl` (`.klods-var`).
@@ -113,11 +115,11 @@ A Ruby gem that provides the same builder API as `klods-js` — same component n
 All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript. Same three call shapes. Every builder returns a `Klods::Node`; in Rails the Railtie automatically makes all builders available in every ERB view and treats `Klods::Node` as HTML-safe with no extra work from the developer.
 
 1. ✅ All components ported: card, button, badge, alert, list, breadcrumbs, tabs, form (field/input/select/checkbox/radio/radio_group/switch_input), modal, tooltip, toast, avatar, nav, table, details, dl, code helpers, box, prose, layout (page/header/sidebar/content/footer/stack/cluster/row/grid/center/spread), utilities (push/fill), sidebar_toggle, toc, icons (all 19)
-2. ✅ RSpec coverage — 161 examples, 0 failures
+2. ✅ RSpec coverage — 231 examples
 3. ✅ Railtie — prepends `RailsSafety` onto `Klods::Node` so `to_s` returns `html_safe`; includes `Klods::Builders` into `ActionView` so all builders are available in ERB with no imports
 4. ✅ StandardRB enforced in CI
 5. ✅ Release Please automation — `feat:`/`fix:` commits open a Release PR that publishes to RubyGems on merge
-6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.0.0**
+6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.9.0**
 7. ✅ `rails-server-template` — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) smoke-tests the Railtie in a real Rails 7 app with page layout, sidebar, TOC, and API endpoint
 8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behavior exactly.
 9. ✅ **Auto-generated Ruby tabs** — every component example in the klods docs site shows a Ruby pane auto-translated from the TypeScript source via `ruby-gen.ts`.
@@ -150,23 +152,62 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 3. **Rails example app** — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) already smoke-tests klods-ruby in a real Rails 8 app (page layout, sidebar, TOC, API endpoint). The original `examples/rails-todo` plan is superseded by this; a more feature-complete standalone demo may follow.
 4. **Express / HTML example app** — [`druewilding/express-server-template`](https://github.com/druewilding/express-server-template) demonstrates `klods-js` used server-side via `.toString()`. Supersedes the original `examples/express-ssr` plan.
 5. **CodeSandbox templates** linked from the docs.
-6. **Pre-rendered docs** ✅ — `vite-plugin-ssg.ts` builds `src/ssg.ts` as a Node CJS bundle after the browser build, calls `shell().toString()`, and injects the result into `dist/index.html`. The JS still runs on load and re-renders interactively; the pre-rendered markup gives immediate first paint and crawlable content. Uses the klods-native `.toString()` SSR path — no extra dependencies.
+6. **Pre-rendered docs** ✅ — `vite-plugin-ssg.ts` builds `src/ssg.ts` as a Node CJS bundle after the browser build, renders the landing page and the docs with `.toString()`, and injects each into its HTML file (`dist/index.html` and `dist/docs/index.html`). The JS still runs on load and re-renders interactively; the pre-rendered markup gives immediate first paint and crawlable content. Uses the klods-native `.toString()` SSR path — no extra dependencies.
 
 ---
 
 ## Phase 7 — Quality & longevity
 
-1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme; commits 392 baseline PNGs; PRs test default theme only (~12s); push to main tests all 4 themes (~12s with 4 parallel workers). Path-filtered to `packages/klods-css/**` and `packages/klods-js/**` changes. External images stubbed so screenshots are fully deterministic.
+1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, a long dialog and the landing page's demo; 509 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
 2. ✅ **a11y audit** — axe-core (via `@axe-core/playwright`) on every docs example in all 4 themes, always runs on every PR/push (~1.1m with 4 parallel workers). Real violations fixed: semantic color contrast tokens (`--klods-color-success-fg`, `--klods-color-danger-fg`, `--klods-color-warning-fg`, `--klods-color-info-fg`) added across all themes; link `color` tied to `--klods-color-link` token so theme overrides take effect.
 3. **Bundle-size budget** — fail CI if `klods-css` > 25 kB min or `klods-js` ESM > 15 kB min.
 4. **Type tests** — `tsd` or `expect-type` to verify the public API never silently changes.
-5. **Migration & contribution guides** in the repo.
+5. **Migration & contribution guides** in the repo. The landing page now invites contributions, so a `CONTRIBUTING.md` is the most useful of these.
+
+---
+
+## Phase 9 — App pieces, from Graft (done ✅, waiting for a release)
+
+Everything [Graft](https://www.druewilding.com/graft/), a desktop git client, needed that a web page doesn't: built in Graft first, then moved into klods so any app can use it.
+
+1. ✅ **Disabled buttons** — dimmed and `cursor: not-allowed`, as disabled inputs are, including a dialog's ✕.
+2. ✅ **Textarea rows** — a textarea with `rows` is that tall; the minimum height only applies without it.
+3. ✅ **Dialog backdrop** — `--klods-modal-backdrop` and `--klods-modal-backdrop-blur` tokens.
+4. ✅ **Long dialogs** — the body scrolls, keeping the header and ✕ in view (`--klods-modal-max-height`).
+5. ✅ **Spinner** — `spinner()`, a ring in `currentColor` that turns slower with reduced motion.
+6. ✅ **Icons** — `branchIcon`, `branchPlusIcon`, `fetchIcon`, `folderIcon`, `downloadIcon` and `uploadIcon`, on the same 16 × 16 grid.
+7. ✅ **Menu** — `menu`, `menuItem` (shortcut, disabled, submenu) and `menuSeparator`, plus `showMenu(event, items)` for right-click and dropdown menus: kept inside the window, with submenus and full keyboard support.
+8. ✅ **Toolbar** — `toolbar`, `toolbarGroup` and `toolbarButton`: icons with short labels, counts with 99+, and a ▾ menu that right-clicking also opens. One stop for Tab, with ← and → between buttons.
+9. ✅ **Input stack** — `inputStack`: inputs one above another in one frame, with one focus ring, like a commit's subject and description.
+10. ✅ **Status bar** — `statusBar` and `statusBarItem`: a strip along the bottom, with text that ends in an ellipsis, icons or a spinner, and items that can be buttons.
+
+Along the way: the playful theme ships Comic Neue, so it looks the same everywhere, and the docs use US spelling throughout.
+
+---
+
+## Phase 10 — Docs site (done ✅)
+
+1. ✅ **Landing page** at [druewilding.com/klods](https://www.druewilding.com/klods/) — what klods is, a live demo app made of klods pieces with its own theme switch, three ways to build, where klods is used, and how to contribute.
+2. ✅ **Docs at `/klods/docs/`** — links to the old address, like `/klods/#toolbar`, go on to the same section.
+3. ✅ **One header and footer** on the landing page, the docs and the vanilla HTML demo, with the theme switch in the sidebar, where it also works on phones.
+
+---
+
+## Next up
+
+1. **klods-ruby catches up** — the Phase 9 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
+2. **Release** klods-css, klods-js and klods-ruby.
+3. **Graft uses the latest klods** — its own menu, toolbar, spinner, icons, commit box and status bar give way to klods'.
+4. **Maybe later:**
+   - Closable document tabs, like Graft's tab per repository
+   - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
+5. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 
 ---
 
 ## Phase 8 — v2.0 and beyond
 
-`klods-js` is already at **v2.0** (the builder-ergonomics rewrite); `klods-css` is at **v1.12** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
+`klods-js` is at **v4.2**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.2** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
 
 ### Speculative / post-stable
 
@@ -181,27 +222,28 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 
 The lowest-risk, highest-leverage path from here:
 
-1. **Phase 3 (interactive)** → unlocks dialogs / toasts / tabs that every app needs.
-2. **Phase 7 hooks (CI, bundle budget, a11y)** alongside, so each release stays honest.
-3. **Phase 4 + 5** in parallel as time allows.
-4. **Phase 6** once the API has settled.
-5. **Stability sweep** — declare APIs, classes and tokens stable.
+1. **[Next up](#next-up)** → klods-ruby catches up, then a release, then Graft moves onto it.
+2. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
+3. **Phase 6 leftovers** once the API has settled.
+4. **Stability sweep** — declare APIs, classes and tokens stable.
 
 ## Status
 
-| Phase                   | Status                                                                                                                  |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 0                       | ✅ done                                                                                                                 |
-| 1                       | ✅ done                                                                                                                 |
-| Post-Phase-1            | ✅ done (v1.1–v1.10)                                                                                                    |
-| 2 (forms)               | ✅ done                                                                                                                 |
-| 2b (responsive)         | ✅ done                                                                                                                 |
-| 2c (builder ergonomics) | ✅ done (klods-js v2.0)                                                                                                 |
-| 3 (interactive)         | ✅ done (modal, tabs, toast, tooltip, details)                                                                          |
-| 4 (data)                | ✅ done                                                                                                                 |
-| 4b (klods-ruby)         | ✅ done (v1.0.0, druewilding/klods-ruby)                                                                                |
-| 4c (button as link)     | ✅ done (CSS-only; documented `a.klods-button` pattern)                                                                 |
-| 5 (theming)             | ✅ done (theme builder, scoped tokens, reduced motion, print, density)                                                  |
-| 6                       | partial — rails-server-template & express-server-template exist; CDN docs, CodeSandbox, pre-rendered docs still to come |
-| 7                       | partial — visual regression (✅) and a11y audit (✅) done; bundle budget, type tests, guides still to do                |
-| 8 (stability)           | ongoing                                                                                                                 |
+| Phase                   | Status                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0                       | ✅ done                                                                                                               |
+| 1                       | ✅ done                                                                                                               |
+| Post-Phase-1            | ✅ done (v1.1–v1.10)                                                                                                  |
+| 2 (forms)               | ✅ done                                                                                                               |
+| 2b (responsive)         | ✅ done                                                                                                               |
+| 2c (builder ergonomics) | ✅ done (klods-js v2.0)                                                                                               |
+| 3 (interactive)         | ✅ done (modal, tabs, toast, tooltip, details)                                                                        |
+| 4 (data)                | ✅ done                                                                                                               |
+| 4b (klods-ruby)         | ✅ done (v1.0.0, druewilding/klods-ruby)                                                                              |
+| 4c (button as link)     | ✅ done (CSS-only; documented `a.klods-button` pattern)                                                               |
+| 5 (theming)             | ✅ done (theme builder, scoped tokens, reduced motion, print, density)                                                |
+| 6                       | partial — rails-server-template, express-server-template and pre-rendered docs done; CDN docs and CodeSandbox to come |
+| 7                       | partial — visual regression (✅) and a11y audit (✅) done; bundle budget, type tests, guides still to do              |
+| 8 (stability)           | ongoing                                                                                                               |
+| 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons); waiting for a release                               |
+| 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
