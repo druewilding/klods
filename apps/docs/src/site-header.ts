@@ -1,6 +1,6 @@
 // The header at the top of the landing page and the docs
 import type { KlodsAttrs, KlodsNode } from "klods-js";
-import { a, cluster, el, header, link, mergeClasses, push, span, strong } from "klods-js";
+import { a, cluster, el, externalLinkIcon, header, link, mergeClasses, push, span, strong } from "klods-js";
 
 declare const __KLODS_VERSION__: string;
 
@@ -35,7 +35,7 @@ export function siteHeader({ root, current, theme, leading }: SiteHeaderProps): 
       cluster({ gap: 1, class: "site-header__group" }, [
         ghostLink({ href: `${root}docs/`, "aria-current": current === "docs" ? "page" : undefined }, "Docs"),
         ghostLink({ id: "vanilla-link", href: vanillaHref(root, theme), class: "klods-hide-mobile" }, "Vanilla HTML"),
-        ghostLink({ href: GITHUB }, "GitHub"),
+        ghostLink({ href: GITHUB }, [span("GitHub"), externalLinkIcon({ size: "small" })]),
       ]),
     ]),
   ]);
