@@ -192,13 +192,15 @@ function threeWays(): KlodsNode {
     stack({ gap: 5 }, [
       stack({ gap: 2 }, [
         h2({ id: "three-ways" }, "Three ways to build"),
-        lead("Write the class names in plain HTML, or let the builders write them for you, in TypeScript or Ruby."),
+        lead(
+          "Let the builders write the class names for you, in TypeScript or Ruby, or write them yourself in plain HTML."
+        ),
       ]),
       div({ class: "landing-three-ways" }, [
         tabs({ class: "landing-three-ways__code" }, [
-          tabPanel({ label: "HTML" }, highlight(HTML_SOURCE, "xml")),
           tabPanel({ label: "TypeScript" }, highlight(TS_SOURCE, "typescript")),
           tabPanel({ label: "Ruby" }, highlight(RUBY_SOURCE, "ruby")),
+          tabPanel({ label: "HTML" }, highlight(HTML_SOURCE, "xml")),
         ]),
         div({ class: "landing-three-ways__result" }, [
           p({ class: "klods-muted" }, "All three make this:"),
@@ -226,7 +228,7 @@ const FEATURES = [
   },
   {
     title: "Your CSS wins",
-    text: "klods keeps its styles in cascade layers, so your own CSS wins without !important.",
+    text: ["klods keeps its styles in cascade layers, so your own CSS wins without ", code("!important"), "."],
   },
   {
     title: "Tested in every theme",
