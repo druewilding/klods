@@ -19,6 +19,20 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
+    title: "Disabled button",
+    description:
+      "A disabled button is dimmed and doesn't react to the pointer. For a link, which can't be disabled, pass aria-disabled instead.",
+    render: () =>
+      cluster([
+        button({ disabled: true }, "Default"),
+        button({ variant: "primary", disabled: true }, "Primary"),
+        button({ variant: "danger", disabled: true }, "Danger"),
+        button({ variant: "ghost", disabled: true }, "Ghost"),
+        button({ href: "#", "aria-disabled": "true" }, "Link"),
+      ]),
+  }),
+
+  example({
     title: "Button as link",
     description:
       "Pass href and the builder renders an <a> instead of a <button> — same classes, valid HTML. All variants and extra attributes still work.",

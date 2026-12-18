@@ -119,6 +119,14 @@
       outline: 2px solid var(--klods-color-accent);
       outline-offset: 2px;
     }
+
+    // Dimmed, as a disabled button is, for a dialog that can't be closed yet
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: transparent;
+      color: var(--klods-color-muted);
+    }
   }
 
   .klods-modal__body {

@@ -53,4 +53,22 @@ export const examples: KlodsNode[] = [
         ),
       ]),
   }),
+
+  example({
+    title: "Modal — can't be closed yet",
+    description:
+      "Disable the × while the modal mustn't close, such as while something is saving, and it's dimmed. Escape closes a `<dialog>` on its own, so `onCancel` stops that too.",
+    render: () =>
+      div([
+        modalTrigger("Save changes"),
+        modal(
+          { onCancel: (event: Event) => event.preventDefault() },
+          modalPanel([
+            modalHeader([modalTitle("Saving…"), modalClose({ disabled: true })]),
+            modalBody("Your changes are being saved. The × comes back when they're done."),
+            modalActions(modalDismiss({ variant: "primary" }, "Done")),
+          ])
+        ),
+      ]),
+  }),
 ];
