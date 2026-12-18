@@ -13,6 +13,7 @@ version=$(node -p "require('@playwright/test/package.json').version")
 # The whole repository, as npm workspaces keep node_modules at the top
 exec docker run --rm --init --ipc=host \
   --volume "$PWD/../..:/klods" \
+  --volume "$PWD/tests/visual/fonts.conf:/etc/fonts/local.conf:ro" \
   --workdir /klods/apps/docs \
   --env NPM_CONFIG_UPDATE_NOTIFIER=false \
   "mcr.microsoft.com/playwright:v$version-noble" \
