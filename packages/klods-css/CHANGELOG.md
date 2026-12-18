@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.3.0](https://github.com/druewilding/klods/compare/klods-css-v2.2.1...klods-css-v2.3.0) (2026-12-18)
+
+
+### Features
+
+* Add a landing page, and move the docs to /klods/docs/ ([#192](https://github.com/druewilding/klods/issues/192)) ([6da1b2e](https://github.com/druewilding/klods/commit/6da1b2e894ae076509197b6814a116ebd43075e7))
+* Add a menu, for right-click and dropdown menus ([#185](https://github.com/druewilding/klods/issues/185)) ([591e287](https://github.com/druewilding/klods/commit/591e2871f42a588a7c972581f35acda1b6992b36))
+* Add a spinner ([#182](https://github.com/druewilding/klods/issues/182)) ([c891b28](https://github.com/druewilding/klods/commit/c891b285d35fdccc60cd9e9f1da7fddb38bd1d13))
+* Add a status bar ([#191](https://github.com/druewilding/klods/issues/191)) ([0003dce](https://github.com/druewilding/klods/commit/0003dce02a3c6bb07203d65343bfb591f98ca739))
+* Add a toolbar: icon buttons with labels, counts and menus ([#188](https://github.com/druewilding/klods/issues/188)) ([11b5cd4](https://github.com/druewilding/klods/commit/11b5cd43e997104ed73114abddb4c49043655776))
+* Add an input stack: inputs one above another in one frame ([#190](https://github.com/druewilding/klods/issues/190)) ([de397ed](https://github.com/druewilding/klods/commit/de397ed07ed3cf044315b44026ff484519a6bd3c))
+* Add tokens for the dialog backdrop's shade and blur ([#175](https://github.com/druewilding/klods/issues/175)) ([246a8fa](https://github.com/druewilding/klods/commit/246a8fa100a5c15a478d28229c69e7692231b09a))
+* Scroll a long dialog's body, keeping its header in view ([#176](https://github.com/druewilding/klods/issues/176)) ([725b603](https://github.com/druewilding/klods/commit/725b6032f2189d0aa71fc48813e81b797f4a50b1))
+* Ship Comic Neue with the playful theme, so it looks the same everywhere ([#180](https://github.com/druewilding/klods/issues/180)) ([71b13d5](https://github.com/druewilding/klods/commit/71b13d5620c69ef8352ac4a0ef01878a58b63005))
+
+
+### Bug Fixes
+
+* Dim disabled buttons, as disabled inputs are ([#169](https://github.com/druewilding/klods/issues/169)) ([d9077c3](https://github.com/druewilding/klods/commit/d9077c3c0adddf82e001d000e65747fcf9377e97))
+* Fall back to Comic Neue or Chalkboard in the playful theme, where there's no Comic Sans ([#179](https://github.com/druewilding/klods/issues/179)) ([2c63cb5](https://github.com/druewilding/klods/commit/2c63cb5801a6258d36844a9897588c30a003f7cf))
+* Let a textarea's rows decide its height ([#170](https://github.com/druewilding/klods/issues/170)) ([1eb5808](https://github.com/druewilding/klods/commit/1eb580844f6d834bae2ac29d39af0030be0b38a0))
+
 ## [2.2.1](https://github.com/druewilding/klods/compare/klods-css-v2.2.0...klods-css-v2.2.1) (2026-11-21)
 
 
