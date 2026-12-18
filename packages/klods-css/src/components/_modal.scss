@@ -27,9 +27,11 @@
       transform: none;
     }
 
+    // The shade and blur behind the dialog. ::backdrop takes them from the
+    // dialog, so they can be set on the dialog or anything around it.
     &::backdrop {
-      background: oklch(0% 0 0 / 69%);
-      backdrop-filter: blur(4px);
+      background: var(--klods-modal-backdrop);
+      backdrop-filter: blur(var(--klods-modal-backdrop-blur));
       transition:
         background var(--klods-transition),
         overlay var(--klods-transition) allow-discrete,
