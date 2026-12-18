@@ -46,7 +46,7 @@ export const examples: KlodsNode[] = [
           modalPanel([
             modalHeader([modalTitle("What is klods?"), modalClose()]),
             modalBody([
-              p("klods is a tiny, opinionated, fully themeable HTML/CSS/JS component library."),
+              p("klods is made of tiny, themeable pieces that snap together like lego."),
               p("It ships two packages — klods-css for styles and klods-js for TypeScript builders."),
             ]),
           ])

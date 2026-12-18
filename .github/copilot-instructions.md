@@ -1,6 +1,6 @@
 # klods — Copilot Instructions
 
-klods is a tiny, opinionated, fully themeable HTML/CSS/JS component library that "feels like building with lego". It ships two packages from a single monorepo.
+klods is an HTML, CSS and JS component library: tiny, themeable pieces that snap together like lego. It ships two packages from a single monorepo.
 
 ## Monorepo layout
 

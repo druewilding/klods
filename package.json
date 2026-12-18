@@ -1,7 +1,7 @@
 {
   "name": "klods",
   "version": "0.0.0",
-  "description": "klods — a tiny, opinionated, fully themeable HTML/CSS/JS component library that feels like building with lego.",
+  "description": "klods — tiny, themeable pieces that snap together like lego.",
   "license": "MIT",
   "author": "Drue Wilding",
   "type": "module",
