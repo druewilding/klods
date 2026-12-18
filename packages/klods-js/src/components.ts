@@ -11,6 +11,7 @@ export * from "./components/code.js";
 export * from "./components/details.js";
 export * from "./components/dl.js";
 export * from "./components/form.js";
+export * from "./components/input-stack.js";
 export * from "./components/link.js";
 export * from "./components/list.js";
 export * from "./components/menu.js";
