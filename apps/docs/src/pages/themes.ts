@@ -416,6 +416,14 @@ export function renderThemesSection(): KlodsNode {
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
 
+/* Toolbar */
+--klods-toolbar-button-min-width: 3.25rem
+--klods-toolbar-label-size:       0.6875rem
+--klods-toolbar-count-bg:         var(--klods-color-accent)
+--klods-toolbar-count-fg:         var(--klods-color-accent-fg)
+--klods-toolbar-count-size:       1rem
+--klods-toolbar-count-font-size:  0.625rem
+
 /* Tooltip */
 --klods-tooltip-bg: oklch(20% 0.01 264)
 --klods-tooltip-fg: oklch(98% 0 0)`)

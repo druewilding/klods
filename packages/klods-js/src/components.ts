@@ -24,4 +24,5 @@ export * from "./components/table.js";
 export * from "./components/tabs.js";
 export * from "./components/toast.js";
 export * from "./components/toc.js";
+export * from "./components/toolbar.js";
 export * from "./components/tooltip.js";

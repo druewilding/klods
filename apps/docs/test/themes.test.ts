@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { compile } from "sass";
@@ -34,5 +34,25 @@ describe("playful theme", () => {
         true
       );
     }
+  });
+});
+
+describe("component tokens", () => {
+  const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
+  const palettes = read("../../../packages/klods-css/src/_palettes.scss");
+  const derived = palettes.split("@mixin derived-tokens {")[1]?.split("}")[0] ?? "";
+  // The colors, like --klods-color-link, aren't one component's
+  const tokens = [...derived.matchAll(/(--klods-[\w-]+):/g)]
+    .map((match) => match[1]!)
+    .filter((token) => !token.startsWith("--klods-color-"));
+
+  it("are all listed on the Themes page", () => {
+    const themesPage = read("../src/pages/themes.ts");
+    expect(tokens.filter((token) => !themesPage.includes(`${token}:`))).toEqual([]);
+  });
+
+  it.each(["light", "dark", "playful", "brutalist"])("include the toolbar's, in the %s theme", (theme) => {
+    expect(themeToken(theme, "--klods-toolbar-count-size")).toBe("1rem");
+    expect(themeToken(theme, "--klods-toolbar-label-size")).toBe("0.6875rem");
   });
 });
