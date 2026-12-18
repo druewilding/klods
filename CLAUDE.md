@@ -185,10 +185,10 @@ Wrappers whose first arg must be a typed required props object (`field`, `input`
 
 ## Releasing
 
-Releases are fully automated:
+Releases are made when the user chooses, and published automatically:
 
-- **Release Please** watches commits on `main` and opens a Release PR per package when there are releasable changes
-- Merging the Release PR creates a GitHub Release + tag and triggers npm publish with provenance
+- **Release please** (`release-please.yml`) only runs when started by hand (Actions → Release please → Run workflow). It opens one release PR with the next version and changelog of each package that has releasable changes. Merging a PR into `main` doesn't start it
+- Merging the release PR runs it again, which creates a GitHub release and tag for each package (`klods-css-v…`, `klods-js-v…`). Each release starts `release.yml`, which publishes that package to npm with provenance. npm's trusted publishing is set up for `release.yml`, so don't rename it
 - Packages version independently — `klods-css` and `klods-js` have separate changelogs and semver
 - Commit messages must follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` etc.) for Release Please to detect changes
 
