@@ -39,9 +39,22 @@
   }
 
   // The item whose submenu is open stays lit while you're in the submenu
-  .klods-menu__item:hover,
   .klods-menu__item--open {
     background: var(--klods-color-surface-2);
+  }
+
+  // The item you're on, with the mouse or the keyboard, in the accent color,
+  // as in a Mac's menus. showMenu() focuses an item when you point at it, so
+  // the two are one, and this is the focus ring too.
+  .klods-menu__item:not(:disabled):is(:hover, :focus) {
+    color: var(--klods-color-accent-fg);
+    background: var(--klods-color-accent);
+    outline: none;
+
+    .klods-menu__shortcut,
+    .klods-menu__arrow {
+      color: inherit;
+    }
   }
 
   // Dimmed, as disabled buttons are
