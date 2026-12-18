@@ -413,6 +413,10 @@ export function renderThemesSection(): KlodsNode {
 --klods-menu-radius:    var(--klods-radius-md)
 --klods-menu-min-width: 14rem
 
+/* Status bar */
+--klods-status-bar-bg:        var(--klods-color-surface)
+--klods-status-bar-font-size: var(--klods-font-size-sm)
+
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
 

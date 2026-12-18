@@ -1,0 +1,65 @@
+@layer klods.components {
+  // ── Status bar ────────────────────────────────────────────────────────
+  // A strip along the bottom of an app, with short bits of text in a row.
+  // Some can be buttons. Text that doesn't fit ends in an ellipsis.
+  .klods-status-bar {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    color: var(--klods-color-muted);
+    background: var(--klods-status-bar-bg);
+    border-top: 1px solid var(--klods-color-border);
+    font-size: var(--klods-status-bar-font-size);
+    line-height: var(--klods-line-height-tight);
+  }
+
+  .klods-status-bar__item {
+    display: flex;
+    align-items: center;
+    gap: var(--klods-space-2);
+    min-width: 0;
+    padding: var(--klods-space-1) var(--klods-space-3);
+  }
+
+  // Takes up the room that's left, so the items after it go to the end
+  .klods-status-bar__item--grow {
+    flex: 1;
+  }
+
+  .klods-status-bar__icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .klods-status-bar__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .klods-status-bar__item--button {
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background var(--klods-transition);
+
+    &:hover:not(:disabled) {
+      color: var(--klods-color-fg);
+      background: var(--klods-color-surface-2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--klods-color-accent);
+      outline-offset: -2px;
+    }
+
+    // Shown as plain text, since a status bar's text is muted already
+    &:disabled {
+      cursor: default;
+    }
+  }
+}
