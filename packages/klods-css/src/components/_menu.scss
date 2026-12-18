@@ -1,0 +1,95 @@
+@layer klods.components {
+  // ── Menu ──────────────────────────────────────────────────────────────
+  // A list of actions, for a right-click menu or one that drops down from a
+  // button. showMenu() in klods-js opens one where it's needed, as
+  // .klods-menu--floating; without that it sits in the page like any block.
+  .klods-menu {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: var(--klods-menu-min-width);
+    padding: var(--klods-space-1);
+    color: var(--klods-color-fg);
+    background: var(--klods-menu-bg);
+    border: 1px solid var(--klods-color-border);
+    border-radius: var(--klods-menu-radius);
+    box-shadow: var(--klods-shadow-lg);
+    font-size: var(--klods-font-size-sm);
+  }
+
+  // Placed by showMenu(), at the click or under the button that opened it. It's
+  // a popover, so it shows in the top layer, above everything else, open
+  // dialogs too. A popover is put in the middle of the window by default, so
+  // that's undone, for showMenu() to set where it goes.
+  .klods-menu--floating {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+
+  .klods-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--klods-space-2);
+    width: 100%;
+    padding: var(--klods-space-1) var(--klods-space-4);
+    font: inherit;
+    font-weight: 600;
+    color: var(--klods-color-fg);
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--klods-radius-sm);
+    cursor: pointer;
+    transition: background var(--klods-transition);
+  }
+
+  // The item whose submenu is open stays lit while you're in the submenu
+  .klods-menu__item--open {
+    background: var(--klods-color-surface-2);
+  }
+
+  // The item you're on, with the mouse or the keyboard, in the accent color,
+  // as in a Mac's menus. showMenu() focuses an item when you point at it, so
+  // the two are one, and this is the focus ring too.
+  .klods-menu__item:not(:disabled):is(:hover, :focus) {
+    color: var(--klods-color-accent-fg);
+    background: var(--klods-color-accent);
+    outline: none;
+
+    .klods-menu__shortcut,
+    .klods-menu__arrow {
+      color: inherit;
+    }
+  }
+
+  // Dimmed, as disabled buttons are
+  .klods-menu__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  .klods-menu__label {
+    flex: 1;
+  }
+
+  .klods-menu__shortcut,
+  .klods-menu__arrow {
+    margin-left: var(--klods-space-4);
+    color: var(--klods-color-muted);
+    font-weight: 400;
+  }
+
+  .klods-menu__separator {
+    height: 1px;
+    margin: var(--klods-space-1) 0;
+    background: var(--klods-color-border);
+  }
+
+  // A line at the top or the bottom, or right after another, separates nothing
+  .klods-menu__separator:first-child,
+  .klods-menu__separator:last-child,
+  .klods-menu__separator + .klods-menu__separator {
+    display: none;
+  }
+}

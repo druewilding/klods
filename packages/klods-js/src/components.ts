@@ -13,6 +13,7 @@ export * from "./components/dl.js";
 export * from "./components/form.js";
 export * from "./components/link.js";
 export * from "./components/list.js";
+export * from "./components/menu.js";
 export * from "./components/modal.js";
 export * from "./components/nav.js";
 export * from "./components/prose.js";
