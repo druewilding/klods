@@ -60,6 +60,23 @@
     filter: none;
   }
 
+  // A disabled button is dimmed, as disabled inputs are, and doesn't react
+  // when you point at it or press it. A link can't be disabled, so
+  // aria-disabled does the same for a button made with href. These come
+  // after the variants, so they win over their hover styles.
+  .klods-button:disabled,
+  .klods-button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+
+  .klods-button--ghost:disabled,
+  .klods-button--ghost[aria-disabled="true"] {
+    background: transparent;
+  }
+
   // ── Button group ───────────────────────────────────────────────────────
   .klods-button-group {
     display: inline-flex;
