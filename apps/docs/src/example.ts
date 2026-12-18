@@ -12,10 +12,12 @@ import type { KlodsNode } from "klods-js";
 import { card, cardBody, cardTitle, el, raw } from "klods-js";
 
 import hljs from "./hljs";
+import { inlineCode } from "./inline-code.js";
 import { tsToRuby } from "./ruby-gen.js";
 
 export type ExampleSpec = {
   title: string;
+  /** Text between backticks, like `duration: 0`, is shown as code. */
   description?: string;
   /** A function that produces the KlodsNode to demo. Source is shown verbatim. */
   render: () => KlodsNode;
@@ -114,7 +116,7 @@ export function example(spec: ExampleSpec): KlodsNode {
 
   return card({ class: "docs-example", id: slug(spec.title) }, [
     cardTitle({}, spec.title),
-    spec.description ? el("p", { class: "klods-muted docs-example__desc" }, spec.description) : null,
+    spec.description ? el("p", { class: "klods-muted docs-example__desc" }, inlineCode(spec.description)) : null,
     cardBody({ class: "docs-example__body" }, [
       el("section", { class: "docs-example__preview", "aria-label": "Live preview" }, [result]),
       spec.hideCode
