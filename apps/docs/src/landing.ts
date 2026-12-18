@@ -1,0 +1,378 @@
+// The landing page at /klods/: what klods is, a live demo, and where it's
+// used, with links on to the docs and the vanilla HTML demo.
+import type { KlodsAttrs, KlodsNode } from "klods-js";
+import {
+  a,
+  avatar,
+  badge,
+  branchIcon,
+  button,
+  card,
+  cardBody,
+  cardFooter,
+  cardTitle,
+  checkCircleIcon,
+  cluster,
+  code,
+  content,
+  div,
+  downloadIcon,
+  el,
+  externalLinkIcon,
+  folderIcon,
+  footer,
+  grid,
+  h1,
+  h2,
+  header,
+  img,
+  input,
+  inputStack,
+  lead,
+  link,
+  list,
+  listItem,
+  mergeClasses,
+  p,
+  page,
+  pre,
+  push,
+  raw,
+  section,
+  segmented,
+  showToast,
+  span,
+  stack,
+  status,
+  statusBar,
+  statusBarItem,
+  strong,
+  tabPanel,
+  tabs,
+  textarea,
+  toolbar,
+  toolbarButton,
+  toolbarGroup,
+  uploadIcon,
+} from "klods-js";
+
+import hljs from "./hljs";
+
+declare const __KLODS_VERSION__: string;
+
+const GITHUB = "https://github.com/druewilding/klods";
+
+// ── The demo ────────────────────────────────────────────────────────────
+
+const CHANGES = [
+  { file: "src/bricks.ts", change: "Changed", variant: "warning" },
+  { file: "src/wall.ts", change: "Added", variant: "success" },
+] as const;
+
+const COMMITS = [
+  { name: "Freja Holm", text: "Stack the bricks in a wall", when: "2 min ago", tag: "v2.3.0" },
+  { name: "Mads Berg", text: "Give each brick two studs", when: "1 hour ago" },
+  { name: "Sofie Lund", text: "Paint the bricks with tokens", when: "Yesterday" },
+];
+
+// A little git client, made only of klods pieces
+function demoApp(): KlodsNode {
+  return div({ class: "landing-app" }, [
+    toolbar({ "aria-label": "Repository" }, [
+      toolbarGroup(toolbarButton({ icon: folderIcon(), label: "Open" })),
+      toolbarGroup([
+        toolbarButton({ icon: branchIcon(), label: "Branch" }),
+        toolbarButton({
+          icon: downloadIcon(),
+          label: "Pull",
+          count: 3,
+          countLabel: "3 to pull",
+          onClick: () => showToast("Pulled 3 commits from origin"),
+          menu: [
+            { label: "Pull with rebase", run: () => showToast("Pulled with rebase") },
+            { label: "Pull with a merge", run: () => showToast("Pulled with a merge") },
+          ],
+        }),
+        toolbarButton({ icon: uploadIcon(), label: "Push", count: 2, countLabel: "2 to push" }),
+      ]),
+    ]),
+    div({ class: "landing-app__body" }, [
+      stack({ gap: 3 }, [
+        strong({ id: "demo-changes" }, "Changes"),
+        list(
+          { "aria-labelledby": "demo-changes" },
+          CHANGES.map(({ file, change, variant }) => listItem({ trail: badge({ variant }, change) }, code(file)))
+        ),
+        inputStack({ "aria-label": "Commit message" }, [
+          input({ "aria-label": "Subject", value: "Build a wall of bricks" }),
+          textarea({ rows: 2, "aria-label": "Description", placeholder: "Description (optional)" }),
+        ]),
+        button({ variant: "primary", onClick: () => showToast("Committed 2 files") }, "Commit 2 files"),
+      ]),
+      stack({ gap: 3 }, [
+        strong({ id: "demo-history" }, "History"),
+        list(
+          { "aria-labelledby": "demo-history" },
+          COMMITS.map(({ name, text, when, tag }) =>
+            listItem({ lead: avatar({ name, size: "small" }), trail: span({ class: "klods-muted" }, when) }, [
+              text,
+              tag ? [" ", badge({ variant: "accent" }, tag)] : null,
+            ])
+          )
+        ),
+      ]),
+    ]),
+    statusBar([
+      statusBarItem({ icon: checkCircleIcon({ size: "small" }), grow: true }, "Pulled 3 commits from origin"),
+      statusBarItem({ icon: branchIcon({ size: "small" }) }, "main"),
+    ]),
+  ]);
+}
+
+const DEMO_THEMES = [
+  { label: "System", value: "" },
+  { label: "Light", value: "light" },
+  { label: "Dark", value: "dark" },
+  { label: "Playful", value: "playful" },
+  { label: "Brutalist", value: "brutalist" },
+];
+
+// Themes nest, so the demo can have a theme of its own
+function chooseDemoTheme(event: Event) {
+  const choice = event.target as HTMLInputElement;
+  const frame = document.getElementById("demo");
+  if (!frame) return;
+  if (choice.value) frame.setAttribute("data-theme", choice.value);
+  else frame.removeAttribute("data-theme");
+}
+
+function demo(): KlodsNode {
+  return stack({ gap: 3, class: "landing-demo" }, [
+    cluster({ class: "landing-demo__bar" }, [
+      p({ class: "klods-muted" }, "Made only of klods pieces. Try it in another theme:"),
+      segmented({
+        name: "demo-theme",
+        label: "Theme for the demo",
+        options: DEMO_THEMES,
+        value: "",
+        onChange: chooseDemoTheme,
+      }),
+    ]),
+    div({ id: "demo", class: "landing-demo__frame" }, demoApp()),
+  ]);
+}
+
+// ── Three ways to build ─────────────────────────────────────────────────
+
+const highlight = (source: string, language: string) =>
+  pre(
+    code({ class: `hljs language-${language}` }, raw(hljs.highlight(source, { language, ignoreIllegals: true }).value))
+  );
+
+const HTML_SOURCE = `<div class="klods-card">
+  <h3 class="klods-card__title">Ice Skate Chess</h3>
+  <div class="klods-card__body">
+    <span class="klods-status klods-status--success">Your turn</span>
+  </div>
+  <div class="klods-card__footer">
+    <button type="button" class="klods-button klods-button--primary">Play</button>
+  </div>
+</div>`;
+
+const TS_SOURCE = `import { button, card, cardBody, cardFooter, cardTitle, status } from "klods-js";
+
+card([
+  cardTitle("Ice Skate Chess"),
+  cardBody(status({ variant: "success" }, "Your turn")),
+  cardFooter(button({ variant: "primary" }, "Play")),
+]).render(document.body);`;
+
+const RUBY_SOURCE = `card([
+  card_title("Ice Skate Chess"),
+  card_body(status({ variant: "success" }, "Your turn")),
+  card_footer(button({ variant: "primary" }, "Play"))
+])`;
+
+function threeWays(): KlodsNode {
+  return section({ "aria-labelledby": "three-ways", class: "landing-section" }, [
+    stack({ gap: 5 }, [
+      stack({ gap: 2 }, [
+        h2({ id: "three-ways" }, "Three ways to build"),
+        lead("Write the class names in plain HTML, or let the builders write them for you, in TypeScript or Ruby."),
+      ]),
+      div({ class: "landing-three-ways" }, [
+        tabs({ class: "landing-three-ways__code" }, [
+          tabPanel({ label: "HTML" }, highlight(HTML_SOURCE, "xml")),
+          tabPanel({ label: "TypeScript" }, highlight(TS_SOURCE, "typescript")),
+          tabPanel({ label: "Ruby" }, highlight(RUBY_SOURCE, "ruby")),
+        ]),
+        div({ class: "landing-three-ways__result" }, [
+          p({ class: "klods-muted" }, "All three make this:"),
+          card([
+            cardTitle("Ice Skate Chess"),
+            cardBody(status({ variant: "success" }, "Your turn")),
+            cardFooter(button({ variant: "primary", onClick: () => showToast("Your move!") }, "Play")),
+          ]),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── Why klods ───────────────────────────────────────────────────────────
+
+const FEATURES = [
+  {
+    title: "No build step",
+    text: "Add one stylesheet and use the class names. You don't need any JavaScript.",
+  },
+  {
+    title: "Themes from tokens",
+    text: "Every color, space, font and size is a CSS custom property. Light and dark follow the system setting.",
+  },
+  {
+    title: "Your CSS wins",
+    text: "klods keeps its styles in cascade layers, so your own CSS wins without !important.",
+  },
+  {
+    title: "Tested in every theme",
+    text: "Every example in the docs is screenshot-tested in four themes and checked for accessibility.",
+  },
+];
+
+function features(): KlodsNode {
+  return section({ "aria-labelledby": "why-klods", class: "landing-section" }, [
+    h2({ id: "why-klods", class: "klods-sr-only" }, "Why klods"),
+    grid(
+      { fit: true, gap: 4, class: "landing-features" },
+      FEATURES.map(({ title, text }) => card([cardTitle(title), cardBody(p(text))]))
+    ),
+  ]);
+}
+
+// ── Where it's used ─────────────────────────────────────────────────────
+
+const SITES = [
+  {
+    name: "druewilding.com",
+    url: "https://www.druewilding.com/",
+    text: "A blog and portfolio: a custom Jekyll theme on klods, in a new color every day",
+  },
+  { name: "Graft", url: "https://www.druewilding.com/graft/", text: "A git client for macOS, Windows and Linux" },
+  {
+    name: "dayglow",
+    url: "https://www.druewilding.com/dayglow/",
+    text: "A dashboard for a second screen, in the color of the day",
+  },
+  {
+    name: "Learn Toki Pona",
+    url: "https://www.druewilding.com/toki-pona/",
+    text: "Flashcards for Toki Pona, the language of good, written in sitelen pona",
+  },
+  {
+    name: "Chess Variants",
+    url: "https://www.druewilding.com/chess/",
+    text: "Alternative versions of chess, playable against an opponent or a bot",
+  },
+  {
+    name: "Fancy Gradients",
+    url: "https://www.druewilding.com/fancy-gradients/",
+    text: "A collection of CSS gradients to copy, or remix in the painter",
+  },
+  {
+    name: "Gradient Painter",
+    url: "https://www.druewilding.com/gradient-painter/",
+    text: "Tap to drop blobs of color and paint your own CSS gradient",
+  },
+  {
+    name: "Queermoji",
+    url: "https://www.druewilding.com/queermoji/",
+    text: "Make pride-striped emoji for Discord and Slack",
+  },
+  {
+    name: "Drue's handwriting",
+    url: "https://www.druewilding.com/handwriting/",
+    text: "Handwriting, made into a font",
+  },
+  { name: "How Old Am I?", url: "https://www.druewilding.com/howoldami/", text: "Work out your exact age" },
+];
+
+function usedIn(): KlodsNode {
+  return section({ "aria-labelledby": "used-in", class: "landing-section" }, [
+    stack({ gap: 5 }, [
+      stack({ gap: 2 }, [
+        h2({ id: "used-in" }, "Where klods is used"),
+        lead("These sites and apps are built with klods. They look different, but they're made of the same bricks."),
+      ]),
+      el(
+        "ul",
+        { class: "klods-grid klods-grid--fit klods-grid--gap-4 landing-sites", role: "list" },
+        SITES.map(({ name, url, text }) =>
+          el("li", card({ class: "landing-site" }, [cardTitle(link({ href: url }, name)), cardBody(p(text))]))
+        )
+      ),
+    ]),
+  ]);
+}
+
+// ── The page ────────────────────────────────────────────────────────────
+
+const ghostLink = ({ class: extraClass, ...props }: KlodsAttrs, label: string | KlodsNode[]) =>
+  a({ ...props, class: mergeClasses("klods-button klods-button--ghost", extraClass as KlodsAttrs["class"]) }, label);
+
+function hero(): KlodsNode {
+  return section({ "aria-labelledby": "hero-title", class: "landing-hero" }, [
+    stack({ gap: 5, class: "landing-hero__text" }, [
+      img({ src: "./klods-icon.svg", alt: "", width: 96, height: 96, class: "landing-hero__bricks" }),
+      stack({ gap: 3 }, [
+        badge({ variant: "accent", class: "landing-hero__kicker" }, "Klods is Danish for brick"),
+        h1({ id: "hero-title", class: "landing-hero__title" }, "Build with bricks"),
+        lead(
+          { class: "landing-hero__lead" },
+          "Tiny, opinionated, fully themeable HTML/CSS/JS pieces that snap together like lego."
+        ),
+      ]),
+      cluster({ class: "landing-hero__actions" }, [
+        a({ href: "./docs/", class: "klods-button klods-button--primary" }, "Read the docs"),
+        a({ href: "./vanilla.html", class: "klods-button" }, "Vanilla HTML demo"),
+      ]),
+      pre({ class: "landing-hero__install" }, code("npm install klods-css klods-js")),
+    ]),
+    demo(),
+  ]);
+}
+
+function nextSteps(): KlodsNode {
+  return section({ "aria-labelledby": "next-steps", class: "landing-section landing-next" }, [
+    stack({ gap: 4 }, [
+      h2({ id: "next-steps" }, "Start building"),
+      p("The docs show every piece, with the HTML, TypeScript and Ruby that made it."),
+      cluster({ class: "landing-hero__actions" }, [
+        a({ href: "./docs/", class: "klods-button klods-button--primary" }, "Read the docs"),
+        a({ href: "./vanilla.html", class: "klods-button" }, "Vanilla HTML demo"),
+        ghostLink({ href: GITHUB }, [span("GitHub"), externalLinkIcon({ size: "small" })]),
+      ]),
+    ]),
+  ]);
+}
+
+export function landing(): KlodsNode {
+  return page({ stickyHeader: true, class: "landing" }, [
+    header([
+      cluster({ gap: 2 }, [
+        link({ href: "./", plain: true }, strong({ class: "landing-logo" }, "klods")),
+        span({ class: "klods-badge" }, `v${__KLODS_VERSION__}`),
+      ]),
+      push(),
+      el("nav", { "aria-label": "klods" }, [
+        cluster({ gap: 1 }, [
+          ghostLink({ href: "./docs/" }, "Docs"),
+          ghostLink({ href: "./vanilla.html", class: "klods-hide-mobile" }, "Vanilla HTML"),
+          ghostLink({ href: GITHUB }, "GitHub"),
+        ]),
+      ]),
+    ]),
+    content([hero(), features(), threeWays(), usedIn(), nextSteps()]),
+    footer([span("klods · MIT · "), a({ href: GITHUB }, "github.com/druewilding/klods")]),
+  ]);
+}

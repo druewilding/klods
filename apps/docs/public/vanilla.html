@@ -22,7 +22,7 @@
           <a href="./" class="klods-link klods-link--plain"><strong style="font-size: 1.25rem">klods</strong></a>
           <span class="klods-badge">vanilla HTML</span>
         </div>
-        <a id="docs-link" href="./" class="klods-button klods-button--ghost">← Docs</a>
+        <a id="docs-link" href="./docs/" class="klods-button klods-button--ghost">← Docs</a>
         <div class="klods-fill klods-hide-tablet">
           <span class="klods-push"></span>
           <div class="klods-row klods-row--inline klods-row--gap-2">
@@ -91,7 +91,7 @@
                 — no build step, no bundler, no framework required.
               </div>
               <div class="klods-alert klods-alert--info">
-                This is not an exhaustive demo — <a id="full-docs-link" href="./">see the full docs</a> for every
+                This is not an exhaustive demo — <a id="full-docs-link" href="./docs/">see the full docs</a> for every
                 component and option available.
               </div>
 
@@ -414,7 +414,7 @@
   </body>
   <script>
     function docsHref(theme) {
-      return theme ? "./?theme=" + theme : "./";
+      return theme ? "./docs/?theme=" + theme : "./docs/";
     }
 
     function applyTheme(themeId) {

@@ -1,5 +1,5 @@
 import { createRequire } from "module";
-import { dirname } from "path";
+import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { defineConfig } from "vite";
 
@@ -40,6 +40,13 @@ export default defineConfig(({ mode }) => ({
     // Disable minification so example() can read back fn.toString() correctly.
     // Identifier mangling would rename `stack` → `N` etc. and break the TS pane.
     minify: false,
+    rollupOptions: {
+      // The landing page, and the docs in docs/
+      input: {
+        landing: join(root, "index.html"),
+        docs: join(root, "docs/index.html"),
+      },
+    },
   },
 
   esbuild: {

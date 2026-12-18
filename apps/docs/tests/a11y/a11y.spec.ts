@@ -10,7 +10,7 @@ const THEMES = [
 
 for (const { name: theme, param } of THEMES) {
   test(`accessibility — ${theme} theme`, async ({ page }) => {
-    const url = param ? `/klods/?theme=${param}` : "/klods/";
+    const url = param ? `/klods/docs/?theme=${param}` : "/klods/docs/";
     await page.goto(url);
 
     // One axe run over every preview is much faster than one run per example,
@@ -45,5 +45,14 @@ for (const { name: theme, param } of THEMES) {
     for (const [id, violations] of byExample) {
       expect.soft(violations, `a11y violations in #${id} (${theme} theme)`).toEqual([]);
     }
+  });
+}
+
+// The landing page, whole, in each theme
+for (const { name: theme, param } of THEMES) {
+  test(`accessibility — landing page, ${theme} theme`, async ({ page }) => {
+    await page.goto(param ? `/klods/?theme=${param}` : "/klods/");
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
   });
 }

@@ -74,7 +74,7 @@ function themeSwitcher(): KlodsNode {
               else params.delete("theme");
               history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}`);
               const vanillaLink = document.getElementById("vanilla-link") as HTMLAnchorElement | null;
-              if (vanillaLink) vanillaLink.href = active ? `./vanilla.html?theme=${active}` : "./vanilla.html";
+              if (vanillaLink) vanillaLink.href = active ? `../vanilla.html?theme=${active}` : "../vanilla.html";
               for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
                 btn.setAttribute("aria-pressed", String((btn.dataset.themeId ?? "") === active));
               }
@@ -104,13 +104,13 @@ export function shell(initialTheme = ""): KlodsNode {
     header([
       sidebarToggle({ onClick: (e: MouseEvent) => toggleSidebar(e.currentTarget as HTMLElement) }),
       fill([
-        link({ href: "./", plain: true }, strong({ style: "font-size: 1.25rem;" }, "klods")),
+        link({ href: "../", plain: true }, strong({ style: "font-size: 1.25rem;" }, "klods")),
         span({ class: "klods-badge" }, `v${__KLODS_VERSION__}`),
       ]),
       a(
         {
           id: "vanilla-link",
-          href: initialTheme ? `./vanilla.html?theme=${initialTheme}` : "./vanilla.html",
+          href: initialTheme ? `../vanilla.html?theme=${initialTheme}` : "../vanilla.html",
           class: "klods-button klods-button--ghost",
         },
         "Vanilla HTML →"

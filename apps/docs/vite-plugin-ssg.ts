@@ -4,8 +4,9 @@
  * After the regular browser build finishes, this plugin:
  *   1. Builds src/ssg.ts as a Node CJS bundle (Vite handles import.meta.glob,
  *      exampleSourcePlugin transforms, and the __KLODS_VERSION__ define).
- *   2. Requires the resulting bundle and calls render() to get the full HTML string.
- *   3. Injects that HTML into the <div id="app"> placeholder in dist/index.html.
+ *   2. Requires the resulting bundle and calls render() to get each page's HTML,
+ *      keyed by its file in dist (the landing page and the docs).
+ *   3. Injects that HTML into the <div id="app"> placeholder in each file.
  *   4. Cleans up the temporary SSR build artifacts.
  *
  * The SSG step only runs during the browser build (not during the nested SSR
@@ -51,13 +52,6 @@ export function ssgPlugin(options: SsgPluginOptions): Plugin {
       const ssrOutDir = join(root, ".ssg-temp");
       const ssrEntry = join(root, "src/ssg.ts");
       const ssrBundle = join(ssrOutDir, "ssg.cjs");
-      const distIndex = join(root, "dist/index.html");
-
-      if (!existsSync(distIndex)) {
-        resolvedConfig.logger.warn("[klods-ssg] dist/index.html not found — skipping SSG step");
-        return;
-      }
-
       resolvedConfig.logger.info("[klods-ssg] Building SSR bundle…");
 
       await build({
@@ -93,24 +87,29 @@ export function ssgPlugin(options: SsgPluginOptions): Plugin {
       const req = createRequire(join(root, "package.json"));
       // Bust the require cache in case of watch-mode rebuilds.
       delete req.cache[ssrBundle];
-      const { render } = req(ssrBundle) as { render: () => string };
-      const rendered = render();
-
-      const template = readFileSync(distIndex, "utf8");
-      const patched = template.replace('<div id="app"></div>', `<div id="app">${rendered}</div>`);
+      const { render } = req(ssrBundle) as { render: () => Record<string, string> };
+      const pages = render();
 
       // Remove the temporary SSR artifacts — they're not part of the site.
       rmSync(ssrOutDir, { recursive: true, force: true });
 
-      if (patched === template) {
-        resolvedConfig.logger.warn(
-          '[klods-ssg] <div id="app"></div> placeholder not found in dist/index.html — inject skipped'
-        );
-        return;
+      for (const [file, rendered] of Object.entries(pages)) {
+        const distFile = join(root, "dist", file);
+        if (!existsSync(distFile)) {
+          resolvedConfig.logger.warn(`[klods-ssg] dist/${file} not found — inject skipped`);
+          continue;
+        }
+        const template = readFileSync(distFile, "utf8");
+        const patched = template.replace('<div id="app"></div>', `<div id="app">${rendered}</div>`);
+        if (patched === template) {
+          resolvedConfig.logger.warn(
+            `[klods-ssg] <div id="app"></div> placeholder not found in dist/${file} — inject skipped`
+          );
+          continue;
+        }
+        writeFileSync(distFile, patched);
+        resolvedConfig.logger.info(`[klods-ssg] Pre-rendered HTML injected into dist/${file}`);
       }
-
-      writeFileSync(distIndex, patched);
-      resolvedConfig.logger.info("[klods-ssg] Pre-rendered HTML injected into dist/index.html");
     },
   };
 }

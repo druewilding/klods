@@ -7,7 +7,7 @@
 `klods` (Danish for _block_) is a component kit with two independent packages you can use
 separately or together.
 
-📖 **[Live docs →](https://www.druewilding.com/klods/)**
+📖 **[Live docs →](https://www.druewilding.com/klods/docs/)**
 &nbsp;&nbsp;
 🎨 **[Vanilla HTML demo →](https://www.druewilding.com/klods/vanilla.html)**
 
