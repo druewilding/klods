@@ -34,13 +34,13 @@
           onclick="klods.toggleSidebar(this)"
         ></button>
         <div class="klods-cluster klods-cluster--gap-2 site-header__group">
-          <a href="./" class="klods-link klods-link--plain"><strong class="site-logo">klods</strong></a>
+          <a href="./" data-href="./" class="klods-link klods-link--plain"><strong class="site-logo">klods</strong></a>
           <span class="klods-badge klods-hide-mobile">vanilla HTML</span>
         </div>
         <span class="klods-push"></span>
         <nav aria-label="klods">
           <div class="klods-cluster klods-cluster--gap-1 site-header__group">
-            <a id="docs-link" href="./docs/" class="klods-button klods-button--ghost">Docs</a>
+            <a href="./docs/" data-href="./docs/" class="klods-button klods-button--ghost">Docs</a>
             <a href="./vanilla.html" class="klods-button klods-button--ghost klods-hide-mobile" aria-current="page">
               Vanilla HTML
             </a>
@@ -115,7 +115,7 @@
                 — no build step, no bundler, no framework required.
               </div>
               <div class="klods-alert klods-alert--info">
-                This is not an exhaustive demo — <a id="full-docs-link" href="./docs/">see the full docs</a> for every
+                This is not an exhaustive demo — <a href="./docs/" data-href="./docs/">see the full docs</a> for every
                 component and option available.
               </div>
 
@@ -434,9 +434,7 @@
     </div>
   </body>
   <script>
-    function docsHref(theme) {
-      return theme ? "./docs/?theme=" + theme : "./docs/";
-    }
+    const THEMES = ["", "light", "dark", "playful", "brutalist"];
 
     function applyTheme(themeId) {
       if (themeId) document.documentElement.setAttribute("data-theme", themeId);
@@ -445,15 +443,16 @@
       const active = document.documentElement.getAttribute("data-theme") ?? "";
 
       const qs = active ? "theme=" + active : "";
-      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
 
       const select = document.getElementById("theme-select");
       if (select) select.value = active;
 
-      const docsLink = document.getElementById("docs-link");
-      if (docsLink) docsLink.href = docsHref(active);
-      const fullDocsLink = document.getElementById("full-docs-link");
-      if (fullDocsLink) fullDocsLink.href = docsHref(active);
+      // Links to the site's other pages open them in the same theme. Each
+      // keeps its address without the theme in data-href.
+      for (const link of document.querySelectorAll("a[data-href]")) {
+        link.setAttribute("href", link.dataset.href + (qs ? "?" + qs : ""));
+      }
 
       updateStarter(active);
     }
@@ -474,7 +473,9 @@
     }
 
     // Restore from URL on load
-    const initialTheme = new URLSearchParams(location.search).get("theme") ?? "";
+    // A theme that isn't one of klods' is left out
+    const urlTheme = new URLSearchParams(location.search).get("theme") ?? "";
+    const initialTheme = THEMES.includes(urlTheme) ? urlTheme : "";
     applyTheme(initialTheme);
 
     // Wire up the theme select

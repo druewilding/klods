@@ -6,9 +6,10 @@ import "./styles.css";
 
 import { initThemeBuilder } from "./pages/themes.js";
 import { shell } from "./shell.js";
+import { themeFromUrl } from "./site-header.js";
 
 // Restore theme from URL on load (before render, so the theme select shows it)
-const initialTheme = new URLSearchParams(location.search).get("theme") ?? "";
+const initialTheme = themeFromUrl();
 if (initialTheme) document.documentElement.setAttribute("data-theme", initialTheme);
 else document.documentElement.removeAttribute("data-theme");
 

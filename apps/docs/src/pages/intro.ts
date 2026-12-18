@@ -25,7 +25,7 @@ export function renderIntroSection(): KlodsNode {
   return stack({ gap: 4 }, [
     div([h1("klods"), lead("Tiny, themeable pieces that snap together like lego.")]),
     prose([
-      p(["klods (Danish for ", em("block"), ") gives you two ways to build:"]),
+      p(["klods (Danish for ", em("brick"), ") gives you two ways to build:"]),
       ul([
         li([
           strong("Plain HTML"),

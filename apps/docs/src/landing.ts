@@ -17,7 +17,6 @@ import {
   content,
   div,
   downloadIcon,
-  el,
   externalLinkIcon,
   folderIcon,
   grid,
@@ -27,6 +26,7 @@ import {
   input,
   inputStack,
   lead,
+  li,
   link,
   list,
   listItem,
@@ -49,11 +49,12 @@ import {
   toolbar,
   toolbarButton,
   toolbarGroup,
+  ul,
   uploadIcon,
 } from "klods-js";
 
 import hljs from "./hljs";
-import { ghostLink, GITHUB, siteFooter, siteHeader } from "./site-header.js";
+import { ghostLink, GITHUB, siteFooter, siteHeader, themeLink } from "./site-header.js";
 
 // ── The demo ────────────────────────────────────────────────────────────
 
@@ -130,13 +131,33 @@ const DEMO_THEMES = [
   { label: "Brutalist", value: "brutalist" },
 ];
 
-// Themes nest, so the demo can have a theme of its own
-function chooseDemoTheme(event: Event) {
-  const choice = event.target as HTMLInputElement;
+const prefersDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+
+// Themes nest, so the demo can have a theme of its own. "System" follows the
+// system's light or dark setting, even when the page has a theme of its own.
+function showDemoTheme(theme: string) {
   const frame = document.getElementById("demo");
   if (!frame) return;
-  if (choice.value) frame.setAttribute("data-theme", choice.value);
+  if (theme) frame.setAttribute("data-theme", theme);
+  else if (document.documentElement.hasAttribute("data-theme"))
+    frame.setAttribute("data-theme", prefersDark() ? "dark" : "light");
   else frame.removeAttribute("data-theme");
+}
+
+let demoTheme = "";
+
+/** Shows the demo in the theme its switch starts on. */
+export function initDemo(): void {
+  showDemoTheme(demoTheme);
+}
+function chooseDemoTheme(event: Event) {
+  demoTheme = (event.target as HTMLInputElement).value;
+  showDemoTheme(demoTheme);
+}
+
+// And keeps following it when it changes
+if (typeof matchMedia === "function") {
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => showDemoTheme(demoTheme));
 }
 
 function demo(): KlodsNode {
@@ -299,11 +320,10 @@ function usedIn(): KlodsNode {
         h2({ id: "used-in" }, "Where klods is used"),
         lead("These sites and apps are built with klods. They look different, but they're made of the same bricks."),
       ]),
-      el(
-        "ul",
+      ul(
         { class: "klods-grid klods-grid--fit klods-grid--gap-5 landing-sites", role: "list" },
         SITES.map(({ name, url, text }) =>
-          el("li", card({ class: "landing-site" }, [cardTitle(link({ href: url }, name)), cardBody(p(text))]))
+          li(card({ class: "landing-site" }, [cardTitle(link({ href: url }, name)), cardBody(p(text))]))
         )
       ),
     ]),
@@ -312,18 +332,18 @@ function usedIn(): KlodsNode {
 
 // ── The page ────────────────────────────────────────────────────────────
 
-function hero(): KlodsNode {
+function hero(theme: string): KlodsNode {
   return section({ "aria-labelledby": "hero-title", class: "landing-hero" }, [
     stack({ gap: 6, class: "landing-hero__text" }, [
       img({ src: "./klods-icon.svg", alt: "", width: 96, height: 96, class: "landing-hero__bricks" }),
       stack({ gap: 4 }, [
-        badge({ variant: "accent", class: "landing-hero__kicker" }, "Klods is Danish for brick"),
+        badge({ variant: "accent", class: "landing-hero__kicker" }, "klods is Danish for brick"),
         h1({ id: "hero-title", class: "landing-hero__title" }, "Build with bricks"),
         lead({ class: "landing-hero__lead" }, "Tiny, themeable pieces that snap together like lego."),
       ]),
       cluster({ class: "landing-hero__actions" }, [
-        a({ href: "./docs/", class: "klods-button klods-button--primary" }, "Read the docs"),
-        a({ href: "./vanilla.html", class: "klods-button" }, "Vanilla HTML demo"),
+        a({ ...themeLink("./docs/", theme), class: "klods-button klods-button--primary" }, "Read the docs"),
+        a({ ...themeLink("./vanilla.html", theme), class: "klods-button" }, "Vanilla HTML demo"),
       ]),
       pre({ class: "landing-hero__install" }, code("npm install klods-css klods-js")),
     ]),
@@ -355,24 +375,25 @@ function openSource(): KlodsNode {
   ]);
 }
 
-function nextSteps(): KlodsNode {
+function nextSteps(theme: string): KlodsNode {
   return section({ "aria-labelledby": "next-steps", class: "landing-section landing-next" }, [
     stack({ gap: 5 }, [
       h2({ id: "next-steps" }, "Start building"),
       p("The docs show every piece, with the HTML, TypeScript and Ruby that made it."),
       cluster({ class: "landing-hero__actions" }, [
-        a({ href: "./docs/", class: "klods-button klods-button--primary" }, "Read the docs"),
-        a({ href: "./vanilla.html", class: "klods-button" }, "Vanilla HTML demo"),
+        a({ ...themeLink("./docs/", theme), class: "klods-button klods-button--primary" }, "Read the docs"),
+        a({ ...themeLink("./vanilla.html", theme), class: "klods-button" }, "Vanilla HTML demo"),
         ghostLink({ href: GITHUB }, [span("GitHub"), externalLinkIcon({ size: "small" })]),
       ]),
     ]),
   ]);
 }
 
-export function landing(): KlodsNode {
+/** The landing page, with links that open the other pages in `theme`. */
+export function landing(theme = ""): KlodsNode {
   return page({ stickyHeader: true, class: "landing" }, [
-    siteHeader({ root: "./" }),
-    content([hero(), features(), threeWays(), usedIn(), openSource(), nextSteps()]),
+    siteHeader({ root: "./", theme }),
+    content([hero(theme), features(), threeWays(), usedIn(), openSource(), nextSteps(theme)]),
     siteFooter(),
   ]);
 }

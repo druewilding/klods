@@ -4,7 +4,7 @@
 
 <img src="apps/docs/public/klods-icon.svg" width="24" height="24" alt="klods logo" />
 
-`klods` (Danish for _block_) is a component kit with two independent packages you can use
+`klods` (Danish for _brick_) is a component kit with two independent packages you can use
 separately or together.
 
 📖 **[Live docs →](https://www.druewilding.com/klods/docs/)**

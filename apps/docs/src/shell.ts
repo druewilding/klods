@@ -22,7 +22,7 @@ import { renderIntroSection } from "./pages/intro.js";
 import { layoutLinks, renderLayoutSection } from "./pages/layout.js";
 import { renderThemesSection, themesLinks } from "./pages/themes.js";
 import { renderUtilitiesSection, utilityLinks } from "./pages/utilities.js";
-import { siteFooter, siteHeader, vanillaHref } from "./site-header.js";
+import { siteFooter, siteHeader, THEMES, updateThemeLinks } from "./site-header.js";
 
 type SubLink = { label: string; anchor: string };
 type Section = { id: string; title: string; render: () => KlodsNode; links?: SubLink[] };
@@ -36,16 +36,8 @@ const SECTIONS: Section[] = [
   { id: "themes", title: "Themes", render: renderThemesSection, links: themesLinks },
 ];
 
-const THEMES: Array<{ id: string; label: string }> = [
-  { id: "", label: "System" },
-  { id: "light", label: "Light" },
-  { id: "dark", label: "Dark" },
-  { id: "playful", label: "Playful" },
-  { id: "brutalist", label: "Brutalist" },
-];
-
 // Sets the theme for the whole page, and keeps it in the URL, so a reload or
-// a shared link opens in the same theme, as does the vanilla demo
+// a shared link opens in the same theme, as do the site's other pages
 function chooseTheme(event: Event) {
   const theme = (event.currentTarget as HTMLSelectElement).value;
   if (theme) document.documentElement.setAttribute("data-theme", theme);
@@ -54,8 +46,7 @@ function chooseTheme(event: Event) {
   if (theme) params.set("theme", theme);
   else params.delete("theme");
   history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}${location.hash}`);
-  const vanillaLink = document.getElementById("vanilla-link") as HTMLAnchorElement | null;
-  if (vanillaLink) vanillaLink.href = vanillaHref("../", theme);
+  updateThemeLinks(theme);
 }
 
 function themeSwitcher(initialTheme: string): KlodsNode {
