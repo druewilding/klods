@@ -44,7 +44,7 @@ Never add CSS without a builder. Never add a builder without a docs example. The
 
 1. **CSS** in `packages/klods-css/src/components/_<name>.scss`:
    - Use BEM: `.klods-{name}`, `.klods-{name}__element`, `.klods-{name}--modifier`
-   - Use design tokens (`var(--klods-*)`) — never hardcode colours or sizes
+   - Use design tokens (`var(--klods-*)`) — never hardcode colors or sizes
    - Put styles inside `@layer klods.components { … }`
    - Add a `@use` line for the new file in `packages/klods-css/src/_components.scss`
 
@@ -70,7 +70,7 @@ Never add CSS without a builder. Never add a builder without a docs example. The
 - All design tokens live in `_tokens.scss` as CSS custom properties on `:root`
 - Token naming: `--klods-{category}-{name}` (e.g. `--klods-color-accent`, `--klods-space-4`)
 - BEM naming: `klods-{block}`, `klods-{block}__element`, `klods-{block}--modifier`
-- Never use `!important`. Never hardcode colours or spacing values.
+- Never use `!important`. Never hardcode colors or spacing values.
 - Colors live as mixins in `_palettes.scss` (`light-colors`, `dark-colors`, `derived-tokens`)
 - With no `data-theme`, klods follows the system light/dark setting. Themes override tokens in `_themes.scss` via `[data-theme="light|dark|playful|brutalist"]`, and each theme writes a full palette plus `derived-tokens` so themes nest cleanly
 

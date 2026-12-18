@@ -12,5 +12,5 @@ export const push = builder({ tag: "span", base: "klods-push" });
 // Renders a <div class="klods-fill">.
 // Grows to fill available flex/grid space (flex: 1 1 auto).
 // Useful as a wrapper when you need one slot to absorb leftover room —
-// e.g. equal-width side groups in a header to centre a middle item.
+// e.g. equal-width side groups in a header to center a middle item.
 export const fill = builder({ tag: "div", base: "klods-fill" });

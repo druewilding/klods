@@ -9,8 +9,12 @@ export const anchor = "narrow-content";
 export const examples: KlodsNode[] = [
   example({
     title: "Narrow content",
-    description: "`content({ narrow: true })` caps the main column at --klods-content-max and centres it.",
+    description: "`content({ narrow: true })` caps the main column at --klods-content-max and centers it.",
     render: () =>
-      page([header("Header"), content({ narrow: true }, box("Narrow column — capped and centred.")), footer("Footer")]),
+      page([
+        header("Header"),
+        content({ narrow: true }, box("Narrow column — capped and centered.")),
+        footer("Footer"),
+      ]),
   }),
 ];
