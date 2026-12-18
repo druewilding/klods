@@ -1,0 +1,76 @@
+@layer klods.components {
+  // ── Menu ──────────────────────────────────────────────────────────────
+  // A list of actions, for a right-click menu or one that drops down from a
+  // button. showMenu() in klods-js opens one where it's needed, as
+  // .klods-menu--floating; without that it sits in the page like any block.
+  .klods-menu {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 14rem;
+    padding: var(--klods-space-1);
+    background: var(--klods-color-bg);
+    border: 1px solid var(--klods-color-border);
+    border-radius: var(--klods-radius-md);
+    box-shadow: var(--klods-shadow-lg);
+    font-size: var(--klods-font-size-sm);
+  }
+
+  // Placed by showMenu(), at the click or under the button that opened it
+  .klods-menu--floating {
+    position: fixed;
+    z-index: 30; // above tooltips (10) and toasts (20)
+  }
+
+  .klods-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--klods-space-2);
+    width: 100%;
+    padding: var(--klods-space-1) var(--klods-space-4);
+    font: inherit;
+    font-weight: 600;
+    color: var(--klods-color-fg);
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--klods-radius-sm);
+    cursor: pointer;
+    transition: background var(--klods-transition);
+  }
+
+  // The item whose submenu is open stays lit while you're in the submenu
+  .klods-menu__item:hover,
+  .klods-menu__item--open {
+    background: var(--klods-color-surface-2);
+  }
+
+  // Dimmed, as disabled buttons are
+  .klods-menu__item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  .klods-menu__label {
+    flex: 1;
+  }
+
+  .klods-menu__shortcut,
+  .klods-menu__arrow {
+    margin-left: var(--klods-space-4);
+    color: var(--klods-color-muted);
+    font-weight: 400;
+  }
+
+  .klods-menu__separator {
+    height: 1px;
+    margin: var(--klods-space-1) 0;
+    background: var(--klods-color-border);
+  }
+
+  // A line at the top, or right after another, separates nothing
+  .klods-menu__separator:first-child,
+  .klods-menu__separator + .klods-menu__separator {
+    display: none;
+  }
+}

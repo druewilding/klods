@@ -58,3 +58,24 @@ test("a long modal scrolls its body, keeping its header and actions in view", as
 
   await expect(page).toHaveScreenshot(["default", "modal-long-content-open.png"]);
 });
+
+test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 480 });
+  await page.goto("/klods/#menu-right-click", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  const area = page.locator("#menu-right-click .docs-example__preview .klods-box");
+  await area.click({ button: "right", position: { x: 40, y: 10 } });
+
+  const menus = page.locator(".klods-menu--floating");
+  await expect(menus).toHaveCount(1);
+  await expect(menus.getByRole("menuitem", { name: "Copy" })).toBeFocused();
+  await menus.getByRole("menuitem", { name: "Share" }).hover();
+  await expect(menus).toHaveCount(2);
+  await expect(menus.nth(1).getByRole("menuitem", { name: "Email" })).toBeInViewport();
+
+  await expect(page).toHaveScreenshot(["default", "menu-right-click-open.png"]);
+
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(menus).toHaveCount(0);
+});
