@@ -118,6 +118,47 @@ describe("showMenu", () => {
     expect(open()).toHaveLength(0);
   });
 
+  it("closes with Tab", () => {
+    rightClick([{ label: "Copy", run: () => {} }]);
+    key("Tab");
+    expect(open()).toHaveLength(0);
+  });
+
+  it("leaves keys pressed elsewhere on the page alone", () => {
+    rightClick([{ label: "Copy", run: () => {} }]);
+    const input = document.createElement("input");
+    document.body.append(input);
+    input.focus();
+    const arrow = new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true });
+    input.dispatchEvent(arrow);
+    expect(arrow.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(input);
+  });
+
+  it("closes the open submenu when you point at a disabled item", () => {
+    rightClick([
+      { label: "Share", items: [{ label: "Email", run: () => {} }] },
+      { label: "Paste", disabled: true },
+    ]);
+    const [share, paste] = items(open()[0]);
+    share.dispatchEvent(new PointerEvent("pointerenter"));
+    expect(open()).toHaveLength(2);
+    paste!.dispatchEvent(new PointerEvent("pointerenter"));
+    expect(open()).toHaveLength(1);
+    expect(share.classList).not.toContain("klods-menu__item--open");
+  });
+
+  it("tells screen readers which menus are open, and names each submenu", () => {
+    rightClick([{ label: "Share", items: [{ label: "Email", run: () => {} }] }]);
+    const share = items(open()[0])[0];
+    expect(share.getAttribute("aria-expanded")).toBe("false");
+    key("ArrowRight");
+    expect(share.getAttribute("aria-expanded")).toBe("true");
+    expect(open()[1]!.getAttribute("aria-label")).toBe("Share");
+    key("ArrowLeft");
+    expect(share.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("keeps only one menu open", () => {
     rightClick([{ label: "Copy", run: () => {} }]);
     rightClick([{ label: "Paste", run: () => {} }]);
@@ -128,5 +169,62 @@ describe("showMenu", () => {
     rightClick([{ label: "Copy", run: () => {} }]);
     expect(open()[0].style.left).toBe("10px");
     expect(open()[0].style.top).toBe("20px");
+  });
+});
+
+describe("showMenu from a button", () => {
+  const items: MenuEntry[] = [{ label: "Archive", run: () => {} }];
+  const open = () => document.querySelectorAll(".klods-menu");
+
+  function actionsButton(parent: HTMLElement = document.body) {
+    const b = document.createElement("button");
+    b.textContent = "Actions";
+    b.addEventListener("click", (event) => showMenu(event, items));
+    parent.append(b);
+    return b;
+  }
+
+  afterEach(() => {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    document.body.replaceChildren();
+    vi.restoreAllMocks();
+  });
+
+  it("closes when the button is clicked again", () => {
+    const b = actionsButton();
+    b.click();
+    expect(open()).toHaveLength(1);
+    b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    b.click();
+    expect(open()).toHaveLength(0);
+  });
+
+  it("marks the button expanded while its menu is open, and names the menu after it", () => {
+    const b = actionsButton();
+    b.click();
+    expect(b.getAttribute("aria-expanded")).toBe("true");
+    expect(open()[0]!.getAttribute("aria-label")).toBe("Actions");
+    b.click();
+    expect(b.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("opens inside an open dialog, which makes the rest of the page unusable", () => {
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("open", "");
+    document.body.append(dialog);
+    actionsButton(dialog).click();
+    expect(open()[0]!.parentElement).toBe(dialog);
+  });
+
+  it("opens above the button when there's no room below", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains("klods-menu")
+        ? new DOMRect(0, 0, 200, 100)
+        : new DOMRect(10, window.innerHeight - 40, 80, 30);
+    });
+    actionsButton().click();
+    const menuEl = open()[0] as HTMLElement;
+    expect(menuEl.style.top).toBe(`${window.innerHeight - 40 - 100 - 4}px`);
+    expect(menuEl.style.left).toBe("10px");
   });
 });

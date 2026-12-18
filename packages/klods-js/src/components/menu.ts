@@ -39,6 +39,7 @@ export function menuItem(
       type: "button",
       role: "menuitem",
       "aria-haspopup": submenu ? "menu" : undefined,
+      "aria-expanded": submenu ? "false" : undefined,
       ...rest,
       class: classNames(["klods-menu__item", classNames(extraClass as KlodsAttrs["class"])]),
     },
@@ -75,15 +76,24 @@ export type MenuEntry =
     };
 
 let closeOpenMenu: (() => void) | null = null;
+// The element whose click opened the menu that's open, so a second click closes it
+let openMenuTrigger: Element | null = null;
 
-// Puts a menu at x, y, or at altX if it would go off the right, and always
-// inside the window
-function place(menuEl: HTMLElement, x: number, y: number, altX = x) {
+// How far a menu keeps from the window's edges, its button, and the item that
+// opened it, in pixels
+const EDGE = 4;
+const BUTTON_GAP = 4;
+const SUBMENU_GAP = 2;
+
+// Puts a menu at x, y, and always inside the window. If it would go off the
+// right it goes at altX, and if it would go off the bottom, at altY.
+function place(menuEl: HTMLElement, x: number, y: number, altX = x, altY = y) {
   const { innerWidth, innerHeight } = window;
   const { width, height } = menuEl.getBoundingClientRect();
-  const left = x + width > innerWidth - 4 ? altX : x;
-  menuEl.style.left = `${Math.max(4, Math.min(left, innerWidth - width - 4))}px`;
-  menuEl.style.top = `${Math.max(4, Math.min(y, innerHeight - height - 4))}px`;
+  const left = x + width > innerWidth - EDGE ? altX : x;
+  const top = y + height > innerHeight - EDGE ? altY : y;
+  menuEl.style.left = `${Math.max(EDGE, Math.min(left, innerWidth - width - EDGE))}px`;
+  menuEl.style.top = `${Math.max(EDGE, Math.min(top, innerHeight - height - EDGE))}px`;
 }
 
 const entries = (menuEl: HTMLElement) => [
@@ -93,16 +103,29 @@ const entries = (menuEl: HTMLElement) => [
 /**
  * Opens a menu of `items`: at the click for a right-click (`contextmenu`), or
  * under the element that opened it for any other event, such as a button's
- * click. It stays inside the window. ↑ and ↓ move through the items, Escape
- * closes it, and so does a click outside it, scrolling the page, resizing the
- * window or the window losing focus. The focus then goes back to where it
- * was. Only one menu is open at a time.
+ * click, and above it if there's no room below. It stays inside the window,
+ * and shows above everything else, open dialogs too. ↑ and ↓ move through the
+ * items, and Escape or Tab closes it, as do a click outside it, clicking the
+ * button that opened it again, scrolling the page, resizing the window or the
+ * window losing focus. The focus then goes back to where it was. Only one menu
+ * is open at a time.
  */
 export function showMenu(event: Event, items: MenuEntry[]): void {
   event.preventDefault();
+  const origin = event.currentTarget instanceof Element ? event.currentTarget : null;
+  const trigger = event.type === "contextmenu" ? null : origin;
+  // A second click on the button that opened the menu closes it
+  if (closeOpenMenu && trigger && trigger === openMenuTrigger) {
+    closeOpenMenu();
+    return;
+  }
   closeOpenMenu?.();
   // Where the focus goes back to when the menu closes
   const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  // Inside an open dialog, the rest of the page can't be used, so the menu
+  // goes in the dialog
+  const clicked = origin ?? (event.target instanceof Element ? event.target : null);
+  const host = clicked?.closest("dialog[open]") ?? document.body;
 
   // The open menus, the first one and then each submenu
   const panels: { el: HTMLElement; opener: HTMLButtonElement | null }[] = [];
@@ -113,13 +136,17 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
       const { el: panel, opener } = panels.pop()!;
       panel.remove();
       opener?.classList.remove("klods-menu__item--open");
+      opener?.setAttribute("aria-expanded", "false");
     }
   }
 
   function openPanel(list: MenuEntry[], level: number, opener: HTMLButtonElement | null) {
     closeFrom(level);
+    // Named after the item or button that opened it, for screen readers
+    const name = (opener?.querySelector(".klods-menu__label") ?? trigger)?.textContent?.trim() || undefined;
     const panel = menu(
-      { class: "klods-menu--floating" },
+      // A popover, so it shows in the top layer, above everything else
+      { class: "klods-menu--floating", popover: "manual", "aria-label": name },
       list.map((item) =>
         item === "-"
           ? menuSeparator()
@@ -128,17 +155,20 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
               item.label
             )
       )
-    ).render(document.body);
+    ).render(host);
+    panel.showPopover?.();
     const buttons = [...panel.querySelectorAll<HTMLButtonElement>(".klods-menu__item")];
     list
       .filter((item) => item !== "-")
       .forEach((item, i) => {
         const b = buttons[i]!;
         b.addEventListener("pointerenter", () => {
+          // Pointing at another item closes the submenu that's open, even
+          // when that item is disabled
+          if (b.disabled || !item.items) closeFrom(level + 1);
           if (b.disabled) return;
           b.focus();
           if (item.items) openSub(b, level);
-          else closeFrom(level + 1);
         });
         if (item.items) {
           submenus.set(b, item.items);
@@ -158,22 +188,30 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
     if (panels[level + 1]?.opener !== opener) {
       const panel = openPanel(submenus.get(opener)!, level + 1, opener);
       const rect = opener.getBoundingClientRect();
-      const width = panel.getBoundingClientRect().width;
-      place(panel, rect.right + 2, rect.top - 4, rect.left - width - 2);
+      const { width, height } = panel.getBoundingClientRect();
+      place(
+        panel,
+        rect.right + SUBMENU_GAP,
+        rect.top - EDGE,
+        rect.left - width - SUBMENU_GAP,
+        rect.bottom + EDGE - height
+      );
       opener.classList.add("klods-menu__item--open");
+      opener.setAttribute("aria-expanded", "true");
     }
     if (focus) entries(panels[level + 1]!.el)[0]?.focus();
   }
 
   const root = openPanel(items, 0, null);
+  const { height } = root.getBoundingClientRect();
   // Under the element that opened it, or where the right-click was
-  const target = event.currentTarget instanceof Element ? event.currentTarget : null;
-  if (event.type === "contextmenu" || !target) {
-    const { clientX = 0, clientY = 0 } = event as MouseEvent;
-    place(root, clientX, clientY);
+  if (trigger) {
+    const rect = trigger.getBoundingClientRect();
+    place(root, rect.left, rect.bottom + BUTTON_GAP, rect.left, rect.top - height - BUTTON_GAP);
+    trigger.setAttribute("aria-expanded", "true");
   } else {
-    const rect = target.getBoundingClientRect();
-    place(root, rect.left, rect.bottom + 4);
+    const { clientX = 0, clientY = 0 } = event as MouseEvent;
+    place(root, clientX, clientY, clientX, clientY - height);
   }
   entries(root)[0]?.focus();
 
@@ -181,8 +219,15 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
     panels.findIndex((panel) => node instanceof Node && panel.el.contains(node));
 
   function onKey(keyEvent: KeyboardEvent) {
-    const level = Math.max(0, levelOf(document.activeElement));
     const { key } = keyEvent;
+    const level = levelOf(document.activeElement);
+    // Tab leaves the menu, so it closes, and the focus moves on from where it was
+    if (key === "Tab") return close();
+    // Keys pressed anywhere else on the page are theirs, apart from Escape
+    if (level === -1) {
+      if (key === "Escape") close();
+      return;
+    }
     if (!["Escape", "ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(key)) return;
     keyEvent.preventDefault();
     keyEvent.stopPropagation();
@@ -204,6 +249,8 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
     }
   }
   function onPointer(pointerEvent: PointerEvent) {
+    // A click on the button that opened it is left to its click, which closes it
+    if (trigger && pointerEvent.target instanceof Node && trigger.contains(pointerEvent.target)) return;
     if (levelOf(pointerEvent.target) === -1) close();
   }
   // The menu stays where it is in the window, so when the page moves under
@@ -214,6 +261,7 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   function close() {
     const focusInMenu = levelOf(document.activeElement) !== -1;
     closeFrom(0);
+    trigger?.setAttribute("aria-expanded", "false");
     // Without scrolling back to it, if the page was scrolled
     if (focusInMenu) returnFocus?.focus({ preventScroll: true });
     document.removeEventListener("keydown", onKey, true);
@@ -222,6 +270,7 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
     window.removeEventListener("resize", close);
     window.removeEventListener("blur", close);
     closeOpenMenu = null;
+    openMenuTrigger = null;
   }
 
   document.addEventListener("keydown", onKey, true);
@@ -230,4 +279,5 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   window.addEventListener("resize", close);
   window.addEventListener("blur", close);
   closeOpenMenu = close;
+  openMenuTrigger = trigger;
 }

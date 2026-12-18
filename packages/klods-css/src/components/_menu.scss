@@ -6,19 +6,24 @@
   .klods-menu {
     display: inline-flex;
     flex-direction: column;
-    min-width: 14rem;
+    min-width: var(--klods-menu-min-width);
     padding: var(--klods-space-1);
-    background: var(--klods-color-bg);
+    color: var(--klods-color-fg);
+    background: var(--klods-menu-bg);
     border: 1px solid var(--klods-color-border);
-    border-radius: var(--klods-radius-md);
+    border-radius: var(--klods-menu-radius);
     box-shadow: var(--klods-shadow-lg);
     font-size: var(--klods-font-size-sm);
   }
 
-  // Placed by showMenu(), at the click or under the button that opened it
+  // Placed by showMenu(), at the click or under the button that opened it. It's
+  // a popover, so it shows in the top layer, above everything else, open
+  // dialogs too. A popover is put in the middle of the window by default, so
+  // that's undone, for showMenu() to set where it goes.
   .klods-menu--floating {
     position: fixed;
-    z-index: 30; // above tooltips (10) and toasts (20)
+    inset: auto;
+    margin: 0;
   }
 
   .klods-menu__item {
@@ -81,8 +86,9 @@
     background: var(--klods-color-border);
   }
 
-  // A line at the top, or right after another, separates nothing
+  // A line at the top or the bottom, or right after another, separates nothing
   .klods-menu__separator:first-child,
+  .klods-menu__separator:last-child,
   .klods-menu__separator + .klods-menu__separator {
     display: none;
   }
