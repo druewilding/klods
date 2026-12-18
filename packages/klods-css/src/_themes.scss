@@ -51,7 +51,9 @@
     --klods-radius-sm: 8px;
     --klods-radius-md: 16px;
     --klods-radius-lg: 28px;
-    --klods-font-sans: "Comic Sans MS", "Comic Sans", ui-rounded, system-ui, sans-serif;
+    // Comic Sans comes with Windows and macOS. Linux often has Comic Neue, a
+    // free font drawn after it, and iPhones and iPads have Chalkboard instead
+    --klods-font-sans: "Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
 
     --klods-code-bg: #ffeef8;
     --klods-code-fg: #2a1a3a;
