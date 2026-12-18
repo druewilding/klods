@@ -187,6 +187,12 @@
     min-height: 7rem;
   }
 
+  // With rows, the rows decide its height. It can still be dragged down to
+  // one line, but no smaller.
+  .klods-textarea[rows] {
+    min-height: calc(1lh + 2 * var(--klods-space-2) + 2px);
+  }
+
   .klods-help {
     font-size: var(--klods-font-size-sm);
     color: var(--klods-color-muted);

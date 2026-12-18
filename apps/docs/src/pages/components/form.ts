@@ -120,6 +120,15 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
+    title: "Form - Textarea with rows",
+    description: "Pass rows to choose how tall a textarea is. Without it, a textarea is about five lines tall.",
+    render: () =>
+      field({ label: "Description", help: "Optional." }, (id) =>
+        textarea({ id, rows: 2, placeholder: "A line or two about it…" })
+      ),
+  }),
+
+  example({
     title: "Form - Input types",
     description: "The `input` builder works with any native `type`. Each renders with the same base styling.",
     render: () =>
