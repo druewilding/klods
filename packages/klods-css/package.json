@@ -24,7 +24,8 @@
   },
   "type": "module",
   "scripts": {
-    "build": "npm run build:css && npm run build:min && npm run build:js",
+    "build": "npm run build:css && npm run build:min && npm run build:js && npm run build:fonts",
+    "build:fonts": "mkdir -p dist/fonts && cp src/fonts/* dist/fonts/",
     "build:css": "sass src/klods.scss dist/klods.css --style=expanded --no-source-map",
     "build:js": "cp src/klods.js dist/klods.js",
     "build:min": "sass src/klods.scss dist/klods.min.css --style=compressed --no-source-map",
