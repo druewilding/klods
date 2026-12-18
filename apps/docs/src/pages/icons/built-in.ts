@@ -1,6 +1,7 @@
 import type { KlodsNode } from "klods-js";
 import {
   branchIcon,
+  branchPlusIcon,
   checkCircleIcon,
   chevDownIcon,
   chevLeftIcon,
@@ -16,6 +17,7 @@ import {
   externalLinkIcon,
   eyeIcon,
   eyeOffIcon,
+  fetchIcon,
   folderIcon,
   infoCircleIcon,
   list,
@@ -43,6 +45,7 @@ export const examples: KlodsNode[] = [
     render: () =>
       cluster({ gap: 5 }, [
         stack({ gap: 2, inline: true }, [branchIcon(), code("branchIcon")]),
+        stack({ gap: 2, inline: true }, [branchPlusIcon(), code("branchPlusIcon")]),
         stack({ gap: 2, inline: true }, [checkCircleIcon(), code("checkCircleIcon")]),
         stack({ gap: 2, inline: true }, [chevDownIcon(), code("chevDownIcon")]),
         stack({ gap: 2, inline: true }, [chevLeftIcon(), code("chevLeftIcon")]),
@@ -56,6 +59,7 @@ export const examples: KlodsNode[] = [
         stack({ gap: 2, inline: true }, [externalLinkIcon(), code("externalLinkIcon")]),
         stack({ gap: 2, inline: true }, [eyeIcon(), code("eyeIcon")]),
         stack({ gap: 2, inline: true }, [eyeOffIcon(), code("eyeOffIcon")]),
+        stack({ gap: 2, inline: true }, [fetchIcon(), code("fetchIcon")]),
         stack({ gap: 2, inline: true }, [folderIcon(), code("folderIcon")]),
         stack({ gap: 2, inline: true }, [infoCircleIcon(), code("infoCircleIcon")]),
         stack({ gap: 2, inline: true }, [menuIcon(), code("menuIcon")]),
