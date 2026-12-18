@@ -92,7 +92,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Modal — long content",
     description:
-      "A modal is never taller than the window. When its body has more to show, the body scrolls, so the title, the × and the actions stay in view.",
+      "A modal is at most 36rem tall, or 80% of the window. When its body has more to show, the body scrolls, with a scrollbar that stays in view, and the title, the × and the actions stay put.",
     render: () =>
       div([
         modalTrigger("Read the terms"),
