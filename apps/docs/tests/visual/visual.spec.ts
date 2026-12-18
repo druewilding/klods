@@ -9,6 +9,9 @@ const THEMES = [
 
 for (const { name: theme, param } of THEMES) {
   test(`${theme} theme`, async ({ page }) => {
+    // Three times the usual 30 seconds: each theme screenshots every example,
+    // and on main all four themes run at once
+    test.slow();
     const url = param ? `/klods/?theme=${param}` : "/klods/";
     await page.goto(url, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);

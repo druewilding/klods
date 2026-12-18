@@ -18,7 +18,10 @@ permissions:
 jobs:
   visual:
     name: Visual regression tests
-    runs-on: macos-latest
+    # The snapshots are made on macOS 26, and text is drawn a little
+    # differently on each macOS. macos-latest would move to a new one without
+    # warning, and every snapshot would fail
+    runs-on: macos-26
 
     steps:
       - uses: actions/checkout@v7
