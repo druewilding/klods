@@ -111,5 +111,9 @@ jobs:
             @esbuild/linux-x64@$(node -p "require('./node_modules/esbuild/package.json').version") \
             @rollup/rollup-linux-x64-gnu@$(node -p "require('./node_modules/rollup/package.json').version")
 
+      # Only for what gets published. The build and test tools get new
+      # advisories all the time, and they don't reach anyone who installs
+      # klods, so Update please fixes those instead of every pull request
+      # failing until someone does.
       - name: Audit dependencies
-        run: npm audit --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
