@@ -104,6 +104,20 @@ describe("showMenu", () => {
     expect(open()).toHaveLength(0);
   });
 
+  it("closes when the page scrolls, but not when the menu does", () => {
+    rightClick([{ label: "Copy", run: () => {} }]);
+    open()[0].dispatchEvent(new Event("scroll"));
+    expect(open()).toHaveLength(1);
+    document.dispatchEvent(new Event("scroll"));
+    expect(open()).toHaveLength(0);
+  });
+
+  it("closes when the window is resized", () => {
+    rightClick([{ label: "Copy", run: () => {} }]);
+    window.dispatchEvent(new Event("resize"));
+    expect(open()).toHaveLength(0);
+  });
+
   it("keeps only one menu open", () => {
     rightClick([{ label: "Copy", run: () => {} }]);
     rightClick([{ label: "Paste", run: () => {} }]);

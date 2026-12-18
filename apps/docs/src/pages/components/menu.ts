@@ -24,7 +24,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Menu — right-click",
     description:
-      "`showMenu(event, items)` opens a menu where you right-clicked, inside the window. ↑ and ↓ move through it, and → or a click opens a submenu. ← or Escape goes back, and a click outside closes it.",
+      "`showMenu(event, items)` opens a menu where you right-clicked, inside the window. ↑ and ↓ move through it, and → or a click opens a submenu. ← or Escape goes back. A click outside or scrolling the page closes it.",
     ruby: false,
     render: () =>
       box(

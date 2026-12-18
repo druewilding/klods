@@ -94,8 +94,9 @@ const entries = (menuEl: HTMLElement) => [
  * Opens a menu of `items`: at the click for a right-click (`contextmenu`), or
  * under the element that opened it for any other event, such as a button's
  * click. It stays inside the window. ↑ and ↓ move through the items, Escape
- * closes it, and so does a click outside it or the window losing focus. The
- * focus then goes back to where it was. Only one menu is open at a time.
+ * closes it, and so does a click outside it, scrolling the page, resizing the
+ * window or the window losing focus. The focus then goes back to where it
+ * was. Only one menu is open at a time.
  */
 export function showMenu(event: Event, items: MenuEntry[]): void {
   event.preventDefault();
@@ -205,18 +206,28 @@ export function showMenu(event: Event, items: MenuEntry[]): void {
   function onPointer(pointerEvent: PointerEvent) {
     if (levelOf(pointerEvent.target) === -1) close();
   }
+  // The menu stays where it is in the window, so when the page moves under
+  // it, it closes. Scrolling inside the menu doesn't count.
+  function onScroll(scrollEvent: Event) {
+    if (levelOf(scrollEvent.target) === -1) close();
+  }
   function close() {
     const focusInMenu = levelOf(document.activeElement) !== -1;
     closeFrom(0);
-    if (focusInMenu) returnFocus?.focus();
+    // Without scrolling back to it, if the page was scrolled
+    if (focusInMenu) returnFocus?.focus({ preventScroll: true });
     document.removeEventListener("keydown", onKey, true);
     document.removeEventListener("pointerdown", onPointer, true);
+    document.removeEventListener("scroll", onScroll, true);
+    window.removeEventListener("resize", close);
     window.removeEventListener("blur", close);
     closeOpenMenu = null;
   }
 
   document.addEventListener("keydown", onKey, true);
   document.addEventListener("pointerdown", onPointer, true);
+  document.addEventListener("scroll", onScroll, true);
+  window.addEventListener("resize", close);
   window.addEventListener("blur", close);
   closeOpenMenu = close;
 }
