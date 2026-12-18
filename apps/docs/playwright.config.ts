@@ -17,9 +17,9 @@ export default defineConfig({
     // Disable animations for stable screenshots
     reducedMotion: "reduce",
   },
+  // Run through tests/visual/docker.sh, so this starts inside Docker
   webServer: {
-    command: "npm run preview",
+    command: "node tests/visual/serve.mjs",
     url: "http://localhost:4173/klods/",
-    reuseExistingServer: !process.env.CI,
   },
 });

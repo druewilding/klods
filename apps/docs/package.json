@@ -9,9 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:a11y": "playwright test --config playwright.a11y.config.ts",
-    "test:visual": "playwright test",
-    "test:visual:pr": "playwright test --grep 'default theme'",
-    "test:visual:update": "playwright test --update-snapshots",
+    "test:visual": "tests/visual/docker.sh",
+    "test:visual:pr": "tests/visual/docker.sh --grep 'default theme'",
+    "test:visual:update": "tests/visual/docker.sh --update-snapshots",
     "test:watch": "vitest"
   },
   "dependencies": {
