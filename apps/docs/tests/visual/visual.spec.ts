@@ -135,7 +135,15 @@ for (const { name: theme } of THEMES) {
     const choice = theme === "default" ? "Light" : theme[0]!.toUpperCase() + theme.slice(1);
     await demo.getByText(choice, { exact: true }).click();
     await page.mouse.move(0, 0);
-    await expect(demo.locator(".landing-demo__frame")).toHaveScreenshot([theme, "landing-demo.png"]);
+    const frame = demo.locator(".landing-demo__frame");
+    // Onto a whole pixel, as for the examples above, so its screenshot doesn't
+    // depend on the height of what's above it
+    await frame.evaluate((el: HTMLElement) => {
+      el.style.marginTop = "";
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.marginTop = `${Math.ceil(top) - top}px`;
+    });
+    await expect(frame).toHaveScreenshot([theme, "landing-demo.png"]);
   });
 }
 

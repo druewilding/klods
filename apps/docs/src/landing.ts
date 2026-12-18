@@ -140,7 +140,7 @@ function chooseDemoTheme(event: Event) {
 }
 
 function demo(): KlodsNode {
-  return stack({ gap: 3, class: "landing-demo" }, [
+  return stack({ gap: 4, class: "landing-demo" }, [
     cluster({ class: "landing-demo__bar" }, [
       p({ class: "klods-muted" }, "Made only of klods pieces. Try it in another theme:"),
       segmented({
@@ -188,8 +188,8 @@ const RUBY_SOURCE = `card([
 
 function threeWays(): KlodsNode {
   return section({ "aria-labelledby": "three-ways", class: "landing-section" }, [
-    stack({ gap: 5 }, [
-      stack({ gap: 2 }, [
+    stack({ gap: 7 }, [
+      stack({ gap: 3 }, [
         h2({ id: "three-ways" }, "Three ways to build"),
         lead(
           "Let the builders write the class names for you, in TypeScript or Ruby, or write them yourself in plain HTML."
@@ -239,7 +239,7 @@ function features(): KlodsNode {
   return section({ "aria-labelledby": "why-klods", class: "landing-section" }, [
     h2({ id: "why-klods", class: "klods-sr-only" }, "Why klods"),
     grid(
-      { fit: true, gap: 4, class: "landing-features" },
+      { fit: true, gap: 5, class: "landing-features" },
       FEATURES.map(({ title, text }) => card([cardTitle(title), cardBody(p(text))]))
     ),
   ]);
@@ -294,14 +294,14 @@ const SITES = [
 
 function usedIn(): KlodsNode {
   return section({ "aria-labelledby": "used-in", class: "landing-section" }, [
-    stack({ gap: 5 }, [
-      stack({ gap: 2 }, [
+    stack({ gap: 7 }, [
+      stack({ gap: 3 }, [
         h2({ id: "used-in" }, "Where klods is used"),
         lead("These sites and apps are built with klods. They look different, but they're made of the same bricks."),
       ]),
       el(
         "ul",
-        { class: "klods-grid klods-grid--fit klods-grid--gap-4 landing-sites", role: "list" },
+        { class: "klods-grid klods-grid--fit klods-grid--gap-5 landing-sites", role: "list" },
         SITES.map(({ name, url, text }) =>
           el("li", card({ class: "landing-site" }, [cardTitle(link({ href: url }, name)), cardBody(p(text))]))
         )
@@ -314,9 +314,9 @@ function usedIn(): KlodsNode {
 
 function hero(): KlodsNode {
   return section({ "aria-labelledby": "hero-title", class: "landing-hero" }, [
-    stack({ gap: 5, class: "landing-hero__text" }, [
+    stack({ gap: 6, class: "landing-hero__text" }, [
       img({ src: "./klods-icon.svg", alt: "", width: 96, height: 96, class: "landing-hero__bricks" }),
-      stack({ gap: 3 }, [
+      stack({ gap: 4 }, [
         badge({ variant: "accent", class: "landing-hero__kicker" }, "Klods is Danish for brick"),
         h1({ id: "hero-title", class: "landing-hero__title" }, "Build with bricks"),
         lead({ class: "landing-hero__lead" }, "Tiny, themeable pieces that snap together like lego."),
@@ -333,14 +333,14 @@ function hero(): KlodsNode {
 
 function openSource(): KlodsNode {
   return section({ "aria-labelledby": "open-source", class: "landing-section" }, [
-    stack({ gap: 4 }, [
-      stack({ gap: 2 }, [
+    stack({ gap: 6 }, [
+      stack({ gap: 3 }, [
         h2({ id: "open-source" }, "Free and open source"),
         lead(
           "klods is free to use in anything you make, under the MIT license. It's built in the open on GitHub, and contributions are welcome: bug reports, ideas and pull requests."
         ),
       ]),
-      cluster({ gap: 2 }, [
+      cluster({ gap: 3 }, [
         ghostLink({ href: `${GITHUB}/issues` }, [
           span("Report a bug or suggest an idea"),
           externalLinkIcon({ size: "small" }),
@@ -357,7 +357,7 @@ function openSource(): KlodsNode {
 
 function nextSteps(): KlodsNode {
   return section({ "aria-labelledby": "next-steps", class: "landing-section landing-next" }, [
-    stack({ gap: 4 }, [
+    stack({ gap: 5 }, [
       h2({ id: "next-steps" }, "Start building"),
       p("The docs show every piece, with the HTML, TypeScript and Ruby that made it."),
       cluster({ class: "landing-hero__actions" }, [

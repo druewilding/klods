@@ -4,9 +4,14 @@
   overflow-x: clip;
 }
 
-/* Each section after the first already has a line and room above it */
 .landing .klods-content {
-  padding-block: var(--klods-space-7);
+  padding-block: var(--klods-space-8);
+}
+
+/* More room above each section's line, and below it, than klods gives */
+.landing .klods-section + .klods-section {
+  margin-block-start: var(--klods-space-8);
+  padding-block-start: var(--klods-space-8);
 }
 
 .landing h1,
@@ -26,7 +31,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--klods-space-7);
+  gap: var(--klods-space-8);
 }
 
 /* A soft glow in the accent color behind the top of the page */
@@ -135,7 +140,7 @@
 .landing-three-ways {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: var(--klods-space-6);
+  gap: var(--klods-space-7);
   align-items: start;
 }
 
@@ -182,8 +187,9 @@
 
 /* ── Start building ───────────────────────────────────────────────────── */
 
-.landing-next {
-  padding: var(--klods-space-7) var(--klods-space-5);
+/* The same room above and below, even after the section rule above */
+.landing .landing-next {
+  padding: var(--klods-space-8) var(--klods-space-5);
   text-align: center;
   background: var(--klods-color-surface);
   border: 1px solid var(--klods-color-border);
