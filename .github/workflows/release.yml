@@ -1,45 +1,52 @@
 name: Release
 
+# Publishes a release to npm. Release please (release-please.yml) makes the
+# releases, and each one starts this. Its tag says which package it is:
+# klods-css-v2.3.0 or klods-js-v4.3.0. To publish one again, e.g. after a
+# failed run, run this by hand with its tag.
+#
+# Keep this file's name: npm's trusted publishing for both packages is set
+# up for release.yml, so it would refuse to publish from any other file.
+
 on:
-  push:
-    branches: [main]
+  release:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        description: Release to publish, like klods-css-v2.3.0
+        required: true
 
 # Trusted publishing: npm trusts this workflow directly (via GitHub's OIDC
 # token, hence id-token: write), so there's no npm token to store or renew
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
   id-token: write
 
 jobs:
-  # release-please watches commits on main and opens (or updates) a "Release PR"
-  # for each package. When that PR is merged, it creates a GitHub Release and tag.
-  release-please:
-    name: Release Please
-    runs-on: ubuntu-latest
-    outputs:
-      klods_css_released: ${{ steps.rp.outputs['packages/klods-css--release_created'] }}
-      klods_js_released: ${{ steps.rp.outputs['packages/klods-js--release_created'] }}
-      klods_css_version: ${{ steps.rp.outputs['packages/klods-css--version'] }}
-      klods_js_version: ${{ steps.rp.outputs['packages/klods-js--version'] }}
-
-    steps:
-      - uses: googleapis/release-please-action@v5
-        id: rp
-        with:
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-
-  # Publishes klods-css to npm when its release PR is merged.
-  publish-klods-css:
-    name: Publish klods-css to npm
-    needs: release-please
-    if: needs.release-please.outputs.klods_css_released == 'true'
+  publish:
+    name: Publish to npm
     runs-on: ubuntu-latest
 
     steps:
+      - id: package
+        name: Find the package
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          case "$TAG" in
+            klods-css-v*) package=klods-css ;;
+            klods-js-v*) package=klods-js ;;
+            *) echo "::error::$TAG isn't a klods-css or klods-js release" && exit 1 ;;
+          esac
+          echo "Publishing $package from $TAG"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.package.outputs.tag }}
 
       - uses: actions/setup-node@v7
         with:
@@ -50,33 +57,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build klods-css
-        run: npm run build --workspace packages/klods-css
+      - name: Build ${{ steps.package.outputs.package }}
+        run: npm run build --workspace packages/${{ steps.package.outputs.package }}
 
-      - name: Publish klods-css@${{ needs.release-please.outputs.klods_css_version }}
-        run: npm publish --workspace packages/klods-css --access public --provenance
-
-  # Publishes klods-js to npm when its release PR is merged.
-  publish-klods-js:
-    name: Publish klods-js to npm
-    needs: release-please
-    if: needs.release-please.outputs.klods_js_released == 'true'
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: npm
-          registry-url: https://registry.npmjs.org
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build klods-js
-        run: npm run build --workspace packages/klods-js
-
-      - name: Publish klods-js@${{ needs.release-please.outputs.klods_js_version }}
-        run: npm publish --workspace packages/klods-js --access public --provenance
+      - name: Publish ${{ steps.package.outputs.tag }}
+        run: npm publish --workspace packages/${{ steps.package.outputs.package }} --access public --provenance
