@@ -118,7 +118,7 @@ cd apps/docs && CI=true npm run test:a11y
 
 ### Visual regression tests
 
-These take a screenshot of every docs example and compare it with the saved one in `apps/docs/tests/visual/snapshots`. Text is drawn a little differently on each system, so the tests always run in Linux, in [Playwright's Docker image](https://playwright.dev/docs/docker). That way your computer and GitHub make exactly the same pixels, and the screenshots show what Linux readers see, fonts included.
+These take a screenshot of every docs example and compare it with the saved one in `apps/docs/tests/visual/snapshots`. Text is drawn a little differently on each system, so the tests always run in Linux, in [Playwright's Docker image](https://playwright.dev/docs/docker). That way your computer and GitHub make exactly the same pixels, and the screenshots show what Linux readers see, fonts included. The image would draw most text in a Chinese font, so `tests/visual/fonts.conf` swaps in the Liberation fonts, as wide as Arial, Times and Courier.
 
 You need Docker. On a Mac, [OrbStack](https://orbstack.dev) is quick and light:
 
