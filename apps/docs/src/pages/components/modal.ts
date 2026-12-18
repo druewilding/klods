@@ -88,4 +88,32 @@ export const examples: KlodsNode[] = [
         ),
       ]),
   }),
+
+  example({
+    title: "Modal — long content",
+    description:
+      "A modal is at most 36rem tall, or 80% of the window (`--klods-modal-max-height`). When its body has more to show, the body scrolls and the title, the × and the actions stay put. In Chrome, Edge and Safari, its scrollbar stays in view. A tooltip near the edge of a scrolling body is cut off, so keep tooltips in the header or the actions.",
+    render: () =>
+      div([
+        modalTrigger("Read the terms"),
+        modal(
+          modalPanel([
+            modalHeader([modalTitle("Terms of play"), modalClose()]),
+            modalBody([
+              p("1. Every brick snaps onto every other brick, whatever its size or color."),
+              p("2. Any brick can be taken off again, without breaking the bricks around it."),
+              p("3. Bricks come in a handful of shapes, and each shape does one job well."),
+              p("4. A brick takes its colors from the theme, so a whole build can change at once."),
+              p("5. Bricks keep their spacing to themselves, so a build lines up on its own."),
+              p("6. A brick that's switched off looks switched off, and says why when it can."),
+              p("7. Every brick can be reached with the keyboard, and shows where the focus is."),
+              p("8. A brick reads the same in light and dark, and with the motion turned down."),
+              p("9. Bricks don't need JavaScript to look right, only to do more."),
+              p("10. When a build is too big for the table, it scrolls, and the edges stay put."),
+            ]),
+            modalActions([modalDismiss({ variant: "primary" }, "Agree"), modalDismiss("Cancel")]),
+          ])
+        ),
+      ]),
+  }),
 ];

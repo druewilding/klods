@@ -42,3 +42,19 @@ for (const { name: theme, param } of THEMES) {
     }
   });
 }
+
+// The examples above only show what's on the page, not an open modal
+test("a long modal scrolls its body, keeping its header and actions in view", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 480 });
+  await page.goto("/klods/#modal-long-content", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#modal-long-content").getByRole("button", { name: "Read the terms" }).click();
+
+  const dialog = page.locator("dialog[open]");
+  const body = dialog.locator(".klods-modal__body");
+  expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await expect(dialog.getByRole("heading", { name: "Terms of play" })).toBeInViewport();
+  await expect(dialog.getByRole("button", { name: "Agree" })).toBeInViewport();
+
+  await expect(page).toHaveScreenshot(["default", "modal-long-content-open.png"]);
+});
