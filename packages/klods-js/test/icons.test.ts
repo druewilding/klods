@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { branchIcon, downloadIcon, folderIcon, uploadIcon } from "../src/index.js";
+import { branchIcon, branchPlusIcon, downloadIcon, fetchIcon, folderIcon, uploadIcon } from "../src/index.js";
 
 // Drawn as Graft's: 1.5 lines in currentColor, on klods' 16 × 16 grid
 const STROKE = '<g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
 
 describe.each([
   ["branchIcon", branchIcon],
+  ["branchPlusIcon", branchPlusIcon],
   ["downloadIcon", downloadIcon],
+  ["fetchIcon", fetchIcon],
   ["folderIcon", folderIcon],
   ["uploadIcon", uploadIcon],
 ])("%s", (_, icon) => {
