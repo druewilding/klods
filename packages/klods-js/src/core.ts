@@ -69,7 +69,7 @@ function escapeAttr(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 }
 
-/** Normalise a `class` value (string | array | record) into a clean string. */
+/** Normalize a `class` value (string | array | record) into a clean string. */
 export function classNames(input: KlodsAttrs["class"]): string {
   if (!input) return "";
   if (typeof input === "string") return input.trim();
@@ -118,7 +118,7 @@ export class KlodsNode {
     this.attrs = attrs;
     // Void tags (img, br, hr, input, …) can't have children in HTML, and
     // `.toString()` always self-closes them. Drop any children passed in at
-    // construction time so `.render()` matches that behaviour instead of
+    // construction time so `.render()` matches that behavior instead of
     // silently appending invalid DOM nodes.
     if (VOID_TAGS.has(tag)) {
       this.children = [];
@@ -231,7 +231,7 @@ export function isPropsArg(value: unknown): value is KlodsAttrs {
 }
 
 /**
- * Splits a `(propsOrChildren, children?)` argument pair into a normalised
+ * Splits a `(propsOrChildren, children?)` argument pair into a normalized
  * `[props, children]` tuple. Used by `el`, the `builder()` factory, and any
  * hand-written wrapper that wants to accept both `(props, children)` and
  * `(children)` call shapes.

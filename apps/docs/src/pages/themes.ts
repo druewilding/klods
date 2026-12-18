@@ -86,7 +86,7 @@ function cssColorToHex(color: string): string {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "#000000";
   ctx.fillStyle = "#000000";
-  ctx.fillStyle = color; // may be oklch, rgb, hex — browser normalises it
+  ctx.fillStyle = color; // may be oklch, rgb, hex — browser normalizes it
   ctx.fillRect(0, 0, 1, 1);
   const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
   return "#" + [r ?? 0, g ?? 0, b ?? 0].map((x) => x.toString(16).padStart(2, "0")).join("");

@@ -31,6 +31,6 @@ export const examples: KlodsNode[] = [
   }),
   example({
     title: "Text center",
-    render: () => textCenter([p("This text is centred using the text-center utility.")]),
+    render: () => textCenter([p("This text is centered using the text-center utility.")]),
   }),
 ];

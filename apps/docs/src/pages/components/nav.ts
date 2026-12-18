@@ -54,7 +54,7 @@ export const examples: KlodsNode[] = [
         p([
           "The ",
           code("toggleSidebar"),
-          " helper auto-wires the backdrop-dismiss and nav-link-close behaviour on first call — no extra setup required.",
+          " helper auto-wires the backdrop-dismiss and nav-link-close behavior on first call — no extra setup required.",
         ]),
       ]),
   }),

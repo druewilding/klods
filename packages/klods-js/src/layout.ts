@@ -29,7 +29,7 @@ export const header = builder({ tag: "header", base: "klods-header" });
 export const sidebar = builder({ tag: "aside", base: "klods-sidebar" });
 
 export type ContentProps = {
-  /** Cap content width to --klods-content-max and centre it. */
+  /** Cap content width to --klods-content-max and center it. */
   narrow?: boolean;
 };
 export const content = builder<ContentProps>({

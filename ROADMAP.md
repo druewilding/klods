@@ -11,7 +11,7 @@ Monorepo, `klods-css` with layout / utilities / first components, `klods-js` TS 
 ## Phase 1 — Ship publicly (done ✅)
 
 1. ✅ **Plain-HTML demo page** in the docs (`/vanilla.html`) — no-JS path using only BEM classes.
-2. ✅ **Git repo** initialised and pushed to `druewilding/klods`.
+2. ✅ **Git repo** initialized and pushed to `druewilding/klods`.
 3. ✅ **GitHub Actions CI** — lint + format check + test + build on every PR (`ci.yml`).
 4. ✅ **Release Please** for independent automated versioning of `klods-css` and `klods-js` (`release.yml`).
 5. ✅ **Published to npm** — `klods-css` and `klods-js` live; now at **klods-css v1.12** / **klods-js v2.0**.
@@ -45,7 +45,7 @@ Forms are the highest-value missing piece for real apps.
 
 1. ✅ **CSS BEM**: `klods-form`, `klods-field`, `klods-label`, `klods-input`, `klods-select`, `klods-textarea`, `klods-checkbox`, `klods-radio`, `klods-switch`, `klods-help`, `klods-error`. Modifiers for size (`--sm` / `--lg`) and state (`--invalid`); inline vs stacked.
 2. ✅ **Builders**: `form`, `field({ label, help, error, required }, input(...))` — `field` is opinionated and handles label association, `aria-describedby` for help, `aria-invalid` for errors. Plus `input`, `select`, `option`, `textarea`, `checkbox`, `radio`, `radioGroup`, `switch`.
-3. ✅ **A11y baked in** — auto-generated `id`s when missing, `for` / `aria-labelledby` linking, focus styles using accent colour.
+3. ✅ **A11y baked in** — auto-generated `id`s when missing, `for` / `aria-labelledby` linking, focus styles using accent color.
 4. ✅ **Examples**: a contact form, a settings panel, a search bar with button.
 
 **Outcome:** klods covers ~80% of typical app screens.
@@ -56,7 +56,7 @@ Forms are the highest-value missing piece for real apps.
 
 Shipped across **klods-js v1.9 / klods-css v1.10–v1.12**.
 
-1. ✅ **Layout breakpoints** — responsive spacing and column behaviour so `klods-page`, `klods-header`, `klods-sidebar`, and `klods-content` stack sensibly on small screens.
+1. ✅ **Layout breakpoints** — responsive spacing and column behavior so `klods-page`, `klods-header`, `klods-sidebar`, and `klods-content` stack sensibly on small screens.
 2. ✅ **Sidebar collapse** — sidebar hidden by default on mobile; `data-sidebar-open` toggle (JS helper `toggleSidebar` + CSS) reveals it as a drawer. Works in vanilla HTML too via the small JS file shipped from `klods-css`.
 3. ✅ **Form fields** — full-width on mobile by default; tap targets meet WCAG 2.5.8 (24 × 24 px).
 4. ✅ **Navigation** — `klods-nav--collapse` modifier with hamburger toggle (`navToggle` builder + `toggleNav` helper). Hamburger SVG ships directly in `klods-css` so it works no-JS.
@@ -119,7 +119,7 @@ All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript.
 5. ✅ Release Please automation — `feat:`/`fix:` commits open a Release PR that publishes to RubyGems on merge
 6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.0.0**
 7. ✅ `rails-server-template` — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) smoke-tests the Railtie in a real Rails 7 app with page layout, sidebar, TOC, and API endpoint
-8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behaviour exactly.
+8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behavior exactly.
 9. ✅ **Auto-generated Ruby tabs** — every component example in the klods docs site shows a Ruby pane auto-translated from the TypeScript source via `ruby-gen.ts`.
 10. ✅ **Opinionated self-wiring builders** — `modal_trigger`, `modal_dismiss`, `modal_close`, `toast_trigger`, `clear_toasts_trigger` wire their own event handlers automatically, so call sites need no `onclick` attributes.
 
@@ -146,7 +146,7 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 ## Phase 6 — Distribution & integrations
 
 1. **CDN-friendly UMD bundle** — already built; add a `<script>`-tag example in docs and pin a jsDelivr / unpkg URL.
-2. **Tailwind preset** (optional) — exports spacing / colour tokens as a Tailwind config.
+2. **Tailwind preset** (optional) — exports spacing / color tokens as a Tailwind config.
 3. **Rails example app** — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) already smoke-tests klods-ruby in a real Rails 8 app (page layout, sidebar, TOC, API endpoint). The original `examples/rails-todo` plan is superseded by this; a more feature-complete standalone demo may follow.
 4. **Express / HTML example app** — [`druewilding/express-server-template`](https://github.com/druewilding/express-server-template) demonstrates `klods-js` used server-side via `.toString()`. Supersedes the original `examples/express-ssr` plan.
 5. **CodeSandbox templates** linked from the docs.
