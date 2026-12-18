@@ -1,17 +1,14 @@
 import type { KlodsNode } from "klods-js";
 import {
-  a,
   content,
   el,
   field,
-  footer,
   option,
   page,
   section,
   select,
   sidebar,
   sidebarToggle,
-  span,
   stack,
   toc,
   tocItem,
@@ -25,7 +22,7 @@ import { renderIntroSection } from "./pages/intro.js";
 import { layoutLinks, renderLayoutSection } from "./pages/layout.js";
 import { renderThemesSection, themesLinks } from "./pages/themes.js";
 import { renderUtilitiesSection, utilityLinks } from "./pages/utilities.js";
-import { GITHUB, siteHeader, vanillaHref } from "./site-header.js";
+import { siteFooter, siteHeader, vanillaHref } from "./site-header.js";
 
 type SubLink = { label: string; anchor: string };
 type Section = { id: string; title: string; render: () => KlodsNode; links?: SubLink[] };
@@ -102,6 +99,6 @@ export function shell(initialTheme = ""): KlodsNode {
         SECTIONS.map((s) => section({ id: s.id }, [s.render()]))
       ),
     ]),
-    footer([span("klods · MIT · "), a({ href: GITHUB }, "github.com/druewilding/klods")]),
+    siteFooter(),
   ]);
 }

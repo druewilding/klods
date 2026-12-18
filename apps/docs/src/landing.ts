@@ -20,7 +20,6 @@ import {
   el,
   externalLinkIcon,
   folderIcon,
-  footer,
   grid,
   h1,
   h2,
@@ -54,7 +53,7 @@ import {
 } from "klods-js";
 
 import hljs from "./hljs";
-import { ghostLink, GITHUB, siteHeader } from "./site-header.js";
+import { ghostLink, GITHUB, siteFooter, siteHeader } from "./site-header.js";
 
 // ── The demo ────────────────────────────────────────────────────────────
 
@@ -350,6 +349,6 @@ export function landing(): KlodsNode {
   return page({ stickyHeader: true, class: "landing" }, [
     siteHeader({ root: "./" }),
     content([hero(), features(), threeWays(), usedIn(), nextSteps()]),
-    footer([span("klods · MIT · "), a({ href: GITHUB }, "github.com/druewilding/klods")]),
+    siteFooter(),
   ]);
 }

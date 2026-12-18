@@ -13,3 +13,7 @@
 .site-header__group {
   flex-wrap: nowrap;
 }
+
+.site-footer {
+  text-align: center;
+}

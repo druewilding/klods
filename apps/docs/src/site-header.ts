@@ -1,6 +1,6 @@
-// The header at the top of the landing page and the docs
+// The header and footer of the landing page and the docs
 import type { KlodsAttrs, KlodsNode } from "klods-js";
-import { a, cluster, el, externalLinkIcon, header, link, mergeClasses, push, span, strong } from "klods-js";
+import { a, cluster, el, externalLinkIcon, footer, header, link, mergeClasses, push, span, strong } from "klods-js";
 
 declare const __KLODS_VERSION__: string;
 
@@ -39,4 +39,11 @@ export function siteHeader({ root, current, theme, leading }: SiteHeaderProps): 
       ]),
     ]),
   ]);
+}
+
+export function siteFooter(): KlodsNode {
+  return footer(
+    { class: "site-footer" },
+    span(["Made by ", a({ href: "https://www.druewilding.com/" }, "Drue Wilding")])
+  );
 }
