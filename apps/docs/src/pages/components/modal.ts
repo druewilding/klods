@@ -71,4 +71,21 @@ export const examples: KlodsNode[] = [
         ),
       ]),
   }),
+
+  example({
+    title: "Modal — lighter backdrop",
+    description:
+      "Behind an open modal, the page is shaded and blurred. Set `--klods-modal-backdrop` and `--klods-modal-backdrop-blur` on the modal, or on anything around it, to change them. Here the page stays easy to read.",
+    render: () =>
+      div([
+        modalTrigger("Open with a lighter backdrop"),
+        modal(
+          { style: "--klods-modal-backdrop: oklch(0% 0 0 / 45%); --klods-modal-backdrop-blur: 1px" },
+          modalPanel([
+            modalHeader([modalTitle("A lighter backdrop"), modalClose()]),
+            modalBody("The page behind is shaded less and only blurred a little."),
+          ])
+        ),
+      ]),
+  }),
 ];

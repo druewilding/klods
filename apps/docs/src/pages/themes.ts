@@ -402,8 +402,10 @@ export function renderThemesSection(): KlodsNode {
 --klods-status-dot: var(--klods-color-muted)
 
 /* Modal */
---klods-modal-bg:     var(--klods-color-surface)
---klods-modal-radius: var(--klods-radius-lg)
+--klods-modal-bg:            var(--klods-color-surface)
+--klods-modal-radius:        var(--klods-radius-lg)
+--klods-modal-backdrop:      oklch(0% 0 0 / 69%)
+--klods-modal-backdrop-blur: 4px
 
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
