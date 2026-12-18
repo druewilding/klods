@@ -1,12 +1,13 @@
 // Import the SCSS source directly so the docs site can run without a
 // pre-built klods-css. In production consumers would just use `klods-css`.
 import "klods-css/src/klods.scss";
+import "./site.css";
 import "./styles.css";
 
 import { initThemeBuilder } from "./pages/themes.js";
 import { shell } from "./shell.js";
 
-// Restore theme from URL on load (before render so aria-pressed is correct)
+// Restore theme from URL on load (before render, so the theme select shows it)
 const initialTheme = new URLSearchParams(location.search).get("theme") ?? "";
 if (initialTheme) document.documentElement.setAttribute("data-theme", initialTheme);
 else document.documentElement.removeAttribute("data-theme");

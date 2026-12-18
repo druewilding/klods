@@ -4,10 +4,6 @@
   overflow-x: clip;
 }
 
-.landing-logo {
-  font-size: var(--klods-font-size-xl);
-}
-
 /* Each section after the first already has a line and room above it */
 .landing .klods-content {
   padding-block: var(--klods-space-7);

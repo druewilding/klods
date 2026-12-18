@@ -1,5 +1,6 @@
 // The landing page's entry. Import the SCSS source directly, as the docs do.
 import "klods-css/src/klods.scss";
+import "./site.css";
 import "./landing.css";
 
 import { landing } from "./landing.js";

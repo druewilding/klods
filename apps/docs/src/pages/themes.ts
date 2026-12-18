@@ -160,9 +160,7 @@ export function initThemeBuilder(): void {
   tbSyncValues();
   tbUpdateOutput();
   // Re-sync values when the active theme changes so pickers reflect the new theme.
-  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
-    btn.addEventListener("click", () => requestAnimationFrame(tbSyncValues));
-  }
+  document.getElementById("docs-theme")?.addEventListener("change", () => requestAnimationFrame(tbSyncValues));
 }
 
 function tokenField({ token, label, kind }: TokenDef): KlodsNode {

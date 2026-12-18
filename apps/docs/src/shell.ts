@@ -1,23 +1,18 @@
 import type { KlodsNode } from "klods-js";
 import {
   a,
-  button,
-  buttonGroup,
   content,
   el,
-  fill,
+  field,
   footer,
-  header,
-  link,
+  option,
   page,
-  push,
-  row,
   section,
+  select,
   sidebar,
   sidebarToggle,
   span,
   stack,
-  strong,
   toc,
   tocItem,
   tocLink,
@@ -30,8 +25,7 @@ import { renderIntroSection } from "./pages/intro.js";
 import { layoutLinks, renderLayoutSection } from "./pages/layout.js";
 import { renderThemesSection, themesLinks } from "./pages/themes.js";
 import { renderUtilitiesSection, utilityLinks } from "./pages/utilities.js";
-
-declare const __KLODS_VERSION__: string;
+import { GITHUB, siteHeader, vanillaHref } from "./site-header.js";
 
 type SubLink = { label: string; anchor: string };
 type Section = { id: string; title: string; render: () => KlodsNode; links?: SubLink[] };
@@ -53,38 +47,27 @@ const THEMES: Array<{ id: string; label: string }> = [
   { id: "brutalist", label: "Brutalist" },
 ];
 
-function themeSwitcher(): KlodsNode {
-  return row({ inline: true, gap: 2 }, [
-    buttonGroup({ "aria-label": "Theme" }, [
-      ...THEMES.map((t) =>
-        button(
-          {
-            variant: "ghost",
-            "data-theme-id": t.id,
-            "aria-pressed": String((document.documentElement.getAttribute("data-theme") ?? "") === t.id),
-            onClick: () => {
-              if (t.id) {
-                document.documentElement.setAttribute("data-theme", t.id);
-              } else {
-                document.documentElement.removeAttribute("data-theme");
-              }
-              const active = document.documentElement.getAttribute("data-theme") ?? "";
-              const params = new URLSearchParams(location.search);
-              if (active) params.set("theme", active);
-              else params.delete("theme");
-              history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}`);
-              const vanillaLink = document.getElementById("vanilla-link") as HTMLAnchorElement | null;
-              if (vanillaLink) vanillaLink.href = active ? `../vanilla.html?theme=${active}` : "../vanilla.html";
-              for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")) {
-                btn.setAttribute("aria-pressed", String((btn.dataset.themeId ?? "") === active));
-              }
-            },
-          },
-          t.label
-        )
-      ),
-    ]),
-  ]);
+// Sets the theme for the whole page, and keeps it in the URL, so a reload or
+// a shared link opens in the same theme, as does the vanilla demo
+function chooseTheme(event: Event) {
+  const theme = (event.currentTarget as HTMLSelectElement).value;
+  if (theme) document.documentElement.setAttribute("data-theme", theme);
+  else document.documentElement.removeAttribute("data-theme");
+  const params = new URLSearchParams(location.search);
+  if (theme) params.set("theme", theme);
+  else params.delete("theme");
+  history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}${location.hash}`);
+  const vanillaLink = document.getElementById("vanilla-link") as HTMLAnchorElement | null;
+  if (vanillaLink) vanillaLink.href = vanillaHref("../", theme);
+}
+
+function themeSwitcher(initialTheme: string): KlodsNode {
+  return field({ label: "Theme", id: "docs-theme" }, (id) =>
+    select(
+      { id, onChange: chooseTheme },
+      THEMES.map((t) => option({ value: t.id, selected: t.id === initialTheme || undefined }, t.label))
+    )
+  );
 }
 
 function sectionTocItem(s: Section): KlodsNode {
@@ -101,32 +84,24 @@ function sectionTocItem(s: Section): KlodsNode {
 
 export function shell(initialTheme = ""): KlodsNode {
   return page({ sidebar: true, stickyHeader: true, class: "docs-shell" }, [
-    header([
-      sidebarToggle({ onClick: (e: MouseEvent) => toggleSidebar(e.currentTarget as HTMLElement) }),
-      fill([
-        link({ href: "../", plain: true }, strong({ style: "font-size: 1.25rem;" }, "klods")),
-        span({ class: "klods-badge" }, `v${__KLODS_VERSION__}`),
-      ]),
-      a(
-        {
-          id: "vanilla-link",
-          href: initialTheme ? `../vanilla.html?theme=${initialTheme}` : "../vanilla.html",
-          class: "klods-button klods-button--ghost",
-        },
-        "Vanilla HTML →"
-      ),
-      fill({ class: "klods-hide-tablet" }, [push(), themeSwitcher()]),
-    ]),
-    sidebar([el("nav", { "aria-label": "Sections" }, [toc(SECTIONS.map(sectionTocItem))])]),
+    siteHeader({
+      root: "../",
+      current: "docs",
+      theme: initialTheme,
+      leading: sidebarToggle({ onClick: (e: MouseEvent) => toggleSidebar(e.currentTarget as HTMLElement) }),
+    }),
+    sidebar(
+      stack({ gap: 5 }, [
+        themeSwitcher(initialTheme),
+        el("nav", { "aria-label": "Sections" }, [toc(SECTIONS.map(sectionTocItem))]),
+      ])
+    ),
     content([
       stack(
         { gap: 7 },
         SECTIONS.map((s) => section({ id: s.id }, [s.render()]))
       ),
     ]),
-    footer([
-      span("klods · MIT · "),
-      a({ href: "https://github.com/druewilding/klods" }, "github.com/druewilding/klods"),
-    ]),
+    footer([span("klods · MIT · "), a({ href: GITHUB }, "github.com/druewilding/klods")]),
   ]);
 }

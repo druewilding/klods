@@ -1,6 +1,6 @@
 // The landing page at /klods/: what klods is, a live demo, and where it's
 // used, with links on to the docs and the vanilla HTML demo.
-import type { KlodsAttrs, KlodsNode } from "klods-js";
+import type { KlodsNode } from "klods-js";
 import {
   a,
   avatar,
@@ -24,7 +24,6 @@ import {
   grid,
   h1,
   h2,
-  header,
   img,
   input,
   inputStack,
@@ -32,11 +31,9 @@ import {
   link,
   list,
   listItem,
-  mergeClasses,
   p,
   page,
   pre,
-  push,
   raw,
   section,
   segmented,
@@ -57,10 +54,7 @@ import {
 } from "klods-js";
 
 import hljs from "./hljs";
-
-declare const __KLODS_VERSION__: string;
-
-const GITHUB = "https://github.com/druewilding/klods";
+import { ghostLink, GITHUB, siteHeader } from "./site-header.js";
 
 // ── The demo ────────────────────────────────────────────────────────────
 
@@ -317,9 +311,6 @@ function usedIn(): KlodsNode {
 
 // ── The page ────────────────────────────────────────────────────────────
 
-const ghostLink = ({ class: extraClass, ...props }: KlodsAttrs, label: string | KlodsNode[]) =>
-  a({ ...props, class: mergeClasses("klods-button klods-button--ghost", extraClass as KlodsAttrs["class"]) }, label);
-
 function hero(): KlodsNode {
   return section({ "aria-labelledby": "hero-title", class: "landing-hero" }, [
     stack({ gap: 5, class: "landing-hero__text" }, [
@@ -358,20 +349,7 @@ function nextSteps(): KlodsNode {
 
 export function landing(): KlodsNode {
   return page({ stickyHeader: true, class: "landing" }, [
-    header([
-      cluster({ gap: 2 }, [
-        link({ href: "./", plain: true }, strong({ class: "landing-logo" }, "klods")),
-        span({ class: "klods-badge" }, `v${__KLODS_VERSION__}`),
-      ]),
-      push(),
-      el("nav", { "aria-label": "klods" }, [
-        cluster({ gap: 1 }, [
-          ghostLink({ href: "./docs/" }, "Docs"),
-          ghostLink({ href: "./vanilla.html", class: "klods-hide-mobile" }, "Vanilla HTML"),
-          ghostLink({ href: GITHUB }, "GitHub"),
-        ]),
-      ]),
-    ]),
+    siteHeader({ root: "./" }),
     content([hero(), features(), threeWays(), usedIn(), nextSteps()]),
     footer([span("klods · MIT · "), a({ href: GITHUB }, "github.com/druewilding/klods")]),
   ]);
