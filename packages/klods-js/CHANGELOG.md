@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.1](https://github.com/druewilding/klods/compare/klods-js-v4.2.0...klods-js-v4.2.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* Dim disabled buttons, as disabled inputs are ([#169](https://github.com/druewilding/klods/issues/169)) ([d9077c3](https://github.com/druewilding/klods/commit/d9077c3c0adddf82e001d000e65747fcf9377e97))
+* Let a textarea's rows decide its height ([#170](https://github.com/druewilding/klods/issues/170)) ([1eb5808](https://github.com/druewilding/klods/commit/1eb580844f6d834bae2ac29d39af0030be0b38a0))
+
 ## [4.2.0](https://github.com/druewilding/klods/compare/klods-js-v4.1.0...klods-js-v4.2.0) (2026-11-21)
 
 
