@@ -92,7 +92,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Modal — long content",
     description:
-      "A modal is at most 36rem tall, or 80% of the window. When its body has more to show, the body scrolls, with a scrollbar that stays in view, and the title, the × and the actions stay put.",
+      "A modal is at most 36rem tall, or 80% of the window (`--klods-modal-max-height`). When its body has more to show, the body scrolls and the title, the × and the actions stay put. In Chrome, Edge and Safari, its scrollbar stays in view. A tooltip near the edge of a scrolling body is cut off, so keep tooltips in the header or the actions.",
     render: () =>
       div([
         modalTrigger("Read the terms"),

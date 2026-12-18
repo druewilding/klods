@@ -406,6 +406,7 @@ export function renderThemesSection(): KlodsNode {
 --klods-modal-radius:        var(--klods-radius-lg)
 --klods-modal-backdrop:      oklch(0% 0 0 / 69%)
 --klods-modal-backdrop-blur: 4px
+--klods-modal-max-height:    min(36rem, 80dvh)
 
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
