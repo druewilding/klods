@@ -291,6 +291,11 @@ const SITES = [
     text: "Alternative versions of chess, playable against an opponent or a bot",
   },
   {
+    name: "KnitThis",
+    url: "https://www.druewilding.com/knitthis/",
+    text: "Knitting and crochet patterns, one step at a time",
+  },
+  {
     name: "Fancy Gradients",
     url: "https://www.druewilding.com/fancy-gradients/",
     text: "A collection of CSS gradients to copy, or remix in the painter",
