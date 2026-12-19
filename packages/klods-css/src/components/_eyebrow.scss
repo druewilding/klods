@@ -1,0 +1,21 @@
+@layer klods.components {
+  // ── Eyebrow ───────────────────────────────────────────────────────────
+  // A small, bold, uppercase label, spaced out: above a title ("Chapter 2"),
+  // or as a heading inside a section of a page. Muted, or in the accent
+  // color to stand out.
+  .klods-eyebrow {
+    margin: 0;
+    font-size: var(--klods-font-size-sm);
+    font-weight: 600;
+    line-height: var(--klods-line-height-tight);
+    color: var(--klods-color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  // The link color is the accent, made readable as text where a theme's
+  // accent isn't (brutalist's yellow)
+  .klods-eyebrow--accent {
+    color: var(--klods-color-link);
+  }
+}
