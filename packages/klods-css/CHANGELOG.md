@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.1](https://github.com/druewilding/klods/compare/klods-css-v2.4.0...klods-css-v2.4.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* Show the active tab's underline, which the tab list's scrolling cut off ([#204](https://github.com/druewilding/klods/issues/204)) ([e90a3bb](https://github.com/druewilding/klods/commit/e90a3bb5a0250f2f1cb3a9e340a7f783e0c0e683))
+
 ## [2.4.0](https://github.com/druewilding/klods/compare/klods-css-v2.3.0...klods-css-v2.4.0) (2026-12-19)
 
 
