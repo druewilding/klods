@@ -119,6 +119,24 @@
     border: 0;
   }
 
+  // Keeps text on one line, for things that shouldn't break in the middle,
+  // like "ch-2" or "10 kg"
+  .klods-nowrap {
+    white-space: nowrap;
+  }
+
+  // Cuts text off after 1, 2 or 3 lines, with an ellipsis. line-clamp only works
+  // with the old -webkit-box display for now, in every browser.
+  @for $lines from 1 through 3 {
+    .klods-line-clamp-#{$lines} {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: $lines;
+      line-clamp: $lines;
+      overflow: hidden;
+    }
+  }
+
   // Responsive grid column collapse — wide grids reduce on smaller screens
   // so content never overflows on phones.
   @media (max-width: #{t.$klods-bp-md}) {
