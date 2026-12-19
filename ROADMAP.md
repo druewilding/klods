@@ -192,7 +192,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 1. ✅ **Progress bar** — `progress()`, the browser's own `<progress>` as a thin rounded bar, in the accent or a status color. With no value, a short bar slides along it, slowly with reduced motion.
 2. ✅ **Button sizes** — `klods-button--sm` and `--lg`, matching inputs, and `size: "small" | "large"` on `button()`, as for icons.
 3. ✅ **Clickable card** — `card({ clickable: true })` with a `cardLink()` in the title, a link or button that covers the whole card, with buttons inside it that still work.
-4. **Eyebrow** — `eyebrow()`, a small uppercase heading.
+4. ✅ **Eyebrow** — `eyebrow()`, a small uppercase label above a title, muted or in the accent color, or a heading with `klods-eyebrow` on an `h2`.
 5. **Step list** — a list with done and current steps, for checklists and tutorials.
 6. **Red ghost button** — `ghost` and `danger` together, for actions like Reset.
 7. **Text utilities** — `klods-nowrap`, and `klods-clamp-2`/`-3` to cut text off after that many lines.
@@ -264,4 +264,4 @@ The lowest-risk, highest-leverage path from here:
 | 8 (stability)           | ongoing                                                                                                               |
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
-| 11 (step by step)       | in progress — progress bar, button sizes and clickable card done                                                      |
+| 11 (step by step)       | in progress — progress bar, button sizes, clickable card and eyebrow done                                             |
