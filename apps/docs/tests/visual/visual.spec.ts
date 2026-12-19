@@ -1,4 +1,19 @@
+import type { Locator } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+
+// Moves an element down onto a whole pixel, then scrolls it to the top of
+// the window, so its screenshot doesn't depend on the height of what's above
+// it (see the examples below), and nor does a screenshot of the whole window
+async function ontoWholePixel(element: Locator, { scroll = false } = {}) {
+  await element.evaluate((el: HTMLElement, scrollToIt: boolean) => {
+    el.style.marginTop = "";
+    // Its position on the page, not in the window: at the bottom of the page
+    // the scroll position itself can be part way through a pixel
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    el.style.marginTop = `${Math.ceil(top) - top}px`;
+    if (scrollToIt) el.scrollIntoView();
+  }, scroll);
+}
 
 const THEMES = [
   { name: "default", param: "" },
@@ -30,13 +45,7 @@ for (const { name: theme, param } of THEMES) {
       // fractions, so adding one example would change the screenshots of every
       // example below it. A margin of under a pixel moves each one down onto a
       // whole pixel, so its screenshot doesn't depend on what's above it.
-      await preview.evaluate((el: HTMLElement) => {
-        el.style.marginTop = "";
-        // Its position on the page, not in the window: at the bottom of the
-        // page the scroll position itself can be part way through a pixel
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        el.style.marginTop = `${Math.ceil(top) - top}px`;
-      });
+      await ontoWholePixel(preview);
       // Soft, so one run reports every changed example, not just the first
       await expect.soft(preview).toHaveScreenshot([theme, `${id}.png`]);
     }
@@ -48,6 +57,7 @@ test("a long modal scrolls its body, keeping its header and actions in view", as
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#modal-long-content", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  await ontoWholePixel(page.locator("#modal-long-content"), { scroll: true });
   await page.locator("#modal-long-content").getByRole("button", { name: "Read the terms" }).click();
 
   const dialog = page.locator("dialog[open]");
@@ -63,6 +73,7 @@ test("a right-click menu opens at the click, with its submenu beside it", async 
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#menu-right-click", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  await ontoWholePixel(page.locator("#menu-right-click"), { scroll: true });
   const area = page.locator("#menu-right-click .docs-example__preview .klods-box");
   await area.click({ button: "right", position: { x: 40, y: 10 } });
 
@@ -84,6 +95,7 @@ test("a toolbar button's ▾ opens its menu underneath", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#toolbar-with-a-menu", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  await ontoWholePixel(page.locator("#toolbar-with-a-menu"), { scroll: true });
   await page
     .locator("#toolbar-with-a-menu .docs-example__preview")
     .getByRole("button", { name: "Pull options" })
@@ -103,6 +115,7 @@ test("a menu from a toolbar on the right stays inside the window", async ({ page
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#toolbar-on-the-right", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  await ontoWholePixel(page.locator("#toolbar-on-the-right"), { scroll: true });
   await page
     .locator("#toolbar-on-the-right .docs-example__preview")
     .getByRole("button", { name: "Push options" })
@@ -122,6 +135,7 @@ test("an input stack shows the focus around the whole frame", async ({ page }) =
   await page.goto("/klods/docs/#input-stack", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const preview = page.locator("#input-stack .docs-example__preview");
+  await ontoWholePixel(preview);
   await preview.getByRole("textbox", { name: "Description" }).focus();
   await expect(preview).toHaveScreenshot(["default", "input-stack-focused.png"]);
 });
@@ -136,13 +150,7 @@ for (const { name: theme } of THEMES) {
     await demo.getByText(choice, { exact: true }).click();
     await page.mouse.move(0, 0);
     const frame = demo.locator(".landing-demo__frame");
-    // Onto a whole pixel, as for the examples above, so its screenshot doesn't
-    // depend on the height of what's above it
-    await frame.evaluate((el: HTMLElement) => {
-      el.style.marginTop = "";
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      el.style.marginTop = `${Math.ceil(top) - top}px`;
-    });
+    await ontoWholePixel(frame);
     await expect(frame).toHaveScreenshot([theme, "landing-demo.png"]);
   });
 }

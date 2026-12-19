@@ -190,7 +190,7 @@ Along the way: the playful theme ships Comic Neue, so it looks the same everywhe
 Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet pattern app, made for itself on top of klods-css, moved into klods.
 
 1. ✅ **Progress bar** — `progress()`, the browser's own `<progress>` as a thin rounded bar, in the accent or a status color. With no value, a short bar slides along it, slowly with reduced motion.
-2. **Button sizes** — `klods-button--sm` and `--lg`, and `size` on `button()`.
+2. ✅ **Button sizes** — `klods-button--sm` and `--lg`, matching inputs, and `size: "small" | "large"` on `button()`, as for icons.
 3. **Clickable card** — a link or button that covers the whole card, with buttons inside it that still work.
 4. **Eyebrow** — `eyebrow()`, a small uppercase heading.
 5. **Step list** — a list with done and current steps, for checklists and tutorials.
@@ -264,4 +264,4 @@ The lowest-risk, highest-leverage path from here:
 | 8 (stability)           | ongoing                                                                                                               |
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
-| 11 (step by step)       | in progress — progress bar done                                                                                       |
+| 11 (step by step)       | in progress — progress bar and button sizes done                                                                      |
