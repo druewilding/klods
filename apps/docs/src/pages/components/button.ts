@@ -1,5 +1,5 @@
 import type { KlodsNode } from "klods-js";
-import { alert, button, cluster } from "klods-js";
+import { alert, button, cluster, stack } from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -15,6 +15,25 @@ export const examples: KlodsNode[] = [
         button({ variant: "primary" }, "Primary"),
         button({ variant: "danger" }, "Danger"),
         button({ variant: "ghost" }, "Ghost"),
+      ]),
+  }),
+
+  example({
+    title: "Button sizes",
+    description:
+      "`size` makes a button smaller or larger. A small one fits beside text or in a card's footer; a large one is easy to tap, for the main thing to do on a phone.",
+    render: () =>
+      stack({ gap: 4 }, [
+        cluster({ align: "center" }, [
+          button({ size: "small" }, "Small"),
+          button("Medium"),
+          button({ size: "large" }, "Large"),
+        ]),
+        cluster({ align: "center" }, [
+          button({ variant: "primary", size: "small" }, "Small"),
+          button({ variant: "primary" }, "Medium"),
+          button({ variant: "primary", size: "large" }, "Large"),
+        ]),
       ]),
   }),
 

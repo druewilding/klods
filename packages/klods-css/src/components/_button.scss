@@ -28,6 +28,18 @@
     transform: translateY(1px);
   }
 
+  // Sizes, matching klods-input--sm and --lg. The default sits between them.
+  .klods-button--sm {
+    gap: var(--klods-space-1);
+    padding: var(--klods-space-1) var(--klods-space-3);
+    font-size: var(--klods-font-size-sm);
+  }
+
+  .klods-button--lg {
+    padding: var(--klods-space-3) var(--klods-space-5);
+    font-size: var(--klods-font-size-lg);
+  }
+
   .klods-button--primary {
     background: var(--klods-color-accent);
     color: var(--klods-color-accent-fg);
