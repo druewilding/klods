@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.4.0](https://github.com/druewilding/klods/compare/klods-js-v4.3.0...klods-js-v4.4.0) (2026-12-19)
+
+
+### Features
+
+* Add a ghost danger button ([#200](https://github.com/druewilding/klods/issues/200)) ([79e20b6](https://github.com/druewilding/klods/commit/79e20b604ae3fadd1c817dea44e8ea88db9da9a1))
+* Add a progress bar ([#194](https://github.com/druewilding/klods/issues/194)) ([c4db7bc](https://github.com/druewilding/klods/commit/c4db7bc340be44c3a3973c567a50d5d04023d1af))
+* Add a step list, with done and current steps ([#199](https://github.com/druewilding/klods/issues/199)) ([28273ec](https://github.com/druewilding/klods/commit/28273ecd7b5bb8e93a179b13916605232eeed8f3))
+* Add an eyebrow, a small uppercase heading ([#198](https://github.com/druewilding/klods/issues/198)) ([3943a52](https://github.com/druewilding/klods/commit/3943a52ef9350f5e0cde7592b8b20ba8d72c5868))
+* Add small and large buttons ([#196](https://github.com/druewilding/klods/issues/196)) ([29a6b48](https://github.com/druewilding/klods/commit/29a6b48bd707c954d3ef9b6c631eb7ef551708f1))
+* Make a whole card clickable ([#197](https://github.com/druewilding/klods/issues/197)) ([2ce8df4](https://github.com/druewilding/klods/commit/2ce8df4bf359c17c72c2e40050e1d1a85ba862a3))
+
 ## [4.3.0](https://github.com/druewilding/klods/compare/klods-js-v4.2.0...klods-js-v4.3.0) (2026-12-18)
 
 
