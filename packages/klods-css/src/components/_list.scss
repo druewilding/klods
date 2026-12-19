@@ -32,14 +32,20 @@
     }
   }
 
+  // A link, or a button that looks like one
   .klods-list__link {
     display: flex;
     align-items: center;
     gap: var(--klods-space-3);
     padding: var(--klods-space-3) var(--klods-space-4);
     width: 100%;
+    font: inherit;
     color: inherit;
+    text-align: start;
     text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
     transition: background var(--klods-transition);
 
     &:hover {
@@ -71,5 +77,78 @@
     flex-shrink: 0;
     margin-inline-start: auto;
     color: var(--klods-color-muted);
+  }
+
+  // ── Step list ──────────────────────────────────────────────────────────
+  // An <ol> of steps, each with a circle in front: ticked when it's done,
+  // and in the accent color, on a light accent background, for the current
+  // one. A step can be both. The circle goes on whichever element has the
+  // padding: the item, or its link or button.
+  .klods-list--steps {
+    > .klods-list__item:not(.klods-list__item--link),
+    .klods-list__link {
+      align-items: flex-start;
+
+      &::before {
+        content: "";
+        flex-shrink: 0;
+        box-sizing: border-box;
+        inline-size: 1lh;
+        block-size: 1lh;
+        border: 2px solid var(--klods-color-border);
+        border-radius: 50%;
+      }
+    }
+
+    // Done steps you've moved on from are muted. The one you're on keeps its
+    // full color, and muted text on the tint would be too faint.
+    .klods-list__item--done:not(.klods-list__item--current) {
+      color: var(--klods-color-muted);
+    }
+
+    // A filled circle with the tick cut out of it
+    .klods-list__item--done:not(.klods-list__item--link),
+    .klods-list__item--done .klods-list__link {
+      &::before {
+        background-color: var(--klods-color-success);
+        border-color: transparent;
+        // stylelint-disable-next-line function-url-quotes
+        mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><mask id='t'><rect width='16' height='16' fill='white'/><path fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M4.5 8.25l2.25 2.25 4.75-5'/></mask><circle cx='8' cy='8' r='8' mask='url(%23t)'/></svg>");
+        mask-size: contain;
+      }
+    }
+
+    .klods-list__item--current {
+      background: color-mix(in srgb, var(--klods-color-accent) 10%, transparent);
+    }
+
+    .klods-list__item--current:not(.klods-list__item--done, .klods-list__item--link),
+    .klods-list__item--current:not(.klods-list__item--done) .klods-list__link {
+      &::before {
+        border-color: var(--klods-color-accent);
+      }
+    }
+  }
+
+  // High contrast drops backgrounds, which would hide the tick and the
+  // current step's tint: draw the tick in the text color, and the current
+  // step's circle in the highlight color
+  @media (forced-colors: active) {
+    .klods-list--steps .klods-list__item--done:not(.klods-list__item--link)::before,
+    .klods-list--steps .klods-list__item--done .klods-list__link::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .klods-list--steps .klods-list__item--current:not(.klods-list__item--link)::before,
+    .klods-list--steps .klods-list__item--current .klods-list__link::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+    }
+
+    .klods-list--steps .klods-list__item--current.klods-list__item--done:not(.klods-list__item--link)::before,
+    .klods-list--steps .klods-list__item--current.klods-list__item--done .klods-list__link::before {
+      background-color: Highlight;
+    }
   }
 }
