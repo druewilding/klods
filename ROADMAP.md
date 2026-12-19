@@ -195,7 +195,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 4. ✅ **Eyebrow** — `eyebrow()`, a small uppercase label above a title, muted or in the accent color, or a heading with `klods-eyebrow` on an `h2`.
 5. ✅ **Step list** — `steps()` and `step({ done, current })`, a numbered list with done and current steps, for checklists and tutorials. A step can be a link or a button, to jump to it.
 6. ✅ **Ghost danger button** — `ghost` and `danger` together, or `variant: "ghost-danger"`, for actions like Reset.
-7. **Text utilities** — `klods-nowrap`, and `klods-clamp-2`/`-3` to cut text off after that many lines.
+7. ✅ **Text utilities** — `klods-nowrap`, and `klods-line-clamp-1`, `-2` and `-3` to cut text off after that many lines.
 
 ---
 
@@ -209,16 +209,15 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Next up
 
-1. **Phase 11** — the rest of the pieces from KnitThis.
-2. **klods-ruby catches up** — the Phase 9 and 11 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
-3. **Release** klods-css, klods-js and klods-ruby.
-4. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
-5. **Maybe later:**
+1. **klods-ruby catches up** — the Phase 9 and 11 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
+2. **Release** klods-css, klods-js and klods-ruby.
+3. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
+4. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
    - A flush ghost button, whose text lines up with the page's edge, for back links
    - A sticky action bar along the bottom of a view, for the main buttons within reach of a thumb
-6. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+5. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 
 ---
 
@@ -264,4 +263,4 @@ The lowest-risk, highest-leverage path from here:
 | 8 (stability)           | ongoing                                                                                                               |
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
-| 11 (step by step)       | in progress — everything but the text utilities done                                                                  |
+| 11 (step by step)       | ✅ done (progress, button sizes, clickable card, eyebrow, step list, ghost danger, text utilities)                    |
