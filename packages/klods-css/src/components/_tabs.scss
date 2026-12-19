@@ -7,7 +7,10 @@
 
   .klods-tabs__list {
     display: flex;
-    border-bottom: 2px solid var(--klods-color-border);
+    // The line under the tabs is drawn inside the list, not as a border, so
+    // the active tab's underline can sit on top of it. The list scrolls
+    // sideways, and a scrolling box cuts off anything drawn over its border.
+    box-shadow: inset 0 -2px 0 var(--klods-color-border);
     overflow-x: auto;
     scrollbar-width: none;
 
@@ -29,11 +32,11 @@
     white-space: nowrap;
     transition: color var(--klods-transition);
 
-    // Active indicator bar — sits on the border-bottom of the list.
+    // Active indicator bar — sits on the line under the list.
     &::after {
       content: "";
       position: absolute;
-      bottom: -2px;
+      bottom: 0;
       left: 0;
       right: 0;
       height: 2px;
