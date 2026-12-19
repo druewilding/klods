@@ -72,6 +72,21 @@
     filter: none;
   }
 
+  // Ghost and danger together: red text, and a light red background when you
+  // point at it, for actions like Reset that shouldn't shout. The text gets a
+  // little darker on the tint, to stay readable.
+  .klods-button--ghost.klods-button--danger {
+    color: var(--klods-color-danger);
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .klods-button--ghost.klods-button--danger:hover:not(:disabled, [aria-disabled="true"]) {
+    color: color-mix(in srgb, var(--klods-color-danger) 80%, var(--klods-color-fg));
+    background: color-mix(in srgb, var(--klods-color-danger) 10%, transparent);
+    filter: none;
+  }
+
   // A disabled button is dimmed, as disabled inputs are, and doesn't react
   // when you point at it or press it. A link can't be disabled, so
   // aria-disabled does the same for a button made with href. These come

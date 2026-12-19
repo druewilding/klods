@@ -2,14 +2,20 @@ import type { KlodsAttrs, KlodsChild } from "../core.js";
 import { builder, KlodsNode, normalizeArgs } from "../core.js";
 
 export type ButtonProps = {
-  variant?: "default" | "primary" | "danger" | "ghost";
+  /** `"ghost-danger"` is a ghost button with red text, for actions like Reset that shouldn't shout. */
+  variant?: "default" | "primary" | "danger" | "ghost" | "ghost-danger";
   type?: "button" | "submit" | "reset";
   /** Smaller or larger text and padding (default: "medium"), as for icons. */
   size?: "small" | "medium" | "large";
 };
 
 const buttonModifiers = {
-  variant: (v: ButtonProps["variant"]) => (v && v !== "default" ? `klods-button--${v}` : undefined),
+  variant: (v: ButtonProps["variant"]) =>
+    v === "ghost-danger"
+      ? "klods-button--ghost klods-button--danger"
+      : v && v !== "default"
+        ? `klods-button--${v}`
+        : undefined,
   size: (s: ButtonProps["size"]) =>
     s === "small" ? "klods-button--sm" : s === "large" ? "klods-button--lg" : undefined,
 };

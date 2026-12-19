@@ -38,6 +38,14 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
+    title: "Ghost danger button",
+    description:
+      "`variant: \"ghost-danger\"` gives a ghost button red text, and a light red background when you point at it. It's for actions like Reset that shouldn't shout. In HTML, use the `ghost` and `danger` classes together.",
+    render: () =>
+      cluster([button({ variant: "primary" }, "Start project"), button({ variant: "ghost-danger" }, "Reset")]),
+  }),
+
+  example({
     title: "Disabled button",
     description:
       "A disabled button is dimmed and doesn't react to the pointer. For a link, which can't be disabled, pass aria-disabled instead.",
@@ -47,6 +55,7 @@ export const examples: KlodsNode[] = [
         button({ variant: "primary", disabled: true }, "Primary"),
         button({ variant: "danger", disabled: true }, "Danger"),
         button({ variant: "ghost", disabled: true }, "Ghost"),
+        button({ variant: "ghost-danger", disabled: true }, "Ghost danger"),
         button({ href: "#", "aria-disabled": "true" }, "Link"),
       ]),
   }),
