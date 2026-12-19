@@ -2,7 +2,7 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
-**Now:** klods-css **v2.3**, klods-js **v4.3** and klods-ruby **v1.9**, with the app pieces from Phase 9 waiting for klods-ruby. See [Next up](#next-up) for what's planned.
+**Now:** klods-css **v2.4**, klods-js **v4.4** and klods-ruby **v1.11**, with everything from Phase 11 in all three. See [Next up](#next-up) for what's planned.
 
 ## Phase 0 — v0 → v1.0 (done ✅)
 
@@ -119,7 +119,7 @@ All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript.
 3. ✅ Railtie — prepends `RailsSafety` onto `Klods::Node` so `to_s` returns `html_safe`; includes `Klods::Builders` into `ActionView` so all builders are available in ERB with no imports
 4. ✅ StandardRB enforced in CI
 5. ✅ Release Please automation — `feat:`/`fix:` commits open a Release PR that publishes to RubyGems on merge
-6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.9.0**
+6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.11.0**
 7. ✅ `rails-server-template` — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) smoke-tests the Railtie in a real Rails 7 app with page layout, sidebar, TOC, and API endpoint
 8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behavior exactly.
 9. ✅ **Auto-generated Ruby tabs** — every component example in the klods docs site shows a Ruby pane auto-translated from the TypeScript source via `ruby-gen.ts`.
@@ -209,15 +209,13 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Next up
 
-1. **klods-ruby catches up** — the Phase 9 and 11 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
-2. **Release** klods-css, klods-js and klods-ruby.
-3. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
-4. **Maybe later:**
+1. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
+2. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
    - A flush ghost button, whose text lines up with the page's edge, for back links
    - A sticky action bar along the bottom of a view, for the main buttons within reach of a thumb
-5. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+3. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 
 ---
 
@@ -238,7 +236,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 The lowest-risk, highest-leverage path from here:
 
-1. **[Next up](#next-up)** → the rest of Phase 11, klods-ruby catches up, then a release, then Graft and KnitThis move onto it.
+1. **[Next up](#next-up)** → Graft and KnitThis move onto the latest klods.
 2. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
 3. **Phase 6 leftovers** once the API has settled.
 4. **Stability sweep** — declare APIs, classes and tokens stable.
