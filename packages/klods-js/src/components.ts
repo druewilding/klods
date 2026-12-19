@@ -17,6 +17,7 @@ export * from "./components/list.js";
 export * from "./components/menu.js";
 export * from "./components/modal.js";
 export * from "./components/nav.js";
+export * from "./components/progress.js";
 export * from "./components/prose.js";
 export * from "./components/segmented.js";
 export * from "./components/spinner.js";

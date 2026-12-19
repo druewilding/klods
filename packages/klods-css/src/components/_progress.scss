@@ -1,0 +1,102 @@
+@layer klods.components {
+  // ── Progress ──────────────────────────────────────────────────────────
+  // The browser's own <progress>, as a thin rounded bar: "Step 4 of 70",
+  // "Uploading… 40%". Being a real <progress>, screen readers say how far
+  // along it is. With no value it's indeterminate, and a short bar slides
+  // along it instead, slowly with reduced motion.
+  //
+  // The track is the element's own background in every browser, and the fill
+  // is ::-webkit-progress-value (Chrome, Safari) or ::-moz-progress-bar
+  // (Firefox). Set height to make it thicker.
+  .klods-progress {
+    --klods-progress-fill: var(--klods-color-accent);
+
+    display: block;
+    width: 100%;
+    height: var(--klods-space-2);
+    overflow: hidden;
+    color: var(--klods-progress-fill);
+    background-color: var(--klods-color-surface-2);
+    border: none;
+    border-radius: var(--klods-radius-pill);
+    appearance: none;
+  }
+
+  .klods-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .klods-progress::-webkit-progress-value {
+    background: var(--klods-progress-fill);
+    border-radius: var(--klods-radius-pill);
+    transition: inline-size var(--klods-transition);
+  }
+
+  .klods-progress::-moz-progress-bar {
+    background: var(--klods-progress-fill);
+    border-radius: var(--klods-radius-pill);
+  }
+
+  // Indeterminate: no fill, and a short bar that slides across the track. Its
+  // ends fade out, as a background can't have rounded ends.
+  .klods-progress:indeterminate {
+    background-image: linear-gradient(to right, transparent, var(--klods-progress-fill) 30% 70%, transparent);
+    background-repeat: no-repeat;
+    background-size: 40% 100%;
+    animation: klods-progress-slide 1.4s ease-in-out infinite;
+  }
+
+  .klods-progress:indeterminate::-webkit-progress-value {
+    background: transparent;
+  }
+
+  .klods-progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+  }
+
+  // With a 40% bar, -70% starts it just off the left edge and 170% ends it
+  // just off the right
+  @keyframes klods-progress-slide {
+    from {
+      background-position: -70% 0;
+    }
+
+    to {
+      background-position: 170% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .klods-progress:indeterminate {
+      animation-duration: 4.2s;
+    }
+  }
+
+  .klods-progress--success {
+    --klods-progress-fill: var(--klods-color-success);
+  }
+
+  .klods-progress--warning {
+    --klods-progress-fill: var(--klods-color-warning);
+  }
+
+  .klods-progress--info {
+    --klods-progress-fill: var(--klods-color-info);
+  }
+
+  .klods-progress--danger {
+    --klods-progress-fill: var(--klods-color-danger);
+  }
+
+  // High contrast drops backgrounds, which would hide the bar: outline the
+  // track, and fill it in the system's highlight color
+  @media (forced-colors: active) {
+    .klods-progress {
+      --klods-progress-fill: Highlight;
+
+      outline: 1px solid CanvasText;
+      forced-color-adjust: none;
+      background-color: Canvas;
+    }
+  }
+}

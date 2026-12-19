@@ -2,7 +2,7 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
-**Now:** klods-css **v2.2**, klods-js **v4.2** and klods-ruby **v1.9**, with the app pieces from Phase 9 waiting for the next release. See [Next up](#next-up) for what's planned.
+**Now:** klods-css **v2.3**, klods-js **v4.3** and klods-ruby **v1.9**, with the app pieces from Phase 9 waiting for klods-ruby. See [Next up](#next-up) for what's planned.
 
 ## Phase 0 — v0 → v1.0 (done ✅)
 
@@ -166,7 +166,7 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 
 ---
 
-## Phase 9 — App pieces, from Graft (done ✅, waiting for a release)
+## Phase 9 — App pieces, from Graft (done ✅)
 
 Everything [Graft](https://www.druewilding.com/graft/), a desktop git client, needed that a web page doesn't: built in Graft first, then moved into klods so any app can use it.
 
@@ -185,6 +185,20 @@ Along the way: the playful theme ships Comic Neue, so it looks the same everywhe
 
 ---
 
+## Phase 11 — Step by step, from KnitThis
+
+Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet pattern app, made for itself on top of klods-css, moved into klods.
+
+1. ✅ **Progress bar** — `progress()`, the browser's own `<progress>` as a thin rounded bar, in the accent or a status color. With no value, a short bar slides along it, slowly with reduced motion.
+2. **Button sizes** — `klods-button--sm` and `--lg`, and `size` on `button()`.
+3. **Clickable card** — a link or button that covers the whole card, with buttons inside it that still work.
+4. **Eyebrow** — `eyebrow()`, a small uppercase heading.
+5. **Step list** — a list with done and current steps, for checklists and tutorials.
+6. **Red ghost button** — `ghost` and `danger` together, for actions like Reset.
+7. **Text utilities** — `klods-nowrap`, and `klods-clamp-2`/`-3` to cut text off after that many lines.
+
+---
+
 ## Phase 10 — Docs site (done ✅)
 
 1. ✅ **Landing page** at [druewilding.com/klods](https://www.druewilding.com/klods/) — what klods is, a live demo app made of klods pieces with its own theme switch, three ways to build, where klods is used, and how to contribute.
@@ -195,19 +209,22 @@ Along the way: the playful theme ships Comic Neue, so it looks the same everywhe
 
 ## Next up
 
-1. **klods-ruby catches up** — the Phase 9 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
-2. **Release** klods-css, klods-js and klods-ruby.
-3. **Graft uses the latest klods** — its own menu, toolbar, spinner, icons, commit box and status bar give way to klods'.
-4. **Maybe later:**
+1. **Phase 11** — the rest of the pieces from KnitThis.
+2. **klods-ruby catches up** — the Phase 9 and 11 builders in Ruby, with the same HTML as klods-js. `show_menu` is left out, like `open_modal`: a menu button and the toolbar's ▾ open their menu with the popover API (`popovertarget`), with no JS.
+3. **Release** klods-css, klods-js and klods-ruby.
+4. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
+5. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
-5. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+   - A flush ghost button, whose text lines up with the page's edge, for back links
+   - A sticky action bar along the bottom of a view, for the main buttons within reach of a thumb
+6. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 
 ---
 
 ## Phase 8 — v2.0 and beyond
 
-`klods-js` is at **v4.2**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.2** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
+`klods-js` is at **v4.3**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.3** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
 
 ### Speculative / post-stable
 
@@ -222,7 +239,7 @@ Along the way: the playful theme ships Comic Neue, so it looks the same everywhe
 
 The lowest-risk, highest-leverage path from here:
 
-1. **[Next up](#next-up)** → klods-ruby catches up, then a release, then Graft moves onto it.
+1. **[Next up](#next-up)** → the rest of Phase 11, klods-ruby catches up, then a release, then Graft and KnitThis move onto it.
 2. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
 3. **Phase 6 leftovers** once the API has settled.
 4. **Stability sweep** — declare APIs, classes and tokens stable.
@@ -245,5 +262,6 @@ The lowest-risk, highest-leverage path from here:
 | 6                       | partial — rails-server-template, express-server-template and pre-rendered docs done; CDN docs and CodeSandbox to come |
 | 7                       | partial — visual regression (✅) and a11y audit (✅) done; bundle budget, type tests, guides still to do              |
 | 8 (stability)           | ongoing                                                                                                               |
-| 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons); waiting for a release                               |
+| 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
+| 11 (step by step)       | in progress — progress bar done                                                                                       |
