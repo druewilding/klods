@@ -3,7 +3,8 @@
 // The landing page shows this file's outermost div being put together a
 // piece at a time, and runs each version of it to build the demo. So it has
 // to stay plain JavaScript, with no types and no consts, and each piece that
-// appears on its own is an item in an array, on lines of its own.
+// appears on its own is an item in an array, on lines of its own. It runs
+// with the builders in `builders`, so add any new one there too.
 import {
   badge,
   button,
@@ -43,3 +44,22 @@ export const demoApp = () =>
       statusBarItem("main"),
     ]),
   ]);
+
+/** The builders the demo's code uses, which the landing page runs it with. */
+export const builders = {
+  badge,
+  button,
+  div,
+  downloadIcon,
+  folderIcon,
+  input,
+  list,
+  listItem,
+  stack,
+  statusBar,
+  statusBarItem,
+  strong,
+  toolbar,
+  toolbarButton,
+  uploadIcon,
+};

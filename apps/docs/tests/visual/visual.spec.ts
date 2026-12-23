@@ -140,16 +140,15 @@ test("an input stack shows the focus around the whole frame", async ({ page }) =
   await expect(preview).toHaveScreenshot(["default", "input-stack-focused.png"]);
 });
 
-// The landing page's demo, in each theme its switch has
-for (const { name: theme } of THEMES) {
+// The landing page's demo, finished, in each theme. With reduced motion it
+// starts finished and still, in the page's own theme.
+for (const { name: theme, param } of THEMES) {
   test(`the landing page's demo in the ${theme} theme`, async ({ page }) => {
-    await page.goto("/klods/", { waitUntil: "networkidle" });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(param ? `/klods/?theme=${param}` : "/klods/", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    const demo = page.locator(".landing-demo");
-    const choice = theme === "default" ? "Light" : theme[0]!.toUpperCase() + theme.slice(1);
-    await demo.getByText(choice, { exact: true }).click();
     await page.mouse.move(0, 0);
-    const frame = demo.locator(".landing-demo__frame");
+    const frame = page.locator(".landing-demo__frame > div");
     await ontoWholePixel(frame);
     await expect(frame).toHaveScreenshot([theme, "landing-demo.png"]);
   });

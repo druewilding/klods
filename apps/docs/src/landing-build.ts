@@ -5,17 +5,21 @@
 // code gives the demo each theme in turn, and then it starts again.
 //
 // It waits while it's out of view, and while the pointer or focus is in the
-// demo, so it never changes under someone using it. Pause stops it and shows
+// demo or its code, so it never changes under someone using or reading it. Pause stops it and shows
 // the finished demo, and with reduced motion it starts that way.
-import * as klods from "klods-js";
+import type { KlodsNode } from "klods-js";
 
 import hljs from "./hljs";
-import demoFile from "./landing-demo/demo-app.ts?raw";
+import { builders } from "./landing-demo/demo-app.js";
+import rawFile from "./landing-demo/demo-app.ts?raw";
+
+// With Unix line endings, however it was checked out
+const demoFile = rawFile.replace(/\r\n/g, "\n");
 
 /** The demo's code, as the page shows it: the file's outermost div, without its indent. */
+const start = demoFile.indexOf("\n  div([") + 1;
 export const DEMO_SOURCE = demoFile
-  .slice(demoFile.indexOf("\n  div([") + 1)
-  .trimEnd()
+  .slice(start, demoFile.indexOf("\n  ]);\n", start) + "\n  ]);".length)
   .replace(/^ {2}/gm, "");
 
 /** The themes the code gives the demo once it's built. */
@@ -80,17 +84,12 @@ export function demoSource(shown: number, theme = ""): string {
   return theme ? code.replace(/^div\(\[/, `div({ "data-theme": "${theme}" }, [`) : code;
 }
 
-// The klods builders the demo's file imports, for running its code
-const NAMES = (/import \{([^}]*)\} from "klods-js"/.exec(demoFile)?.[1] ?? "")
-  .split(",")
-  .map((name) => name.trim())
-  .filter(Boolean);
-
 /** Runs a version of the demo's code, for the demo it makes. */
-export function runDemo(source: string): klods.KlodsNode {
-  const builders = klods as unknown as Record<string, unknown>;
-  const make = new Function(...NAMES, `return ${source.replace(/;$/, "")};`) as (...args: unknown[]) => klods.KlodsNode;
-  return make(...NAMES.map((name) => builders[name]));
+export function runDemo(source: string): KlodsNode {
+  const make = new Function(...Object.keys(builders), `return ${source.replace(/;$/, "")};`) as (
+    ...args: unknown[]
+  ) => KlodsNode;
+  return make(...Object.values(builders));
 }
 
 /** The lines of `source`, highlighted, with the ones numbered in `fresh` marked. */
@@ -143,24 +142,30 @@ export function startBuilding(): void {
   if (!frame || !pane || !codeBox || !toggle) return;
 
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  toggle.textContent = playing ? "Pause" : "Play";
   let inView = false;
   let held = false;
   let run = 0;
   let shownSource = DEMO_SOURCE;
 
   // Keeps room for the finished demo while it's put together, so the page
-  // below it doesn't move, and makes the code as tall
-  let room = 0;
+  // below it doesn't move, and makes the code as tall. It's measured in each
+  // theme, the page's own too, as the tallest of them, and again once the
+  // fonts have loaded and when the window changes size.
   const stage = frame.parentElement ?? frame;
   const keepRoom = () => {
-    room = Math.max(room, frame.firstElementChild?.getBoundingClientRect().height ?? 0);
+    const shown = [...frame.childNodes];
+    let room = 0;
+    for (const theme of ["", ...DEMO_THEMES]) {
+      frame.replaceChildren(runDemo(demoSource(STEPS, theme)).render());
+      room = Math.max(room, frame.firstElementChild?.getBoundingClientRect().height ?? 0);
+    }
+    frame.replaceChildren(...shown);
     stage.style.setProperty("--landing-demo-height", `${room}px`);
   };
   keepRoom();
-  addEventListener("resize", () => {
-    room = 0;
-    if (shownSource.length >= DEMO_SOURCE.length) keepRoom();
-  });
+  void document.fonts.ready.then(keepRoom);
+  addEventListener("resize", keepRoom);
 
   const show = (source: string, animate: boolean) => {
     const fresh = animate ? freshLines(shownSource, source) : new Set<number>();
@@ -169,7 +174,6 @@ export function startBuilding(): void {
     const before = frame.firstElementChild;
     const app = runDemo(source).render();
     frame.replaceChildren(app);
-    if (source.length >= DEMO_SOURCE.length) keepRoom();
     if (!animate) return;
     if (before) freshElement(before, app)?.setAttribute("data-fresh", "");
     // Brings the new code into view
@@ -221,9 +225,11 @@ export function startBuilding(): void {
   toggle.addEventListener("click", () => (playing ? pause() : play()));
 
   new IntersectionObserver(([entry]) => (inView = entry?.isIntersecting ?? false)).observe(frame);
-  const using = () => frame.matches(":hover") || frame.contains(document.activeElement);
-  for (const event of ["pointerenter", "pointerleave", "focusin", "focusout"])
-    frame.addEventListener(event, () => requestAnimationFrame(() => (held = using())));
+  // Someone's using the demo, or reading or scrolling its code
+  const using = () => [frame, pane].some((el) => el.matches(":hover") || el.contains(document.activeElement));
+  for (const el of [frame, pane])
+    for (const event of ["pointerenter", "pointerleave", "focusin", "focusout"])
+      el.addEventListener(event, () => requestAnimationFrame(() => (held = using())));
 
   if (playing) play();
 }
