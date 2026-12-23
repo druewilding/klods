@@ -201,7 +201,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Phase 10 — Docs site (done ✅)
 
-1. ✅ **Landing page** at [druewilding.com/klods](https://www.druewilding.com/klods/) — what klods is, a live demo app made of klods pieces with its own theme switch, three ways to build, where klods is used, and how to contribute.
+1. ✅ **Landing page** at [druewilding.com/klods](https://www.druewilding.com/klods/) — what klods is, a live demo app made of klods pieces, which its code puts together a piece at a time and then shows in each theme, three ways to build, where klods is used, and how to contribute.
 2. ✅ **Docs at `/klods/docs/`** — links to the old address, like `/klods/#toolbar`, go on to the same section.
 3. ✅ **One header and footer** on the landing page, the docs and the vanilla HTML demo, with the theme switch in the sidebar, where it also works on phones.
 

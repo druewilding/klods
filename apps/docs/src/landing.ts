@@ -3,176 +3,65 @@
 import type { KlodsNode } from "klods-js";
 import {
   a,
-  avatar,
   badge,
-  branchIcon,
   button,
   card,
   cardBody,
   cardFooter,
   cardTitle,
-  checkCircleIcon,
   cluster,
   code,
   content,
   div,
-  downloadIcon,
   externalLinkIcon,
-  folderIcon,
   grid,
   h1,
   h2,
   img,
-  input,
-  inputStack,
   lead,
   li,
   link,
-  list,
-  listItem,
   p,
   page,
   pre,
   raw,
   section,
-  segmented,
   showToast,
   span,
   stack,
   status,
-  statusBar,
-  statusBarItem,
-  strong,
   tabPanel,
   tabs,
-  textarea,
-  toolbar,
-  toolbarButton,
-  toolbarGroup,
   ul,
-  uploadIcon,
 } from "klods-js";
 
 import hljs from "./hljs";
+import { codeHtml, DEMO_SOURCE, startBuilding } from "./landing-build.js";
+import { demoApp } from "./landing-demo/demo-app.js";
 import { ghostLink, GITHUB, siteFooter, siteHeader, themeLink } from "./site-header.js";
 
 // ── The demo ────────────────────────────────────────────────────────────
 
-const CHANGES = [
-  { file: "src/bricks.ts", change: "Changed", variant: "warning" },
-  { file: "src/wall.ts", change: "Added", variant: "success" },
-] as const;
-
-const COMMITS = [
-  { name: "Freja Holm", text: "Stack the bricks in a wall", when: "2 min ago", tag: "v2.3.0" },
-  { name: "Mads Berg", text: "Give each brick two studs", when: "1 hour ago" },
-  { name: "Sofie Lund", text: "Paint the bricks with tokens", when: "Yesterday" },
-];
-
-// A little git client, made only of klods pieces
-function demoApp(): KlodsNode {
-  return div({ class: "landing-app" }, [
-    toolbar({ "aria-label": "Repository" }, [
-      toolbarGroup(toolbarButton({ icon: folderIcon(), label: "Open" })),
-      toolbarGroup([
-        toolbarButton({ icon: branchIcon(), label: "Branch" }),
-        toolbarButton({
-          icon: downloadIcon(),
-          label: "Pull",
-          count: 3,
-          countLabel: "3 to pull",
-          onClick: () => showToast("Pulled 3 commits from origin"),
-          menu: [
-            { label: "Pull with rebase", run: () => showToast("Pulled with rebase") },
-            { label: "Pull with a merge", run: () => showToast("Pulled with a merge") },
-          ],
-        }),
-        toolbarButton({ icon: uploadIcon(), label: "Push", count: 2, countLabel: "2 to push" }),
-      ]),
-    ]),
-    div({ class: "landing-app__body" }, [
-      stack({ gap: 3 }, [
-        strong({ id: "demo-changes" }, "Changes"),
-        list(
-          { "aria-labelledby": "demo-changes" },
-          CHANGES.map(({ file, change, variant }) => listItem({ trail: badge({ variant }, change) }, code(file)))
-        ),
-        inputStack({ "aria-label": "Commit message" }, [
-          input({ "aria-label": "Subject", value: "Build a wall of bricks" }),
-          textarea({ rows: 2, "aria-label": "Description", placeholder: "Description (optional)" }),
-        ]),
-        button({ variant: "primary", onClick: () => showToast("Committed 2 files") }, "Commit 2 files"),
-      ]),
-      stack({ gap: 3 }, [
-        strong({ id: "demo-history" }, "History"),
-        list(
-          { "aria-labelledby": "demo-history" },
-          COMMITS.map(({ name, text, when, tag }) =>
-            listItem({ lead: avatar({ name, size: "small" }), trail: span({ class: "klods-muted" }, when) }, [
-              text,
-              tag ? [" ", badge({ variant: "accent" }, tag)] : null,
-            ])
-          )
-        ),
-      ]),
-    ]),
-    statusBar([
-      statusBarItem({ icon: checkCircleIcon({ size: "small" }), grow: true }, "Pulled 3 commits from origin"),
-      statusBarItem({ icon: branchIcon({ size: "small" }) }, "main"),
-    ]),
-  ]);
+// The code for the demo, which puts itself together in it, a piece at a time
+function demoCode(): KlodsNode {
+  return pre(
+    { class: "landing-code", role: "region", tabindex: 0, "aria-label": "The code for the demo" },
+    code({ class: "hljs language-typescript" }, raw(codeHtml(DEMO_SOURCE)))
+  );
 }
 
-const DEMO_THEMES = [
-  { label: "System", value: "" },
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "Playful", value: "playful" },
-  { label: "Brutalist", value: "brutalist" },
-];
-
-const prefersDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
-
-// Themes nest, so the demo can have a theme of its own. "System" follows the
-// system's light or dark setting, even when the page has a theme of its own.
-function showDemoTheme(theme: string) {
-  const frame = document.getElementById("demo");
-  if (!frame) return;
-  if (theme) frame.setAttribute("data-theme", theme);
-  else if (document.documentElement.hasAttribute("data-theme"))
-    frame.setAttribute("data-theme", prefersDark() ? "dark" : "light");
-  else frame.removeAttribute("data-theme");
-}
-
-let demoTheme = "";
-
-/** Shows the demo in the theme its switch starts on. */
+/** Starts the demo putting itself together. */
 export function initDemo(): void {
-  showDemoTheme(demoTheme);
-}
-function chooseDemoTheme(event: Event) {
-  demoTheme = (event.target as HTMLInputElement).value;
-  showDemoTheme(demoTheme);
-}
-
-// And keeps following it when it changes
-if (typeof matchMedia === "function") {
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => showDemoTheme(demoTheme));
+  startBuilding();
 }
 
 function demo(): KlodsNode {
   return stack({ gap: 4, class: "landing-demo" }, [
     cluster({ class: "landing-demo__bar" }, [
-      p({ class: "klods-muted" }, "Made only of klods pieces. Try it in another theme:"),
-      segmented({
-        name: "demo-theme",
-        label: "Theme for the demo",
-        options: DEMO_THEMES,
-        value: "",
-        onChange: chooseDemoTheme,
-      }),
+      p({ class: "klods-muted" }, "Made only of klods pieces, and put together by its code."),
+      button({ size: "small", class: "landing-demo__pause" }, "Pause"),
     ]),
-    div({ id: "demo", class: "landing-demo__frame" }, demoApp()),
+    div({ class: "landing-demo__stage" }, [div({ id: "demo", class: "landing-demo__frame" }, demoApp()), demoCode()]),
   ]);
 }
 
