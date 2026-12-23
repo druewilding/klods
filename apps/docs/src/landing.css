@@ -97,15 +97,43 @@
   margin: 0;
 }
 
-/* Narrow enough on a phone for all five themes to fit on one line */
-@media (max-width: 30rem) {
-  .landing-demo__bar .klods-segmented__option {
-    padding-inline: var(--klods-space-2);
+/* The demo, with its code below it, or beside it when there's room */
+.landing-demo__stage {
+  display: grid;
+  gap: var(--klods-space-5);
+}
+
+@media (min-width: 72rem) {
+  .landing-demo {
+    max-width: none;
+  }
+
+  .landing-demo__stage {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "code demo";
+    align-items: start;
+    gap: var(--klods-space-4);
+  }
+
+  .landing-demo__frame {
+    grid-area: demo;
+    width: 26rem;
+  }
+
+  .landing-code {
+    grid-area: code;
   }
 }
 
-/* The demo can have its own theme, so it sets its own colors and font */
+/* The finished demo's height, which the script measures and keeps room for
+   while it's put together, and the code's pane is as tall */
 .landing-demo__frame {
+  min-height: var(--landing-demo-height);
+}
+
+/* The demo's code gives it a theme of its own, so it sets its own colors
+   and font */
+.landing-demo__frame > div {
   overflow: hidden;
   color: var(--klods-color-fg);
   background: var(--klods-color-bg);
@@ -116,22 +144,53 @@
   text-align: start;
 }
 
-.landing-app .klods-toolbar {
+.landing-demo__frame .klods-toolbar {
   padding: var(--klods-space-2) var(--klods-space-3);
   background: var(--klods-color-surface);
   border-bottom: 1px solid var(--klods-color-border);
 }
 
-.landing-app__body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--klods-space-5);
-  padding: var(--klods-space-4);
+.landing-demo__frame .klods-toolbar + .klods-stack {
+  padding: var(--klods-space-7) var(--klods-space-5);
 }
 
-@media (max-width: 48rem) {
-  .landing-app__body {
-    grid-template-columns: 1fr;
+/* Each piece snaps into place as its code appears */
+.landing-demo__frame [data-fresh] {
+  animation: landing-snap 0.4s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+@keyframes landing-snap {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--klods-space-3) * -1);
+    scale: 0.94;
+  }
+}
+
+.landing-code {
+  position: relative;
+  height: var(--landing-demo-height, 24rem);
+  margin: 0;
+  padding-block: var(--klods-space-3);
+  overflow: auto;
+  font-size: var(--klods-font-size-sm);
+}
+
+.landing-code code {
+  white-space: pre;
+}
+
+/* The code that's just appeared, lit up for a moment */
+.landing-code__fresh {
+  display: inline-block;
+  min-width: 100%;
+  border-radius: var(--klods-radius-sm);
+  animation: landing-fresh 2s ease-out;
+}
+
+@keyframes landing-fresh {
+  from {
+    background: color-mix(in srgb, var(--klods-color-accent) 22%, transparent);
   }
 }
 
