@@ -180,6 +180,11 @@ const SITES = [
     text: "Alternative versions of chess, playable against an opponent or a bot",
   },
   {
+    name: "Byskilt",
+    url: "https://www.druewilding.com/byskilt/",
+    text: "The sign that welcomes you to Danish towns, with a whole 3D town hidden behind it",
+  },
+  {
     name: "KnitThis",
     url: "https://www.druewilding.com/knitthis/",
     text: "Knitting and crochet patterns, one step at a time",
