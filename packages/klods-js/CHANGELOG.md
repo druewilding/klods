@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.4.1](https://github.com/druewilding/klods/compare/klods-js-v4.4.0...klods-js-v4.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* Show switches, chosen options and icons in forced colors ([#208](https://github.com/druewilding/klods/issues/208)) ([057dc53](https://github.com/druewilding/klods/commit/057dc536e53355eacb7dba84d93ea7ded31394bd))
+
 ## [4.4.0](https://github.com/druewilding/klods/compare/klods-js-v4.3.0...klods-js-v4.4.0) (2026-12-19)
 
 
