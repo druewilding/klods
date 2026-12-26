@@ -46,6 +46,11 @@
     pointer-events: none;
     transition: opacity var(--klods-transition);
 
+    // High contrast drops backgrounds and shadows, so it needs an edge
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+
     &--above {
       bottom: calc(100% + var(--klods-space-1));
       left: 50%;

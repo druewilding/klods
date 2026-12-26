@@ -171,6 +171,12 @@
       mask-repeat: no-repeat;
       mask-size: contain;
       pointer-events: none;
+
+      // High contrast drops backgrounds, and this icon is one
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+      }
     }
 
     &:has(.klods-select:disabled)::after {
@@ -322,6 +328,34 @@
   .klods-switch__input:focus-visible + .klods-switch__track {
     outline: 2px solid var(--klods-color-accent);
     outline-offset: 2px;
+  }
+
+  // High contrast drops backgrounds, which would hide the whole switch: draw
+  // it in the system's colors, with an outline, filled in when it's on
+  @media (forced-colors: active) {
+    .klods-switch__track {
+      forced-color-adjust: none;
+      background: Canvas;
+      box-shadow: inset 0 0 0 1px CanvasText;
+
+      &::after {
+        background: CanvasText;
+        box-shadow: none;
+      }
+    }
+
+    .klods-switch__input:checked + .klods-switch__track {
+      background: Highlight;
+      box-shadow: inset 0 0 0 1px Highlight;
+
+      &::after {
+        background: HighlightText;
+      }
+    }
+
+    .klods-switch__input:focus-visible + .klods-switch__track {
+      outline-color: Highlight;
+    }
   }
 
   .klods-switch__label {

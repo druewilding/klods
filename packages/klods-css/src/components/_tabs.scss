@@ -60,6 +60,12 @@
 
       &::after {
         background: var(--klods-tabs-active);
+
+        // High contrast drops backgrounds, and this line is one
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background: Highlight;
+        }
       }
     }
   }

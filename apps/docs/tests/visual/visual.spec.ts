@@ -52,6 +52,46 @@ for (const { name: theme, param } of THEMES) {
   });
 }
 
+// Windows' contrast themes and Firefox's own colors drop every background, so
+// anything drawn with one needs styles of its own to show at all
+const FORCED_COLORS_EXAMPLES = [
+  "high-contrast",
+  "breadcrumb",
+  "button-group-with-active-state",
+  "details",
+  "form-select-and-option",
+  "form-switch",
+  "nav",
+  "segmented-control-disabled-option",
+  "status",
+  "tabs",
+  "toc-active-link",
+  "toc-active-sub-item",
+];
+
+test("default theme in forced colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const id of FORCED_COLORS_EXAMPLES) {
+    const preview = page.locator(`#${id} .docs-example__preview`);
+    await preview.scrollIntoViewIfNeeded();
+    await ontoWholePixel(preview);
+    await expect.soft(preview).toHaveScreenshot(["forced-colors", `${id}.png`]);
+  }
+
+  // The item you're on in a menu
+  const menu = page.locator("#menu .docs-example__preview");
+  await ontoWholePixel(menu);
+  await menu.getByRole("menuitem", { name: "Copy" }).focus();
+  await expect.soft(menu).toHaveScreenshot(["forced-colors", "menu-focused.png"]);
+
+  // The × that closes a modal
+  await page.locator("#modal").getByRole("button", { name: "Open modal" }).click();
+  await expect(page.locator("dialog[open]")).toHaveScreenshot(["forced-colors", "modal-open.png"]);
+});
+
 // The examples above only show what's on the page, not an open modal
 test("a long modal scrolls its body, keeping its header and actions in view", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });

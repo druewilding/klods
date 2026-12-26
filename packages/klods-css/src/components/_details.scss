@@ -38,6 +38,12 @@
         mask-repeat: no-repeat;
         mask-size: contain;
         transition: transform var(--klods-transition);
+
+        // High contrast drops backgrounds, and this icon is one
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: CanvasText;
+        }
       }
 
       &:hover {

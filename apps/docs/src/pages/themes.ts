@@ -7,6 +7,7 @@ import {
   card,
   cardBody,
   cardTitle,
+  cluster,
   code,
   el,
   field,
@@ -20,9 +21,14 @@ import {
   pre,
   prose,
   row,
+  segmented,
   stack,
+  status,
+  switchInput,
   ul,
 } from "klods-js";
+
+import { example } from "../example.js";
 
 // ── TOC sub-links ──────────────────────────────────────────────────────────
 export const themesLinks: Array<{ label: string; anchor: string }> = [
@@ -30,6 +36,7 @@ export const themesLinks: Array<{ label: string; anchor: string }> = [
   { label: "Per-component theming", anchor: "themes-per-component" },
   { label: "Compact density", anchor: "themes-compact" },
   { label: "Reduced motion", anchor: "themes-reduced-motion" },
+  { label: "High contrast", anchor: "themes-high-contrast" },
   { label: "Print styles", anchor: "themes-print" },
   { label: "Theme builder", anchor: "themes-builder" },
 ];
@@ -518,6 +525,37 @@ export function renderThemesSection(): KlodsNode {
       p(["You can simulate this in CSS without changing system settings:"]),
       pre(code(":root { --klods-transition: 0ms; }")),
     ]),
+
+    // ── High contrast ──────────────────────────────────────────────────────
+    h3({ id: "themes-high-contrast" }, "High contrast"),
+    prose([
+      p([
+        "Some people replace every site's colors with their own, with Contrast themes in Windows or the colors setting in Firefox.",
+        " The browser then drops background colors, so klods draws what depends on them in the system's own colors instead:",
+        " switches, chosen options, active links and tabs, and icons like the × that closes a modal.",
+      ]),
+      p([
+        "To see it in Chrome, open the developer tools, then the Rendering panel, and set ",
+        code("forced-colors"),
+        " to ",
+        code("active"),
+        ". For your own components, use ",
+        code("@media (forced-colors: active)"),
+        ".",
+      ]),
+    ]),
+    example({
+      title: "High contrast",
+      description: "In high contrast, what's on or chosen is filled in with the system's highlight color.",
+      render: () =>
+        cluster([
+          switchInput({ label: "On", checked: true }),
+          switchInput({ label: "Off" }),
+          segmented({ name: "high-contrast-view", label: "View", options: ["Day", "Week"], value: "Week" }),
+          buttonGroup([button({ "aria-pressed": "true" }, "List"), button({ "aria-pressed": "false" }, "Grid")]),
+          status({ variant: "success" }, "Online"),
+        ]),
+    }),
 
     // ── Print styles ───────────────────────────────────────────────────────
     h3({ id: "themes-print" }, "Print styles"),

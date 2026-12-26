@@ -139,6 +139,18 @@
         color: var(--klods-color-accent-fg);
         border-color: var(--klods-color-accent);
         z-index: 1;
+
+        // High contrast drops backgrounds: use the system's highlight color
+        @media (forced-colors: active) {
+          &,
+          &:hover,
+          &:focus-visible {
+            forced-color-adjust: none;
+            color: HighlightText;
+            background: Highlight;
+            border-color: Highlight;
+          }
+        }
       }
     }
   }
