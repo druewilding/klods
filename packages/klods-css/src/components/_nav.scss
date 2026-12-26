@@ -41,6 +41,17 @@
     &:focus-visible {
       background: var(--klods-color-accent);
     }
+
+    // High contrast drops backgrounds: use the system's highlight color
+    @media (forced-colors: active) {
+      &,
+      &:hover,
+      &:focus-visible {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+      }
+    }
   }
 
   // ── Nav hamburger toggle ───────────────────────────────────────────────
@@ -124,6 +135,17 @@
     &:focus-visible {
       background: var(--klods-color-accent);
     }
+
+    // High contrast drops backgrounds: use the system's highlight color
+    @media (forced-colors: active) {
+      &,
+      &:hover,
+      &:focus-visible {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+      }
+    }
   }
 
   .klods-toc--sub {
@@ -142,6 +164,14 @@
 
       &.klods-toc__link--active {
         color: var(--klods-color-accent-fg);
+
+        @media (forced-colors: active) {
+          &,
+          &:hover,
+          &:focus-visible {
+            color: HighlightText;
+          }
+        }
       }
     }
   }

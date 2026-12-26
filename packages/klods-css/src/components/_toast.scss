@@ -98,6 +98,12 @@
       mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-linecap='round' stroke-width='1.75' d='M4 4l8 8M12 4L4 12'/></svg>");
       mask-repeat: no-repeat;
       mask-size: contain;
+
+      // High contrast drops backgrounds, and this icon is one
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: ButtonText;
+      }
     }
 
     &:hover,

@@ -27,6 +27,12 @@
       mask-size: contain;
       flex-shrink: 0;
       margin-inline: var(--klods-space-2);
+
+      // High contrast drops backgrounds, and this icon is one
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+      }
     }
   }
 

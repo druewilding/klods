@@ -60,6 +60,13 @@
     .klods-menu__arrow {
       color: inherit;
     }
+
+    // High contrast drops backgrounds: use the system's highlight color
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+    }
   }
 
   // Dimmed, as disabled buttons are

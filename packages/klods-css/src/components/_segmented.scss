@@ -37,6 +37,13 @@
     &:has(.klods-segmented__input:checked) {
       background: var(--klods-color-accent);
       color: var(--klods-color-accent-fg);
+
+      // High contrast drops backgrounds: use the system's highlight color
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+      }
     }
 
     &:has(.klods-segmented__input:focus-visible) {

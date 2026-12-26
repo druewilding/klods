@@ -22,6 +22,14 @@
       height: 0.5625rem;
       border-radius: 50%;
       background: var(--klods-status-dot);
+
+      // High contrast drops backgrounds, and the dot is one. The text says
+      // what it means, so it can be the text's color.
+      @media (forced-colors: active) {
+        --klods-status-dot: CanvasText;
+
+        forced-color-adjust: none;
+      }
     }
   }
 
