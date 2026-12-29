@@ -10,8 +10,10 @@ export default defineConfig({
   // Playwright's default per-pixel threshold (0.2) ignores small color
   // changes, such as one red swapped for another. 0.05 still allows for
   // antialiasing but catches color token changes.
+  // Chromium can draw a pixel or two of the previews' dashed borders differently
+  // when an example is added above them, so up to 4 pixels may differ.
   // The stylesheet hides what changes without klods looking any different.
-  expect: { toHaveScreenshot: { threshold: 0.05, stylePath: "./tests/visual/screenshots.css" } },
+  expect: { toHaveScreenshot: { threshold: 0.05, maxDiffPixels: 4, stylePath: "./tests/visual/screenshots.css" } },
   use: {
     baseURL: "http://localhost:4173",
     viewport: { width: 1280, height: 720 },
