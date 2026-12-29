@@ -183,6 +183,8 @@ Everything [Graft](https://www.druewilding.com/graft/), a desktop git client, ne
 11. ✅ **Long badges** — `truncate` keeps a badge on one line, ending long text with an ellipsis, for branch names and the like.
 12. ✅ **Outline badges** — `outline` draws a ring and text in the variant's color, or in any color with `--klods-badge-color`.
 
+Graft now uses klods' pieces in place of its own.
+
 Along the way: the playful theme ships Comic Neue, so it looks the same everywhere, and the docs use US spelling throughout.
 
 ---
@@ -199,6 +201,8 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 6. ✅ **Ghost danger button** — `ghost` and `danger` together, or `variant: "ghost-danger"`, for actions like Reset.
 7. ✅ **Text utilities** — `klods-nowrap`, and `klods-line-clamp-1`, `-2` and `-3` to cut text off after that many lines.
 
+KnitThis now uses klods' progress bar, button sizes and ghost danger button, and follows the latest klods-css 2.x. Since its redesign, its cards and steps have a look of their own.
+
 ---
 
 ## Phase 10 — Docs site (done ✅)
@@ -211,13 +215,12 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Next up
 
-1. **Graft and KnitThis use the latest klods** — Graft's own menu, toolbar, spinner, icons, commit box and status bar, and KnitThis's progress bar, buttons, cards and step list, give way to klods'.
+1. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 2. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
    - A flush ghost button, whose text lines up with the page's edge, for back links
    - A sticky action bar along the bottom of a view, for the main buttons within reach of a thumb
-3. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 
 ---
 
@@ -238,10 +241,9 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 The lowest-risk, highest-leverage path from here:
 
-1. **[Next up](#next-up)** → Graft and KnitThis move onto the latest klods.
-2. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
-3. **Phase 6 leftovers** once the API has settled.
-4. **Stability sweep** — declare APIs, classes and tokens stable.
+1. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
+2. **Phase 6 leftovers** once the API has settled.
+3. **Stability sweep** — declare APIs, classes and tokens stable.
 
 ## Status
 
