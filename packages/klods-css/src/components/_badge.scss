@@ -11,6 +11,19 @@
     border-radius: var(--klods-radius-pill);
   }
 
+  // One line, never wider than what it's in, with long text ending in "…".
+  // The ellipsis only works on a block's own text, not a flex box's.
+  .klods-badge--truncate {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    // Hiding the overflow moves a badge up from the text around it. This puts
+    // it back in line with other badges.
+    vertical-align: bottom;
+  }
+
   .klods-badge--accent {
     background: var(--klods-color-accent);
     color: var(--klods-color-accent-fg);
