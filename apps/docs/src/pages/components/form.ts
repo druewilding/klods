@@ -30,7 +30,8 @@ export const anchor = "form-text-inputs";
 export const examples: KlodsNode[] = [
   example({
     title: "Form - Text inputs",
-    description: "Basic text controls with placeholder and label.",
+    description:
+      'Basic text controls with placeholder and label. A field makes its `id` from its label, so when two on a page have the same label, give one an `id` of its own: `field({ label: "Email address", id: "billing-email" }, …)`. Otherwise both labels belong to the first.',
     render: () =>
       stack({ gap: 4 }, [
         field({ label: "Full name" }, (id) => input({ id, type: "text", placeholder: "Ari Smith" })),
@@ -52,7 +53,7 @@ export const examples: KlodsNode[] = [
     title: "Form - Help text",
     description: "Use `help` to add a hint below the control.",
     render: () =>
-      field({ label: "Email address", help: "We'll only use this to send your receipt." }, (id) =>
+      field({ label: "Email address", id: "receipt-email", help: "We'll only use this to send your receipt." }, (id) =>
         input({ id, type: "email", placeholder: "ari@example.com" })
       ),
   }),
@@ -63,10 +64,10 @@ export const examples: KlodsNode[] = [
       "Set `error` to show a validation message and apply the invalid styling. `aria-invalid` and `aria-describedby` are wired automatically.",
     render: () =>
       stack({ gap: 4 }, [
-        field({ label: "Email address", error: "Please enter a valid email address." }, (id) =>
+        field({ label: "Email address", id: "invalid-email", error: "Please enter a valid email address." }, (id) =>
           input({ id, type: "email", value: "not-an-email" })
         ),
-        field({ label: "Message", error: "Message must be at least 20 characters." }, (id) =>
+        field({ label: "Message", id: "invalid-message", error: "Message must be at least 20 characters." }, (id) =>
           textarea({ id, placeholder: "Your message…" }, "Too short")
         ),
       ]),
@@ -101,7 +102,7 @@ export const examples: KlodsNode[] = [
             option({ value: "no" }, "Norway"),
           ])
         ),
-        field({ label: "Role", help: "Controls what the user can see and do." }, (id) =>
+        field({ label: "Role", id: "new-role", help: "Controls what the user can see and do." }, (id) =>
           select({ id }, [
             option({ value: "admin" }, "Admin"),
             option({ value: "editor" }, "Editor"),
@@ -201,7 +202,7 @@ export const examples: KlodsNode[] = [
             field({ label: "Last name", required: true }, (id) => input({ id, type: "text", placeholder: "Smith" })),
           ]),
           grid({ cols: 2, gap: 4 }, [
-            field({ label: "Email address", required: true }, (id) =>
+            field({ label: "Email address", id: "contact-email", required: true }, (id) =>
               input({ id, type: "email", placeholder: "ari@example.com" })
             ),
             field({ label: "Subject" }, (id) =>
@@ -213,7 +214,9 @@ export const examples: KlodsNode[] = [
               ])
             ),
           ]),
-          field({ label: "Message", required: true }, (id) => textarea({ id, placeholder: "How can we help you?" })),
+          field({ label: "Message", id: "contact-message", required: true }, (id) =>
+            textarea({ id, placeholder: "How can we help you?" })
+          ),
           spread([
             checkbox({ label: "I agree to the privacy policy", name: "privacy", required: true }),
             button({ variant: "primary", type: "submit" }, "Send message"),
