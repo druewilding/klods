@@ -2,7 +2,7 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
-**Now:** klods-css **v2.4**, klods-js **v4.4** and klods-ruby **v1.11**, with everything from Phase 11 in all three. See [Next up](#next-up) for what's planned.
+**Now:** phases 0–5 and 9–11 are done, and released in [klods-css](https://www.npmjs.com/package/klods-css), [klods-js](https://www.npmjs.com/package/klods-js) and [klods-ruby](https://rubygems.org/gems/klods-ruby). See [Next up](#next-up) for what's planned.
 
 ## Phase 0 — v0 → v1.0 (done ✅)
 
@@ -16,7 +16,7 @@ Monorepo, `klods-css` with layout / utilities / first components, `klods-js` TS 
 2. ✅ **Git repo** initialized and pushed to `druewilding/klods`.
 3. ✅ **GitHub Actions CI** — lint + format check + test + build on every PR (`ci.yml`).
 4. ✅ **Release Please** for independent versioning of `klods-css` and `klods-js`. It runs when started by hand (`release-please.yml`), and each release is published from `release.yml`.
-5. ✅ **Published to npm** — `klods-css` and `klods-js` live; now at **klods-css v2.2** / **klods-js v4.2**.
+5. ✅ **Published to npm** — `klods-css` and `klods-js` live.
 6. ✅ **Deploy docs** to GitHub Pages from `apps/docs/dist` via Actions (`docs.yml`).
 7. ✅ **README polish** — screenshot, one-liner installer, the "lego" pitch.
 
@@ -119,7 +119,7 @@ All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript.
 3. ✅ Railtie — prepends `RailsSafety` onto `Klods::Node` so `to_s` returns `html_safe`; includes `Klods::Builders` into `ActionView` so all builders are available in ERB with no imports
 4. ✅ StandardRB enforced in CI
 5. ✅ Release Please automation — `feat:`/`fix:` commits open a Release PR that publishes to RubyGems on merge
-6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby) — current version **v1.11.0**
+6. ✅ Published to RubyGems as [`klods-ruby`](https://rubygems.org/gems/klods-ruby)
 7. ✅ `rails-server-template` — [`druewilding/rails-server-template`](https://github.com/druewilding/rails-server-template) smoke-tests the Railtie in a real Rails 7 app with page layout, sidebar, TOC, and API endpoint
 8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behavior exactly.
 9. ✅ **Auto-generated Ruby tabs** — every component example in the klods docs site shows a Ruby pane auto-translated from the TypeScript source via `ruby-gen.ts`.
@@ -223,7 +223,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Phase 8 — v2.0 and beyond
 
-`klods-js` is at **v4.4**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.4** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
+`klods-js` had its builder-ergonomics rewrite in v2.0, and `klods-css` stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
 
 ### Speculative / post-stable
 
