@@ -121,6 +121,21 @@ test("a modal's paragraphs, fields and tick boxes are evenly spaced", async ({ p
   await expect(body).toHaveCSS("display", "block");
 });
 
+test("a modal focuses the button with autofocus, each time it opens", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  // Only once it's open: loading the page doesn't jump to it
+  await expect(page.locator("body")).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  const example = page.locator("#modal-initial-focus");
+  for (let time = 0; time < 2; time++) {
+    await example.getByRole("button", { name: "Delete build" }).click();
+    await expect(example.getByRole("button", { name: "Keep it" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(example.locator("dialog")).not.toHaveAttribute("open");
+  }
+});
+
 test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#menu-right-click", { waitUntil: "networkidle" });

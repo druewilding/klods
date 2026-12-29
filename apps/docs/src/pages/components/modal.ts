@@ -81,6 +81,23 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
+    title: "Modal — initial focus",
+    description:
+      "An open modal focuses its first control, which is usually the ×. Put `autofocus` on another button or field to focus that instead, so Enter or typing goes straight to it. When an action can't be undone, focus the safe choice, as here.",
+    render: () =>
+      div([
+        modalTrigger("Delete build"),
+        modal(
+          modalPanel([
+            modalHeader([modalTitle("Delete this build?"), modalClose()]),
+            modalBody("The build and its instructions will be gone for good."),
+            modalActions([modalDismiss({ variant: "danger" }, "Delete"), modalDismiss({ autofocus: true }, "Keep it")]),
+          ])
+        ),
+      ]),
+  }),
+
+  example({
     title: "Modal — can't be closed yet",
     description:
       "Disable the × while the modal mustn't close, such as while something is saving, and it's dimmed. Escape closes a `<dialog>` on its own, so `onCancel` stops that too.",
