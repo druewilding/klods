@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.5.0](https://github.com/druewilding/klods/compare/klods-js-v4.4.1...klods-js-v4.5.0) (2026-12-29)
+
+
+### Features
+
+* Add outline badges ([#213](https://github.com/druewilding/klods/issues/213)) ([9b874da](https://github.com/druewilding/klods/commit/9b874da4de50a13537f2488574ae8823be631f5e))
+* Let a badge shorten long text with an ellipsis ([#212](https://github.com/druewilding/klods/issues/212)) ([6fdf6ae](https://github.com/druewilding/klods/commit/6fdf6ae1b1a5e51a7732e3445032b78911c11ab3))
+
+
+### Bug Fixes
+
+* Keep oninput on text inputs made with input() ([#210](https://github.com/druewilding/klods/issues/210)) ([8f3e92e](https://github.com/druewilding/klods/commit/8f3e92e5ca899ae67ae17161ef7fa234bca64776))
+
 ## [4.4.1](https://github.com/druewilding/klods/compare/klods-js-v4.4.0...klods-js-v4.4.1) (2026-12-26)
 
 
