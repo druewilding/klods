@@ -7,7 +7,10 @@ export const form = builder({ tag: "form", base: "klods-form" });
 export type FieldProps = {
   /** Label text shown above the control. */
   label: string;
-  /** Explicit id for the control. Auto-generated when omitted. */
+  /**
+   * Id for the control. Made from the label when omitted, so set it when two
+   * fields on a page have the same label.
+   */
   id?: string;
   /** Hint text shown below the control. Hidden when the field is invalid. */
   help?: string;
@@ -47,6 +50,9 @@ function patchAriaAttrs(node: KlodsNode, attrs: KlodsAttrs): KlodsNode {
  *   input({ id, type: "email" }),
  * )
  * ```
+ *
+ * The generated `id` comes from the label. Two fields with the same label on
+ * one page need an `id` of their own, or both labels point at the first control.
  */
 export function field(props: FieldProps & KlodsAttrs, renderInput: (id: string) => KlodsNode): KlodsNode {
   const { label: labelText, id: explicitId, help, error, required, invalid, class: extraClass, ...rest } = props;

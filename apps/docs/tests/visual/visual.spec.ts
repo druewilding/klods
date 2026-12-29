@@ -121,7 +121,7 @@ test("a modal's paragraphs, fields and tick boxes are evenly spaced", async ({ p
   await expect(body).toHaveCSS("display", "block");
 });
 
-test("a modal focuses the button with autofocus, each time it opens", async ({ page }) => {
+test("a modal focuses the button or field with autofocus, each time it opens", async ({ page }) => {
   await page.goto("/klods/docs/", { waitUntil: "networkidle" });
   // Only once it's open: loading the page doesn't jump to it
   await expect(page.locator("body")).toBeFocused();
@@ -132,7 +132,12 @@ test("a modal focuses the button with autofocus, each time it opens", async ({ p
     await example.getByRole("button", { name: "Delete build" }).click();
     await expect(example.getByRole("button", { name: "Keep it" })).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(example.locator("dialog")).not.toHaveAttribute("open");
+    await expect(example.locator("dialog[open]")).toHaveCount(0);
+
+    await example.getByRole("button", { name: "Name build" }).click();
+    await expect(example.getByRole("textbox", { name: "Build name" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(example.locator("dialog[open]")).toHaveCount(0);
   }
 });
 

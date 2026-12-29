@@ -48,6 +48,17 @@ for (const { name: theme, param } of THEMES) {
   });
 }
 
+// axe doesn't notice when a label points at another example's field, because
+// the field it points at does have a label
+test("every id in the docs is used once", async ({ page }) => {
+  await page.goto("/klods/docs/");
+  const repeated = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll("[id]")].map((element) => element.id);
+    return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  });
+  expect(repeated).toEqual([]);
+});
+
 // The landing page, whole, in each theme
 for (const { name: theme, param } of THEMES) {
   test(`accessibility — landing page, ${theme} theme`, async ({ page }) => {
