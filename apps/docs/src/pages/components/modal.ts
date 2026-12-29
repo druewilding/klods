@@ -1,6 +1,7 @@
 import type { KlodsNode } from "klods-js";
 import {
   checkbox,
+  cluster,
   div,
   field,
   input,
@@ -83,9 +84,17 @@ export const examples: KlodsNode[] = [
   example({
     title: "Modal — initial focus",
     description:
-      "An open modal focuses its first control, which is usually the ×. Put `autofocus` on another button or field to focus that instead, so Enter or typing goes straight to it. When an action can't be undone, focus the safe choice, as here.",
+      "An open modal focuses its first control, which is usually the ×. Put `autofocus` on something else to focus that instead: a field, so you can type straight away, or a button, so Enter presses it. When an action can't be undone, focus the safe choice.",
     render: () =>
-      div([
+      cluster([
+        modalTrigger("Name build"),
+        modal(
+          modalPanel([
+            modalHeader([modalTitle("Name this build"), modalClose()]),
+            modalBody(field({ label: "Build name" }, (id) => input({ id, autofocus: true }))),
+            modalActions([modalDismiss({ variant: "primary" }, "Save"), modalDismiss("Cancel")]),
+          ])
+        ),
         modalTrigger("Delete build"),
         modal(
           modalPanel([
