@@ -158,7 +158,7 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 
 ## Phase 7 — Quality & longevity
 
-1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, open dialogs and the landing page's demo; 588 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
+1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, open dialogs and the landing page's demo; 592 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
 2. ✅ **a11y audit** — axe-core (via `@axe-core/playwright`) on every docs example in all 4 themes, always runs on every PR/push (~1.1m with 4 parallel workers). Real violations fixed: semantic color contrast tokens (`--klods-color-success-fg`, `--klods-color-danger-fg`, `--klods-color-warning-fg`, `--klods-color-info-fg`) added across all themes; link `color` tied to `--klods-color-link` token so theme overrides take effect. High contrast (`forced-colors: active`) works too: switches, chosen options, active links and tabs, and icons drawn with a background use the system's colors, with visual tests.
 3. **Bundle-size budget** — fail CI if `klods-css` > 25 kB min or `klods-js` ESM > 15 kB min.
 4. **Type tests** — `tsd` or `expect-type` to verify the public API never silently changes.
@@ -181,6 +181,7 @@ Everything [Graft](https://www.druewilding.com/graft/), a desktop git client, ne
 9. ✅ **Input stack** — `inputStack`: inputs one above another in one frame, with one focus ring, like a commit's subject and description.
 10. ✅ **Status bar** — `statusBar` and `statusBarItem`: a strip along the bottom, with text that ends in an ellipsis, icons or a spinner, and items that can be buttons.
 11. ✅ **Long badges** — `truncate` keeps a badge on one line, ending long text with an ellipsis, for branch names and the like.
+12. ✅ **Outline badges** — `outline` draws a ring and text in the variant's color, or in any color with `--klods-badge-color`.
 
 Along the way: the playful theme ships Comic Neue, so it looks the same everywhere, and the docs use US spelling throughout.
 

@@ -9,6 +9,7 @@ export const anchor = "badge";
 export const examples: KlodsNode[] = [
   example({
     title: "Badge",
+    description: "For a color of your own, leave out the variant and set `--klods-badge-bg` and `--klods-badge-fg`.",
     render: () =>
       cluster([
         badge("default"),
@@ -17,6 +18,23 @@ export const examples: KlodsNode[] = [
         badge({ variant: "warning" }, "warning"),
         badge({ variant: "info" }, "info"),
         badge({ variant: "danger" }, "danger"),
+        badge({ style: "--klods-badge-bg: #0e7490; --klods-badge-fg: #ffffff" }, "any color"),
+      ]),
+  }),
+
+  example({
+    title: "Badge — outline",
+    description:
+      "`outline` draws a ring and text in the variant's color, to tell two kinds of badge apart. For a color of your own, leave out the variant and set `--klods-badge-color`.",
+    render: () =>
+      cluster([
+        badge({ outline: true }, "default"),
+        badge({ variant: "accent", outline: true }, "accent"),
+        badge({ variant: "success", outline: true }, "success"),
+        badge({ variant: "warning", outline: true }, "warning"),
+        badge({ variant: "info", outline: true }, "info"),
+        badge({ variant: "danger", outline: true }, "danger"),
+        badge({ outline: true, style: "--klods-badge-color: #0e7490" }, "any color"),
       ]),
   }),
 
