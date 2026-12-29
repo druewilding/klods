@@ -401,6 +401,9 @@ export function renderThemesSection(): KlodsNode {
 --klods-badge-bg: var(--klods-color-surface-2)
 --klods-badge-fg: var(--klods-color-fg)
 
+/* Outline badge: set it for a color of your own */
+--klods-badge-color: var(--klods-color-muted)
+
 /* Status (default variant) */
 --klods-status-dot: var(--klods-color-muted)
 

@@ -48,4 +48,42 @@
     background: var(--klods-color-info);
     color: var(--klods-color-info-fg);
   }
+
+  // A ring and text in one color, with nothing behind them. The variants set
+  // the color, and an app can set --klods-badge-color to use any other.
+  .klods-badge--outline {
+    // Mixed with the page's text color, so it reads well: darker in light
+    // themes, lighter in dark ones.
+    color: color-mix(in oklab, var(--klods-badge-color, var(--klods-color-muted)) 60%, var(--klods-color-fg));
+    background: transparent;
+    // A shadow, not a border, so it's the same size as a solid badge
+    box-shadow: inset 0 0 0 1.5px var(--klods-badge-color, var(--klods-color-muted));
+
+    // Forced colors remove shadows
+    @media (forced-colors: active) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+
+    &.klods-badge--accent {
+      // The accent color as used for text, since brutalist's is a pale yellow
+      --klods-badge-color: var(--klods-color-link);
+    }
+
+    &.klods-badge--success {
+      --klods-badge-color: var(--klods-color-success);
+    }
+
+    &.klods-badge--danger {
+      --klods-badge-color: var(--klods-color-danger);
+    }
+
+    &.klods-badge--warning {
+      --klods-badge-color: var(--klods-color-warning);
+    }
+
+    &.klods-badge--info {
+      --klods-badge-color: var(--klods-color-info);
+    }
+  }
 }
