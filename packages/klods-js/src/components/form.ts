@@ -169,6 +169,7 @@ export function input(props: InputProps & KlodsAttrs): KlodsNode {
   return new KlodsNode("input", {
     type,
     ...rest,
+    oninput: userOninput,
     id,
     class: cls(""),
   });
