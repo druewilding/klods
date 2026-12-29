@@ -221,7 +221,7 @@ Pieces [KnitThis](https://www.druewilding.com/knitthis/), a knitting and crochet
 
 ## Phase 8 — v2.0 and beyond
 
-`klods-js` is at **v4.3**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.3** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
+`klods-js` is at **v4.4**, after the builder-ergonomics rewrite in v2.0; `klods-css` is at **v2.4** and stays on its own track. The original "v1.0 stability promise" remains the spirit of this phase: when phases 3–7 are stable, both packages should be on stable APIs, stable class names, stable token names, and a real semver promise.
 
 ### Speculative / post-stable
 

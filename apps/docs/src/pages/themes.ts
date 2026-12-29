@@ -175,9 +175,7 @@ function tokenField({ token, label, kind }: TokenDef): KlodsNode {
     input({
       id,
       type: kind,
-      // Use camelCase onInput so it goes into ...rest and reaches the DOM
-      // directly — the form builder only destructures lowercase `oninput`.
-      onInput: (e: Event) => {
+      oninput: (e: Event) => {
         const inp = e.target as HTMLInputElement;
         const val = inp.value.trim();
         if (kind === "text" && !val) {
