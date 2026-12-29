@@ -200,7 +200,8 @@ Releases are made when the user chooses, and published automatically:
 
 - Tick off (✅) what's done, and add new work to the phase it belongs to, or to a new phase
 - Keep **Next up** to what's really planned next, and move items out of it once they're done
-- Keep the **Now** line at the top in step with the latest released versions of klods-css, klods-js and klods-ruby
+- Keep the **Now** line at the top in step with which phases are done
+- Don't write the packages' current versions in it: they go out of date with every release. The version something shipped in is fine
 - Keep the **Status** table at the bottom in step with the phases
 
 ## Key dependencies
