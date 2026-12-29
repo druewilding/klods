@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.5.0](https://github.com/druewilding/klods/compare/klods-css-v2.4.2...klods-css-v2.5.0) (2026-12-29)
+
+
+### Features
+
+* Add outline badges ([#213](https://github.com/druewilding/klods/issues/213)) ([9b874da](https://github.com/druewilding/klods/commit/9b874da4de50a13537f2488574ae8823be631f5e))
+* Let a badge shorten long text with an ellipsis ([#212](https://github.com/druewilding/klods/issues/212)) ([6fdf6ae](https://github.com/druewilding/klods/commit/6fdf6ae1b1a5e51a7732e3445032b78911c11ab3))
+
+
+### Bug Fixes
+
+* Space a dialog's paragraphs and tick boxes evenly ([#211](https://github.com/druewilding/klods/issues/211)) ([14913e6](https://github.com/druewilding/klods/commit/14913e6b2fb04c118784b29633e11215e181decf))
+
 ## [2.4.2](https://github.com/druewilding/klods/compare/klods-css-v2.4.1...klods-css-v2.4.2) (2026-12-26)
 
 
