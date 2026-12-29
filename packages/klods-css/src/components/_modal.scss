@@ -181,6 +181,34 @@
     }
   }
 
+  // Paragraphs, fields and tick boxes go one above another, evenly spaced.
+  // A sentence written straight into the body, with a <strong> or a link in
+  // it, has to stay a sentence, and a column would put each piece on a line
+  // of its own. So a body with any of these directly inside it isn't one.
+  .klods-modal__body:where(
+    :not(
+      :has(
+        > :is(a, abbr, b, br, button, cite, code, del, em, i, ins, kbd, mark, q, s, samp, small, span),
+        > :is(strong, sub, sup, time, u, var, input[type="checkbox"], input[type="radio"])
+      )
+    )
+  ) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--klods-space-3);
+
+    > :where(*) {
+      margin-block: 0;
+      // The body scrolls, so nothing in it should be squashed to fit
+      flex-shrink: 0;
+    }
+
+    // As wide as their contents, so a click far to the right does nothing
+    > :where(.klods-checkbox, .klods-radio, .klods-switch:not(.klods-switch--reverse), .klods-segmented) {
+      align-self: flex-start;
+    }
+  }
+
   .klods-modal__actions {
     display: flex;
     flex-wrap: wrap;

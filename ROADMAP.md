@@ -158,7 +158,7 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 
 ## Phase 7 — Quality & longevity
 
-1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, a long dialog and the landing page's demo; 509 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
+1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, open dialogs and the landing page's demo; 584 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
 2. ✅ **a11y audit** — axe-core (via `@axe-core/playwright`) on every docs example in all 4 themes, always runs on every PR/push (~1.1m with 4 parallel workers). Real violations fixed: semantic color contrast tokens (`--klods-color-success-fg`, `--klods-color-danger-fg`, `--klods-color-warning-fg`, `--klods-color-info-fg`) added across all themes; link `color` tied to `--klods-color-link` token so theme overrides take effect. High contrast (`forced-colors: active`) works too: switches, chosen options, active links and tabs, and icons drawn with a background use the system's colors, with visual tests.
 3. **Bundle-size budget** — fail CI if `klods-css` > 25 kB min or `klods-js` ESM > 15 kB min.
 4. **Type tests** — `tsd` or `expect-type` to verify the public API never silently changes.
@@ -173,7 +173,7 @@ Everything [Graft](https://www.druewilding.com/graft/), a desktop git client, ne
 1. ✅ **Disabled buttons** — dimmed and `cursor: not-allowed`, as disabled inputs are, including a dialog's ✕.
 2. ✅ **Textarea rows** — a textarea with `rows` is that tall; the minimum height only applies without it.
 3. ✅ **Dialog backdrop** — `--klods-modal-backdrop` and `--klods-modal-backdrop-blur` tokens.
-4. ✅ **Long dialogs** — the body scrolls, keeping the header and ✕ in view (`--klods-modal-max-height`).
+4. ✅ **Long dialogs** — the body scrolls, keeping the header and ✕ in view (`--klods-modal-max-height`). Its paragraphs, fields and tick boxes are evenly spaced.
 5. ✅ **Spinner** — `spinner()`, a ring in `currentColor` that turns slower with reduced motion.
 6. ✅ **Icons** — `branchIcon`, `branchPlusIcon`, `fetchIcon`, `folderIcon`, `downloadIcon` and `uploadIcon`, on the same 16 × 16 grid.
 7. ✅ **Menu** — `menu`, `menuItem` (shortcut, disabled, submenu) and `menuSeparator`, plus `showMenu(event, items)` for right-click and dropdown menus: kept inside the window, with submenus and full keyboard support.
