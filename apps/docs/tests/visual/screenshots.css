@@ -1,0 +1,8 @@
+/* Only used while a screenshot is taken */
+
+/* The version in the header changes with every release. Removed rather than
+   made invisible, as a longer version would still blur differently behind an
+   open modal. */
+.site-version {
+  display: none;
+}

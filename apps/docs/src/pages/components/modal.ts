@@ -1,6 +1,9 @@
 import type { KlodsNode } from "klods-js";
 import {
+  checkbox,
   div,
+  field,
+  input,
   modal,
   modalActions,
   modalBody,
@@ -11,6 +14,7 @@ import {
   modalTitle,
   modalTrigger,
   p,
+  strong,
 } from "klods-js";
 
 import { example } from "../../example.js";
@@ -49,6 +53,28 @@ export const examples: KlodsNode[] = [
               p("klods is made of tiny, themeable pieces that snap together like lego."),
               p("It ships two packages — klods-css for styles and klods-js for TypeScript builders."),
             ]),
+          ])
+        ),
+      ]),
+  }),
+
+  example({
+    title: "Modal — form",
+    description:
+      "Paragraphs, fields and tick boxes in the body go one above another, evenly spaced. Text with `strong`, a link or other inline elements in it goes in a `p`: a body with those, or buttons, directly inside it isn't spaced.",
+    render: () =>
+      div([
+        modalTrigger("Save build"),
+        modal(
+          modalPanel([
+            modalHeader([modalTitle("Save build"), modalClose()]),
+            modalBody([
+              p(["Your build goes in ", strong("My builds"), ", where only you can see it."]),
+              field({ label: "Name" }, (id) => input({ id, value: "Castle" })),
+              checkbox({ label: "Keep the instructions", checked: true }),
+              checkbox({ label: "Take it apart afterwards" }),
+            ]),
+            modalActions([modalDismiss({ variant: "primary" }, "Save"), modalDismiss("Cancel")]),
           ])
         ),
       ]),

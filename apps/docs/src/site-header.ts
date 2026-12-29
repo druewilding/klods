@@ -54,7 +54,7 @@ export function siteHeader({ root, current, theme, leading }: SiteHeaderProps): 
     leading,
     cluster({ gap: 2, class: "site-header__group" }, [
       link({ ...themeLink(root, theme), plain: true }, strong({ class: "site-logo" }, "klods")),
-      span({ class: "klods-badge klods-hide-mobile" }, `v${__KLODS_VERSION__}`),
+      span({ class: "klods-badge klods-hide-mobile site-version" }, `v${__KLODS_VERSION__}`),
     ]),
     push(),
     el("nav", { "aria-label": "klods" }, [

@@ -109,6 +109,18 @@ test("a long modal scrolls its body, keeping its header and actions in view", as
   await expect(page).toHaveScreenshot(["default", "modal-long-content-open.png"]);
 });
 
+test("a modal's paragraphs, fields and tick boxes are evenly spaced", async ({ page }) => {
+  await page.goto("/klods/docs/#modal-form", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#modal-form").getByRole("button", { name: "Save build" }).click();
+  await expect(page.locator("dialog[open]")).toHaveScreenshot(["default", "modal-form-open.png"]);
+
+  // A sentence straight in the body stays a sentence
+  const body = page.locator("dialog[open] .klods-modal__body");
+  await body.evaluate((el) => (el.innerHTML = "Delete <strong>Castle</strong>?"));
+  await expect(body).toHaveCSS("display", "block");
+});
+
 test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#menu-right-click", { waitUntil: "networkidle" });
