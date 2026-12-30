@@ -165,6 +165,11 @@ const SITES = [
   },
   { name: "Graft", url: "https://www.druewilding.com/graft/", text: "A git client for macOS, Windows and Linux" },
   {
+    name: "Tuppence",
+    url: "https://tuppence.druewilding.com/",
+    text: "A money tracker for your phone and computer, made with Rails and klods-ruby",
+  },
+  {
     name: "dayglow",
     url: "https://www.druewilding.com/dayglow/",
     text: "A dashboard for a second screen, in the color of the day",
@@ -193,11 +198,6 @@ const SITES = [
     name: "Fancy Gradients",
     url: "https://www.druewilding.com/fancy-gradients/",
     text: "A collection of CSS gradients to copy, or remix in the painter",
-  },
-  {
-    name: "Gradient Painter",
-    url: "https://www.druewilding.com/gradient-painter/",
-    text: "Tap to drop blobs of color and paint your own CSS gradient",
   },
   {
     name: "Queermoji",
