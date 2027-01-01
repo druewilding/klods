@@ -1,5 +1,5 @@
 import type { KlodsNode } from "klods-js";
-import { details, p, stack, summary } from "klods-js";
+import { details, li, p, stack, summary, ul } from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -25,6 +25,31 @@ export const examples: KlodsNode[] = [
       details({ open: true }, [
         summary("Answer visible on load"),
         p("The native open attribute is passed straight through to the <details> element."),
+      ]),
+  }),
+
+  example({
+    title: "Details — like a small button",
+    description:
+      'variant: "button" has no frame, and a summary that looks like a small button. Good for the rest of a list.',
+    render: () =>
+      stack({ gap: 3 }, [
+        ul([li("Apples"), li("Bread"), li("Cheese")]),
+        details({ variant: "button" }, [summary("See the rest"), ul([li("Dates"), li("Eggs")])]),
+      ]),
+  }),
+
+  example({
+    title: "Details — only a few words",
+    description:
+      'variant: "plain" is quieter still, for a little more about something, or for many of them on one page.',
+    render: () =>
+      stack({ gap: 2 }, [
+        p("Your order is on its way."),
+        details({ variant: "plain" }, [
+          summary("Where is it now?"),
+          p("It left the warehouse this morning, and should be with you tomorrow."),
+        ]),
       ]),
   }),
 

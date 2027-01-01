@@ -1,5 +1,5 @@
 import type { KlodsNode } from "klods-js";
-import { cluster, p, segmented } from "klods-js";
+import { cluster, p, segmented, segmentedLink, segmentedNav } from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -47,5 +47,16 @@ export const examples: KlodsNode[] = [
         options: ["Day", "Week", { label: "Month", disabled: true }],
         value: "Week",
       }),
+  }),
+  example({
+    title: "Segmented control — made of links",
+    description:
+      "For a few ways to look at the same page, each with its own address. Mark the one you're looking at with active, which sets aria-current for screen readers too, and say what the links are for with an aria-label.",
+    render: () =>
+      segmentedNav({ "aria-label": "Sort by" }, [
+        segmentedLink({ href: "?sort=newest", active: true }, "Newest"),
+        segmentedLink({ href: "?sort=popular" }, "Most popular"),
+        segmentedLink({ href: "?sort=name" }, "Name"),
+      ]),
   }),
 ];

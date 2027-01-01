@@ -19,6 +19,7 @@ import {
   select,
   spread,
   stack,
+  switchButton,
   switchInput,
   textarea,
 } from "klods-js";
@@ -201,6 +202,41 @@ export const examples: KlodsNode[] = [
         switchInput({ label: "Email notifications", name: "notifications", checked: true, reverse: true }),
         switchInput({ label: "This setting is locked", name: "locked", disabled: true, reverse: true }),
       ]),
+  }),
+
+  example({
+    title: "Form - Switch that saves itself",
+    description:
+      "`switchButton` looks the same, but it's a submit button, so pressing it sends its form and there's no need for a Save button. Several can share a form, as only the one you press is sent. Make its `value` what pressing it should change the setting to. Your server saves it, and sends back the page with the switch the other way. Here, `onSubmit` stands in for the server. Both kinds of switch can have a `note`, a quieter second line.",
+    render: () =>
+      form(
+        {
+          method: "post",
+          onSubmit: (e: SubmitEvent) => {
+            e.preventDefault();
+            const pressed = e.submitter as HTMLButtonElement;
+            pressed.setAttribute("aria-checked", pressed.value);
+            pressed.value = String(pressed.value !== "true");
+          },
+        },
+        [
+          switchButton({
+            label: "Weekly summary",
+            note: "An email every Monday, with what changed.",
+            name: "summary",
+            value: "false",
+            checked: true,
+            reverse: true,
+          }),
+          switchButton({
+            label: "Public profile",
+            note: "Anyone with the link can see it.",
+            name: "public",
+            value: "true",
+            reverse: true,
+          }),
+        ]
+      ),
   }),
 
   example({

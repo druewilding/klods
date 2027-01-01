@@ -184,11 +184,31 @@
   // Paragraphs, fields and tick boxes go one above another, evenly spaced.
   // A sentence written straight into the body, with a <strong> or a link in
   // it, has to stay a sentence, and a column would put each piece on a line
-  // of its own. So a body with any of these directly inside it isn't one.
+  // of its own. So a body with any of these directly inside it isn't one. A
+  // switch that saves itself is a button, but not part of a sentence.
   .klods-modal__body:where(
     :not(
       :has(
-        > :is(a, abbr, b, br, button, cite, code, del, em, i, ins, kbd, mark, q, s, samp, small, span),
+        > :is(
+          a,
+          abbr,
+          b,
+          br,
+          button:not(.klods-switch),
+          cite,
+          code,
+          del,
+          em,
+          i,
+          ins,
+          kbd,
+          mark,
+          q,
+          s,
+          samp,
+          small,
+          span
+        ),
         > :is(strong, sub, sup, time, u, var, input[type="checkbox"], input[type="radio"])
       )
     )

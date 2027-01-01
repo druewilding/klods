@@ -272,9 +272,26 @@
     cursor: pointer;
     user-select: none;
 
-    &:has(.klods-switch__input:disabled) {
+    &:has(.klods-switch__input:disabled),
+    &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+  }
+
+  // A switch that saves itself: a submit button, so it sends its form as soon
+  // as it's pressed. aria-checked says whether it's on.
+  button.klods-switch {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+
+    // The track has the outline instead
+    &:focus-visible {
+      outline: none;
     }
   }
 
@@ -318,7 +335,8 @@
     }
   }
 
-  .klods-switch__input:checked + .klods-switch__track {
+  .klods-switch__input:checked + .klods-switch__track,
+  .klods-switch[aria-checked="true"] > .klods-switch__track {
     background: var(--klods-color-accent);
 
     &::after {
@@ -326,7 +344,8 @@
     }
   }
 
-  .klods-switch__input:focus-visible + .klods-switch__track {
+  .klods-switch__input:focus-visible + .klods-switch__track,
+  .klods-switch:focus-visible > .klods-switch__track {
     outline: 2px solid var(--klods-color-accent);
     outline-offset: 2px;
   }
@@ -345,7 +364,8 @@
       }
     }
 
-    .klods-switch__input:checked + .klods-switch__track {
+    .klods-switch__input:checked + .klods-switch__track,
+    .klods-switch[aria-checked="true"] > .klods-switch__track {
       background: Highlight;
       box-shadow: inset 0 0 0 1px Highlight;
 
@@ -354,13 +374,22 @@
       }
     }
 
-    .klods-switch__input:focus-visible + .klods-switch__track {
+    .klods-switch__input:focus-visible + .klods-switch__track,
+    .klods-switch:focus-visible > .klods-switch__track {
       outline-color: Highlight;
     }
   }
 
   .klods-switch__label {
     line-height: var(--klods-line-height-tight);
+  }
+
+  // A quieter second line, for what the switch does
+  .klods-switch__note {
+    display: block;
+    margin-block-start: var(--klods-space-1);
+    font-size: var(--klods-font-size-sm);
+    color: var(--klods-color-muted);
   }
 
   // Reverse layout — label on the left, track on the right.
@@ -382,7 +411,8 @@
     }
 
     .klods-checkbox,
-    .klods-radio {
+    .klods-radio,
+    .klods-switch {
       min-height: 2.75rem;
     }
   }

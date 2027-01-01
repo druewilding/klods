@@ -1,5 +1,5 @@
 import type { KlodsAttrs, KlodsChild } from "../core.js";
-import { builder, classNames, el, KlodsNode, normalizeArgs, tagBuilder } from "../core.js";
+import { builder, classNames, el, KlodsNode, mergeClasses, normalizeArgs, tagBuilder } from "../core.js";
 import { slugId } from "./_utils.js";
 
 export const form = builder({ tag: "form", base: "klods-form" });
@@ -27,14 +27,19 @@ const FORM_CONTROLS = new Set(["input", "select", "textarea"]);
 
 // Injects aria attrs onto the node itself if it's a form control, or onto the
 // first form-control child if it's a wrapper (e.g. the range / color wrappers).
+// A description the control already has, like a switch's note, is kept.
 function patchAriaAttrs(node: KlodsNode, attrs: KlodsAttrs): KlodsNode {
-  if (FORM_CONTROLS.has(node.tag)) {
-    return new KlodsNode(node.tag, { ...node.attrs, ...attrs }, node.children);
-  }
+  const patch = (control: KlodsNode) => {
+    const describedBy = [control.attrs["aria-describedby"], attrs["aria-describedby"]].filter(Boolean).join(" ");
+    return new KlodsNode(
+      control.tag,
+      { ...control.attrs, ...attrs, ...(describedBy ? { "aria-describedby": describedBy } : {}) },
+      control.children
+    );
+  };
+  if (FORM_CONTROLS.has(node.tag)) return patch(node);
   const patchedChildren = node.children.map((child) =>
-    child instanceof KlodsNode && FORM_CONTROLS.has(child.tag)
-      ? new KlodsNode(child.tag, { ...child.attrs, ...attrs }, child.children)
-      : child
+    child instanceof KlodsNode && FORM_CONTROLS.has(child.tag) ? patch(child) : child
   );
   return new KlodsNode(node.tag, node.attrs, patchedChildren);
 }
@@ -295,6 +300,8 @@ export function radioGroup(props: RadioGroupProps & KlodsAttrs, children: KlodsN
 
 export type SwitchProps = {
   label: string;
+  /** A quieter second line, for what the switch does. */
+  note?: KlodsChild | KlodsChild[];
   name?: string;
   value?: string;
   checked?: boolean;
@@ -302,33 +309,74 @@ export type SwitchProps = {
   /** Flips the layout: label on the left, track on the right. Ideal for settings panels. */
   reverse?: boolean;
 };
+
+const switchClass = (reverse: boolean | undefined, extraClass: unknown) =>
+  mergeClasses("klods-switch", reverse ? "klods-switch--reverse" : undefined, extraClass as KlodsAttrs["class"]);
+
+// Whether there's nothing to show, as with `note: hint ?? null`
+const isEmpty = (child: KlodsChild): boolean =>
+  Array.isArray(child) ? child.every(isEmpty) : child == null || typeof child === "boolean" || child === "";
+
+// The track and the label. A note is inside the label, so without these
+// attributes on the control, screen readers would read it out as part of its name.
+function switchParts(label: string, note: SwitchProps["note"], id: unknown): { aria: KlodsAttrs; parts: KlodsNode[] } {
+  const track = el("span", { class: "klods-switch__track" });
+  if (isEmpty(note)) return { aria: {}, parts: [track, el("span", { class: "klods-switch__label" }, label)] };
+
+  const base = typeof id === "string" ? id : slugId("klods-switch", label);
+  return {
+    aria: { "aria-labelledby": `${base}-label`, "aria-describedby": `${base}-note` },
+    parts: [
+      track,
+      el("span", { class: "klods-switch__label" }, [
+        el("span", { id: `${base}-label` }, label),
+        el("span", { id: `${base}-note`, class: "klods-switch__note" }, note),
+      ]),
+    ],
+  };
+}
+
+/**
+ * A switch for a form with a Save button, or for a script that listens for its
+ * change. The ids a `note` needs are made from the label, so set an `id` when
+ * two on a page have the same label.
+ */
 export function switchInput(props: SwitchProps & KlodsAttrs): KlodsNode {
-  const { label: labelText, name, value, checked, disabled, reverse, class: extraClass, ...rest } = props;
+  const { label: labelText, note, name, value, checked, disabled, reverse, class: extraClass, ...rest } = props;
+  const { aria, parts } = switchParts(labelText, note, rest.id);
   const inputAttrs: KlodsAttrs = {
     type: "checkbox",
     class: "klods-switch__input",
     role: "switch",
+    ...aria,
   };
   if (name !== undefined) inputAttrs.name = name;
   if (value !== undefined) inputAttrs.value = value;
   if (checked) inputAttrs.checked = true;
   if (disabled) inputAttrs.disabled = true;
 
+  return el("label", { ...rest, class: switchClass(reverse, extraClass) }, [el("input", inputAttrs), ...parts]);
+}
+
+/**
+ * A switch that saves itself. It's a submit button, so pressing it sends its
+ * form, with its own `name` and `value` and no other switch's. Make the `value`
+ * what pressing it should change the setting to. It doesn't flip by itself:
+ * the page that comes back shows it with the new `checked`.
+ */
+export function switchButton(props: SwitchProps & KlodsAttrs): KlodsNode {
+  const { label: labelText, note, checked, reverse, class: extraClass, ...rest } = props;
+  const { aria, parts } = switchParts(labelText, note, rest.id);
   return el(
-    "label",
+    "button",
     {
+      type: "submit",
+      role: "switch",
+      "aria-checked": checked ? "true" : "false",
+      ...aria,
       ...rest,
-      class:
-        classNames([
-          "klods-switch",
-          reverse ? "klods-switch--reverse" : "",
-          classNames(extraClass as KlodsAttrs["class"]),
-        ]) || undefined,
+      class: switchClass(reverse, extraClass),
     },
-    [
-      el("input", inputAttrs),
-      el("span", { class: "klods-switch__track" }),
-      el("span", { class: "klods-switch__label" }, labelText),
-    ]
+    parts
   );
 }
