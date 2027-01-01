@@ -56,6 +56,7 @@ for (const { name: theme, param } of THEMES) {
 // anything drawn with one needs styles of its own to show at all
 const FORCED_COLORS_EXAMPLES = [
   "high-contrast",
+  "bottom-navigation",
   "breadcrumb",
   "button-group-with-active-state",
   "details",
@@ -371,4 +372,117 @@ test("list items wrap long words, but don't squeeze a badge", async ({ page }) =
   const list = shown.locator(".klods-list");
   expect(await list.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
   expect((await sizeOf("#squeezed")).width).toBeCloseTo((await sizeOf("#whole")).width, 0);
+});
+
+// A page of its own with bottom navigation, on a phone, made with the built
+// klods-css and klods-js
+async function openPhonePage(page: Page, { theme = "light", footer = true } = {}) {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/klods/docs/", { waitUntil: "domcontentloaded" });
+  await page.setContent('<!doctype html><html lang="en"><head></head><body></body></html>');
+  await page.evaluate((name) => (document.documentElement.dataset.theme = name), theme);
+  await page.addStyleTag({ path: "../../packages/klods-css/dist/klods.css" });
+  await page.addScriptTag({ path: "../../packages/klods-js/dist/klods.umd.js" });
+  await page.evaluate((withFooter) => {
+    const k = (window as unknown as { Klods: typeof import("klods-js") }).Klods;
+    k.page({ sidebar: true }, [
+      k.header(k.strong("My app")),
+      k.sidebar(k.nav(k.navList(["Yarn", "Patterns", "Settings"].map((name) => k.navLink({ href: "#" }, name))))),
+      k.content(
+        k.stack([
+          k.button({ onClick: () => k.showToast("Saved", { variant: "success" }) }, "Save"),
+          ...Array.from({ length: 12 }, (_, i) => k.card(`Row ${i + 1}`)),
+          k.button({ id: "last" }, "Last"),
+        ])
+      ),
+      withFooter ? k.footer("The end") : null,
+      k.bottomNav([
+        k.bottomNavItem({ href: "#", icon: k.homeIcon(), active: true }, "Home"),
+        k.bottomNavItem({ href: "#", icon: k.folderIcon() }, "Projects"),
+        k.bottomNavItem({ href: "#", icon: k.searchIcon() }, "Search"),
+        k.bottomNavItem({ href: "#", icon: k.userIcon() }, "Profile"),
+        k.bottomNavMore(),
+      ]),
+    ]).render(document.body);
+  }, footer);
+  return page.getByRole("navigation", { name: "Main pages" });
+}
+
+for (const { name: theme, param } of THEMES) {
+  test(`bottom navigation on a phone in the ${theme} theme`, async ({ page }) => {
+    await openPhonePage(page, { theme: param || "light" });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot([theme, "bottom-nav-phone.png"]);
+  });
+}
+
+test("the page and its toasts keep clear of the bottom navigation", async ({ page }) => {
+  const bar = await openPhonePage(page);
+  const top = (await bar.boundingBox())!.y;
+  expect(top).toBe(640 - 64);
+
+  await page.getByRole("button", { name: "Save" }).click();
+  const toast = (await page.locator(".klods-toast").boundingBox())!;
+  expect(toast.y + toast.height).toBeLessThan(top);
+
+  // Moving to something with the keyboard doesn't leave it behind the bar
+  const last = page.locator("#last");
+  await last.focus();
+  const button = (await last.boundingBox())!;
+  expect(button.y + button.height).toBeLessThanOrEqual(top);
+
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const footer = (await page.locator(".klods-footer").boundingBox())!;
+  expect(footer.y + footer.height).toBeLessThanOrEqual(top);
+
+  // And there's no room left for it once it's gone
+  await page.setViewportSize({ width: 1000, height: 640 });
+  await expect(bar).toBeHidden();
+  await expect(page.locator(".klods-page")).toHaveCSS("padding-bottom", "0px");
+  await expect(page.locator(".klods-toast-region")).toHaveCSS("bottom", "24px");
+});
+
+test("More opens the sidebar, which closes with a tap beside it or Escape", async ({ page }) => {
+  const bar = await openPhonePage(page);
+  const more = bar.getByRole("button", { name: "More pages" });
+  const drawer = page.locator(".klods-sidebar");
+
+  await more.click();
+  await expect(drawer).toBeVisible();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await expect(page).toHaveScreenshot(["default", "bottom-nav-more-open.png"]);
+
+  // The bar is behind the backdrop now, so a tap on it only closes the sidebar
+  await page.mouse.click(345, 620);
+  await expect(drawer).toBeHidden();
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+  await expect(more).toBeFocused();
+
+  // With the keyboard, the next stop is the first link in the sidebar
+  await page.keyboard.press("Enter");
+  await expect(drawer).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(drawer.getByRole("link", { name: "Yarn" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(more).toBeFocused();
+});
+
+// The same buttons in plain HTML, with the small script that comes with klods-css
+test("More works with klods.js too", async ({ page }) => {
+  await openPhonePage(page);
+  // Only the HTML, without klods-js's listeners
+  await page.evaluate(() => (document.body.innerHTML = String(document.body.innerHTML)));
+  await page.addScriptTag({ path: "../../packages/klods-css/dist/klods.js" });
+  const more = page.getByRole("button", { name: "More pages" });
+  await more.evaluate((el) => el.setAttribute("onclick", "klods.toggleSidebar(this)"));
+  const drawer = page.locator(".klods-sidebar");
+
+  await more.click();
+  await expect(drawer).toBeFocused();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(more).toBeFocused();
 });

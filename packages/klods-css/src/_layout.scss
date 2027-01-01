@@ -130,6 +130,8 @@
       border-bottom: none;
       overflow-y: auto;
       box-shadow: var(--klods-shadow-lg);
+      // Clear of the phone's own bar, for pages that go behind it
+      padding-block-end: calc(var(--klods-gutter) + env(safe-area-inset-bottom, 0px));
     }
 
     .klods-page[data-sidebar-open] > .klods-sidebar {

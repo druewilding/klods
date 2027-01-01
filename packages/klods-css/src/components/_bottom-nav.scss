@@ -1,0 +1,121 @@
+@use "../tokens" as t;
+
+@layer klods.components {
+  // ── Bottom navigation ─────────────────────────────────────────────────
+  // A few main pages along the bottom of a phone, within reach of a thumb. It's
+  // only there on narrow screens, where the sidebar is a drawer, and its "More"
+  // button opens that drawer. Put it in .klods-page, after everything else.
+  //
+  // It leaves room for the phone's own bar, if the page asks to go behind it
+  // with viewport-fit=cover in its viewport meta tag.
+  .klods-bottom-nav {
+    display: none;
+  }
+
+  @media (max-width: #{t.$klods-bp-md}) {
+    .klods-bottom-nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 4; // below the drawer's backdrop (5)
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--klods-space-1);
+      height: calc(var(--klods-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-block: var(--klods-space-1) calc(var(--klods-space-1) + env(safe-area-inset-bottom, 0px));
+      padding-inline: max(var(--klods-space-1), env(safe-area-inset-left, 0px))
+        max(var(--klods-space-1), env(safe-area-inset-right, 0px));
+      background: var(--klods-color-surface);
+      border-block-start: 1px solid var(--klods-color-border);
+    }
+
+    // On the whole document, as toasts aren't inside the page. Scrolling to
+    // something, or moving to it with Tab, stops above the bar too.
+    html:has(.klods-page > .klods-bottom-nav) {
+      --klods-bottom-inset: calc(var(--klods-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+
+      scroll-padding-bottom: var(--klods-bottom-inset);
+    }
+
+    .klods-page:has(> .klods-bottom-nav) {
+      padding-block-end: var(--klods-bottom-inset);
+    }
+
+    // The header stays above the backdrop for its sidebar toggle. Without one,
+    // it's dimmed along with the rest of the page.
+    .klods-page--with-sidebar:has(> .klods-bottom-nav) > .klods-header:not(:has(.klods-sidebar-toggle)) {
+      z-index: 4;
+    }
+  }
+
+  .klods-bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--klods-space-1) / 2);
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--klods-color-muted);
+    text-decoration: none;
+    background: none;
+    border: none;
+    border-radius: var(--klods-radius-sm);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--klods-color-fg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--klods-color-accent);
+      outline-offset: -2px;
+    }
+  }
+
+  .klods-bottom-nav__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .klods-bottom-nav__label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--klods-bottom-nav-label-size);
+    font-weight: 600;
+    line-height: var(--klods-line-height-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // The page you're on
+  .klods-bottom-nav__item--active {
+    &,
+    &:hover {
+      color: var(--klods-color-accent-fg);
+      background: var(--klods-color-accent);
+    }
+
+    // Away from the edge, as the outline is the same color as the background
+    &:focus-visible {
+      outline-color: var(--klods-color-accent-fg);
+      outline-offset: -4px;
+    }
+
+    // High contrast drops backgrounds: use the system's highlight color
+    @media (forced-colors: active) {
+      &,
+      &:hover {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background: Highlight;
+      }
+
+      &:focus-visible {
+        outline-color: HighlightText;
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@
 
   .klods-toast-region {
     position: fixed;
-    bottom: var(--klods-space-5);
+    bottom: calc(var(--klods-space-5) + var(--klods-bottom-inset));
     right: var(--klods-space-5);
     z-index: 20;
     display: flex;
@@ -19,7 +19,7 @@
 
     @media (max-width: t.$klods-bp-sm) {
       right: var(--klods-space-3);
-      bottom: var(--klods-space-3);
+      bottom: calc(var(--klods-space-3) + var(--klods-bottom-inset));
       width: calc(100vw - var(--klods-space-3) * 2);
     }
   }

@@ -14,13 +14,41 @@
 (function (global) {
   "use strict";
 
+  // What opened each page's sidebar
+  var sidebarOpeners = new WeakMap();
+
+  function setSidebarOpen(pageEl, open, leaveFocus) {
+    var sidebarEl = pageEl.querySelector(":scope > .klods-sidebar");
+    var opener = sidebarOpeners.get(pageEl);
+    var focused = document.activeElement;
+    // A click beside the sidebar has already taken the focus off it
+    var focusInside = focused === document.body || (sidebarEl && sidebarEl.contains(focused));
+    pageEl.toggleAttribute("data-sidebar-open", open);
+    if (opener && opener.hasAttribute("aria-expanded")) opener.setAttribute("aria-expanded", String(open));
+    if (leaveFocus) return;
+
+    // The bottom navigation comes after the sidebar, so Tab wouldn't get there
+    // from it. On a wide screen, the sidebar isn't a drawer, and is there
+    // already. It's the sidebar that gets the focus, not its first field, which
+    // would bring up the phone's keyboard.
+    if (open && sidebarEl && opener && opener.closest(".klods-bottom-nav")) {
+      if (getComputedStyle(sidebarEl).position !== "fixed") return;
+      if (!sidebarEl.hasAttribute("tabindex")) sidebarEl.tabIndex = -1;
+      sidebarEl.focus();
+    } else if (!open && focusInside && opener) {
+      opener.focus();
+    }
+  }
+
   /**
    * Toggle the open/closed state of the sidebar drawer.
-   * Pass the toggle button element (or any element inside .klods-page).
+   * Pass the button that was clicked, which has to be inside .klods-page. If it
+   * has an aria-expanded, that's kept up to date.
    *
    * On first call per page element, auto-wires:
    *  - Clicking a link inside the sidebar closes the drawer.
    *  - Clicking the backdrop (outside sidebar and header) closes the drawer.
+   *  - Escape closes the drawer, and goes back to the button.
    */
   function toggleSidebar(targetEl) {
     var pageEl = targetEl.closest(".klods-page");
@@ -33,23 +61,31 @@
         sidebarEl.addEventListener("click", function (e) {
           e.stopPropagation();
         });
+        // The link decides where the focus goes
         sidebarEl.addEventListener("click", function (e) {
-          if (e.target.closest("a")) pageEl.removeAttribute("data-sidebar-open");
+          if (e.target.closest("a")) setSidebarOpen(pageEl, false, true);
         });
       }
       pageEl.addEventListener("click", function (e) {
         if (!pageEl.hasAttribute("data-sidebar-open")) return;
         var headerEl = pageEl.querySelector(":scope > .klods-header");
         if (headerEl && headerEl.contains(e.target)) return;
-        pageEl.removeAttribute("data-sidebar-open");
+        // The click that opened it gets here too
+        var opener = sidebarOpeners.get(pageEl);
+        if (opener && opener.contains(e.target)) return;
+        setSidebarOpen(pageEl, false);
+      });
+      pageEl.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || e.defaultPrevented || !pageEl.hasAttribute("data-sidebar-open")) return;
+        // An open dialog closes first
+        if (e.target.closest("dialog[open]")) return;
+        setSidebarOpen(pageEl, false);
       });
     }
 
-    if (pageEl.hasAttribute("data-sidebar-open")) {
-      pageEl.removeAttribute("data-sidebar-open");
-    } else {
-      pageEl.setAttribute("data-sidebar-open", "");
-    }
+    var open = !pageEl.hasAttribute("data-sidebar-open");
+    if (open) sidebarOpeners.set(pageEl, targetEl);
+    setSidebarOpen(pageEl, open);
   }
 
   /**

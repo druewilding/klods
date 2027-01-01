@@ -113,13 +113,41 @@ export function sidebarToggle(attrs?: KlodsAttrs | null): KlodsNode {
   });
 }
 
+// What opened each page's sidebar
+const sidebarOpeners = new WeakMap<Element, HTMLElement>();
+
+function setSidebarOpen(pageEl: HTMLElement, open: boolean, { moveFocus = true } = {}): void {
+  const sidebarEl = pageEl.querySelector<HTMLElement>(":scope > .klods-sidebar");
+  const opener = sidebarOpeners.get(pageEl);
+  const focused = document.activeElement;
+  // A click beside the sidebar has already taken the focus off it
+  const focusInside = focused === document.body || sidebarEl?.contains(focused);
+  pageEl.toggleAttribute("data-sidebar-open", open);
+  if (opener?.hasAttribute("aria-expanded")) opener.setAttribute("aria-expanded", String(open));
+  if (!moveFocus) return;
+
+  // The bottom navigation comes after the sidebar, so Tab wouldn't get there
+  // from it. On a wide screen, the sidebar isn't a drawer, and is there already.
+  // It's the sidebar that gets the focus, not its first field, which would
+  // bring up the phone's keyboard.
+  if (open && sidebarEl && opener?.closest(".klods-bottom-nav")) {
+    if (getComputedStyle(sidebarEl).position !== "fixed") return;
+    if (!sidebarEl.hasAttribute("tabindex")) sidebarEl.tabIndex = -1;
+    sidebarEl.focus();
+  } else if (!open && focusInside) {
+    opener?.focus();
+  }
+}
+
 /**
- * Toggle the open/closed state of the sidebar. Pass any element inside the
- * `.klods-page` (e.g. the toggle button itself) as the argument.
+ * Toggle the open/closed state of the sidebar. Pass the button that was
+ * clicked, which has to be inside the `.klods-page`. If it has an
+ * `aria-expanded`, that's kept up to date.
  *
- * On first call per page element, auto-wires two permanent listeners:
+ * On first call per page element, auto-wires permanent listeners:
  *  - Clicking a link inside the sidebar closes the drawer.
  *  - Clicking the backdrop (outside the sidebar and header) closes the drawer.
+ *  - Escape closes the drawer, and goes back to the button.
  *
  * @example
  * sidebarToggle({ onClick: (e) => toggleSidebar(e.currentTarget as HTMLElement) })
@@ -135,11 +163,10 @@ export function toggleSidebar(targetEl: HTMLElement): void {
     if (sidebarEl) {
       // Prevent sidebar clicks reaching the backdrop listener below.
       sidebarEl.addEventListener("click", (e) => e.stopPropagation());
-      // Close when a link inside the sidebar is clicked.
+      // Close when a link inside the sidebar is clicked. The link decides
+      // where the focus goes.
       sidebarEl.addEventListener("click", (e) => {
-        if ((e.target as HTMLElement).closest("a")) {
-          pageEl.removeAttribute("data-sidebar-open");
-        }
+        if ((e.target as HTMLElement).closest("a")) setSidebarOpen(pageEl, false, { moveFocus: false });
       });
     }
     // Close when the backdrop is clicked (outside sidebar and header).
@@ -147,13 +174,19 @@ export function toggleSidebar(targetEl: HTMLElement): void {
       if (!pageEl.hasAttribute("data-sidebar-open")) return;
       const headerEl = pageEl.querySelector<HTMLElement>(":scope > .klods-header");
       if (headerEl?.contains(e.target as Node)) return;
-      pageEl.removeAttribute("data-sidebar-open");
+      // The click that opened it gets here too
+      if (sidebarOpeners.get(pageEl)?.contains(e.target as Node)) return;
+      setSidebarOpen(pageEl, false);
+    });
+    pageEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || e.defaultPrevented || !pageEl.hasAttribute("data-sidebar-open")) return;
+      // An open dialog closes first
+      if ((e.target as HTMLElement).closest("dialog[open]")) return;
+      setSidebarOpen(pageEl, false);
     });
   }
 
-  if (pageEl.hasAttribute("data-sidebar-open")) {
-    pageEl.removeAttribute("data-sidebar-open");
-  } else {
-    pageEl.setAttribute("data-sidebar-open", "");
-  }
+  const open = !pageEl.hasAttribute("data-sidebar-open");
+  if (open) sidebarOpeners.set(pageEl, targetEl);
+  setSidebarOpen(pageEl, open);
 }
