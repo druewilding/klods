@@ -56,6 +56,7 @@ for (const { name: theme, param } of THEMES) {
 // anything drawn with one needs styles of its own to show at all
 const FORCED_COLORS_EXAMPLES = [
   "high-contrast",
+  "bars-with-a-mark",
   "bottom-navigation",
   "breadcrumb",
   "button-group-with-active-state",
@@ -687,4 +688,27 @@ test("switches that save themselves are stacked in a modal, as other switches ar
     ["Sound", "Music"].map((name) => box.getByRole("switch", { name }).boundingBox())
   );
   expect(music!.y).toBeGreaterThan(sound!.y + sound!.height);
+});
+
+test("bars are drawn by render() and from HTML alike, and follow the reading direction", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  // The docs page is put together with render()
+  const bar = page.locator("#bars .klods-bar").nth(1);
+  const edges = () =>
+    bar.evaluate((el) => {
+      const track = el.querySelector(".klods-bar__track")!.getBoundingClientRect();
+      const fill = el.querySelector(".klods-bar__fill")!.getBoundingClientRect();
+      return { left: fill.left - track.left, right: track.right - fill.right, share: fill.width / track.width };
+    });
+  const ltr = await edges();
+  expect(ltr.share).toBeCloseTo(186 / 412, 2);
+  expect(ltr.left).toBeCloseTo(0, 0);
+
+  await page.locator("html").evaluate((el) => (el.dir = "rtl"));
+  const rtl = await edges();
+  expect(rtl.right).toBeCloseTo(0, 0);
+
+  const html = await bar.evaluate((el) => el.outerHTML);
+  const box = await showHtml(page, html);
+  expect((await box.locator(".klods-bar__fill").boundingBox())?.width).toBeGreaterThan(0);
 });
