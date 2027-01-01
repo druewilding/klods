@@ -17,6 +17,7 @@ export * from "./components/column-chart.js";
 export * from "./components/details.js";
 export * from "./components/dl.js";
 export * from "./components/donut.js";
+export * from "./components/empty-state.js";
 export * from "./components/eyebrow.js";
 export * from "./components/form.js";
 export * from "./components/input-stack.js";
