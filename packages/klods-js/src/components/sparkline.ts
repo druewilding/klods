@@ -56,7 +56,10 @@ export function sparkline(props: SparklineProps & KlodsAttrs): KlodsNode {
       scale.lowest < 0 && scale.highest > 0
         ? el("path", { class: "klods-sparkline__zero", d: `M 0 ${short(height(0))} H 100` })
         : undefined,
-      below ? splitAt(short(height(0) + JUST_BELOW), draw(color), draw(belowZero)) : draw(color),
+      // When 0 is above the drawing, all of the line is below it
+      below && scale.highest >= 0
+        ? splitAt(short(height(0) + JUST_BELOW), draw(color), draw(belowZero))
+        : draw(below ? belowZero : color),
       // A line without a length, as its round ends stay round when it's stretched
       el("path", {
         class: mergeClasses("klods-sparkline__end", chartColor(below && values[last]! < 0 ? belowZero : color)),

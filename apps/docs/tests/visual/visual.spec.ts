@@ -831,6 +831,35 @@ test("names under columns shorten to a letter when there's no room", async ({ pa
   await expect(chart.locator(".klods-chart__label").first()).toBeVisible();
 });
 
+test("longer names under columns never run into each other", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const chart = page.locator("#column-chart .klods-chart");
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  // As the builder writes them
+  await chart.evaluate((el, names) => {
+    const items = [...el.querySelectorAll(".klods-chart__items > li")];
+    items.slice(names.length).forEach((item) => item.remove());
+    items.slice(0, names.length).forEach((item, i) => {
+      const rest = item.querySelector(".klods-chart__rest")!;
+      rest.classList.add("klods-chart__rest--long");
+      rest.textContent = names[i]!.slice(1);
+      rest.previousSibling!.textContent = names[i]![0]!;
+    });
+  }, days);
+  const count = await chart.locator(".klods-chart__name").count();
+  expect(count).toBeGreaterThan(4);
+  for (const theme of ["light", "playful", "brutalist"]) {
+    await page.evaluate((name) => document.documentElement.setAttribute("data-theme", name), theme);
+    for (let width = 280; width <= 800; width += 40) {
+      await chart.evaluate((el: HTMLElement, px) => (el.style.width = `${px}px`), width);
+      const cutOff = await chart
+        .locator(".klods-chart__name")
+        .evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent));
+      expect(cutOff, `${theme}, ${width}px`).toEqual([]);
+    }
+  }
+});
+
 test("amounts up the side are level with their lines", async ({ page }) => {
   await page.goto("/klods/docs/", { waitUntil: "networkidle" });
   for (const id of ["column-chart-below-zero", "line-chart-not-from-zero"]) {

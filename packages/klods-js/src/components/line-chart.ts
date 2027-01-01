@@ -3,6 +3,7 @@ import { el, mergeClasses } from "../core.js";
 import type { ChartItem, ChartProps, ChartSeries } from "./chart.js";
 import {
   chartFrame,
+  countOf,
   curve,
   dot,
   isNumber,
@@ -66,9 +67,11 @@ export function lineChart(props: LineChartProps & KlodsAttrs): KlodsNode {
     items.flatMap(({ value }) => valuesOf(value)),
     { min, max }
   );
-  const count = Math.max(series?.length ?? 1, ...items.map(({ value }) => valuesOf(value).length));
-  const colorOf = (place: number, value = 0) =>
-    count > 1 || series ? seriesColor(series, place) : belowZero && value < 0 ? belowZero : color;
+  const count = countOf(items, series);
+  const colorOf = (place: number, value = 0) => {
+    if (count > 1) return seriesColor(series, place);
+    return belowZero !== undefined && value < 0 ? belowZero : (series?.[0]?.color ?? color);
+  };
   const pathClass = (place: number, ownColor: ChartColor) =>
     mergeClasses(
       "klods-line-chart__line",
@@ -88,7 +91,8 @@ export function lineChart(props: LineChartProps & KlodsAttrs): KlodsNode {
   });
   const draw = (place: number, ownColor: ChartColor) =>
     el("path", { class: pathClass(place, ownColor), d: lines[place]!.d });
-  const split = count === 1 && belowZero !== undefined && scale.lowest < 0;
+  // When 0 is above the chart, all of the line is below it
+  const split = count === 1 && belowZero !== undefined && scale.lowest < 0 && scale.highest >= 0;
 
   return chartFrame({
     items,
@@ -100,9 +104,9 @@ export function lineChart(props: LineChartProps & KlodsAttrs): KlodsNode {
     onlyEnds: true,
     attrs: { ...rest, class: mergeClasses("klods-chart klods-line-chart", extraClass as KlodsAttrs["class"]) },
     behind: split
-      ? splitAt(short(Math.max(0, scale.down(0)) + JUST_BELOW), draw(0, colorOf(0)), draw(0, belowZero))
+      ? splitAt(short(scale.down(0) + JUST_BELOW), draw(0, colorOf(0)), draw(0, belowZero))
       : // The first line is on top
-        lines.map((line, i) => (line.d ? draw(i, colorOf(i)) : undefined)).reverse(),
+        lines.map((line, i) => (line.d ? draw(i, colorOf(i, scale.highest)) : undefined)).reverse(),
     shapes: ({ value }, i) =>
       valuesOf(value).map((one, place) => {
         if (!isNumber(one)) return undefined;

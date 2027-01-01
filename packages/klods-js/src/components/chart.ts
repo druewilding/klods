@@ -139,12 +139,19 @@ export function splitAt(height: number, above: KlodsNode, below: KlodsNode): Klo
   return [part(-50, short(cut + 50), above), part(cut, short(150 - cut), below)];
 }
 
-/** The name of something, with all but its first letter in a piece of its own, which goes when there's no room. */
-function shortening(label: string | number): KlodsChild {
+const lengthOf = (label: string | number | undefined) => [...String(label ?? "")].length;
+
+/**
+ * The name of something, with all but its first letter in a piece of its own,
+ * which goes when there's no room. How much room that is depends on the longest
+ * name in the chart, so that they all shorten together.
+ */
+function shortening(label: string | number, longest: number): KlodsChild {
   const letters = [...String(label)];
   // Only for words: "2" isn't short for 2026
   if (letters.length < 2 || !letters.every((letter) => /\p{L}|\p{M}/u.test(letter))) return label;
-  return [letters[0], el("span", { class: "klods-chart__rest" }, letters.slice(1).join(""))];
+  const kind = longest > 6 ? "klods-chart__rest--long" : longest > 4 ? "klods-chart__rest--medium" : undefined;
+  return [letters[0], el("span", { class: mergeClasses("klods-chart__rest", kind) }, letters.slice(1).join(""))];
 }
 
 /** What something says when you point at it, which screen readers read too. */
@@ -182,7 +189,11 @@ type Frame = ChartProps & {
   attrs: KlodsAttrs;
 };
 
-/** The color of one of the series, or of everything when there's only one. */
+/** How many numbers there are for each item: the most that any has, or one for each of the series. */
+export const countOf = (items: ChartItem[], series: ChartSeries[] | undefined): number =>
+  Math.max(1, series?.length ?? 0, ...items.map(({ value }) => valuesOf(value).length));
+
+/** The color of one of the series, when there's more than one. */
 export const seriesColor = (series: ChartSeries[] | undefined, place: number): ChartColor =>
   series?.[place]?.color ?? chartColorAt(place);
 
@@ -195,6 +206,7 @@ export function chartFrame(frame: Frame): KlodsNode {
   const line = (value: number, kind?: string) =>
     el("path", { class: mergeClasses("klods-chart__line", kind), d: `M 0 ${short(down(value))} H 100` });
 
+  const longest = Math.max(0, ...items.map((item) => lengthOf(item.label)));
   const rows = items.map((item, i) => {
     const {
       label: itemLabel,
@@ -229,7 +241,9 @@ export function chartFrame(frame: Frame): KlodsNode {
           ),
           !onlyEnds && (itemLabel !== undefined || note !== undefined)
             ? el("span", { class: "klods-chart__label", "aria-hidden": "true" }, [
-                itemLabel !== undefined ? shortening(itemLabel) : undefined,
+                itemLabel !== undefined
+                  ? el("span", { class: "klods-chart__name" }, shortening(itemLabel, longest))
+                  : undefined,
                 note !== undefined ? el("span", { class: "klods-chart__note" }, note) : undefined,
               ])
             : undefined,

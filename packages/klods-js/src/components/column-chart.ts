@@ -1,7 +1,7 @@
 import type { KlodsAttrs, KlodsNode } from "../core.js";
 import { el, mergeClasses } from "../core.js";
 import type { ChartItem, ChartProps, ChartSeries } from "./chart.js";
-import { chartFrame, isNumber, scaleFor, seriesColor, short, valuesOf } from "./chart.js";
+import { chartFrame, countOf, isNumber, scaleFor, seriesColor, short, valuesOf } from "./chart.js";
 import type { ChartColor } from "./chart-color.js";
 import { chartColor } from "./chart-color.js";
 
@@ -25,7 +25,7 @@ export type ColumnChartProps = ChartProps & {
 };
 
 // In parts of 100: the space beside an item's columns, the gap between two of
-// them, and the least height one has, so that a tiny amount can still be seen
+// them (less when there are many), and the least height one has, so that a tiny amount can still be seen
 const SPACE = 12;
 const GAP = 6;
 const SHORTEST = 1.5;
@@ -42,8 +42,12 @@ export function columnChart(props: ColumnChartProps & KlodsAttrs): KlodsNode {
     { max }
   );
   const zero = scale.down(0);
-  const many = items.some(({ value }) => Array.isArray(value));
-  const colorOf = (place: number) => (series || many ? seriesColor(series, place) : color);
+  // The same for every item, so that one without all of its numbers still lines up
+  const count = countOf(items, series);
+  const room = 100 - 2 * SPACE;
+  const gap = Math.min(GAP, room / (3 * count));
+  const width = (room - gap * (count - 1)) / count;
+  const colorOf = (place: number) => (count > 1 ? seriesColor(series, place) : (series?.[0]?.color ?? color));
 
   return chartFrame({
     items,
@@ -53,10 +57,8 @@ export function columnChart(props: ColumnChartProps & KlodsAttrs): KlodsNode {
     format,
     axis,
     attrs: { ...rest, class: mergeClasses("klods-chart klods-column-chart", extraClass as KlodsAttrs["class"]) },
-    shapes: (item) => {
-      const values = valuesOf(item.value);
-      const width = (100 - 2 * SPACE - GAP * (values.length - 1)) / values.length;
-      return values.map((value, i) => {
+    shapes: (item) =>
+      valuesOf(item.value).map((value, i) => {
         if (!isNumber(value) || value === 0) return undefined;
         const height = Math.max(Math.abs(scale.down(value) - zero), SHORTEST);
         return el("rect", {
@@ -65,13 +67,12 @@ export function columnChart(props: ColumnChartProps & KlodsAttrs): KlodsNode {
             value < 0 ? "klods-column-chart__column--below" : undefined,
             chartColor(item.color ?? colorOf(i))
           ),
-          x: `${short(SPACE + i * (width + GAP))}%`,
+          x: `${short(SPACE + i * (width + gap))}%`,
           y: `${short(value < 0 ? zero : zero - height)}%`,
           width: `${short(width)}%`,
           height: `${short(height)}%`,
         });
-      });
-    },
+      }),
     swatch: (place) =>
       el("rect", {
         class: mergeClasses("klods-chart__swatch", chartColor(colorOf(place))),

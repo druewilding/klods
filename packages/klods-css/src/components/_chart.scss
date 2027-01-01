@@ -21,7 +21,10 @@
   //   --start             — for the first third, so it stays inside the chart
   //   --end               — for the last third
   // klods-chart__label    — its name, underneath
+  // klods-chart__name     — the name itself, cut off with "…" if it still doesn't fit
   // klods-chart__rest     — all but the first letter, which goes when there's no room
+  //   --medium            — when the longest name has five or six letters
+  //   --long              — when it has more
   // klods-chart__note     — a quieter second line under the name
   // klods-chart__ends     — only the first and last names, underneath
   .klods-chart {
@@ -217,6 +220,13 @@
     container-type: inline-size;
   }
 
+  .klods-chart__name {
+    display: block;
+    // Only sideways, so that no letter loses its tail
+    overflow-x: clip;
+    text-overflow: ellipsis;
+  }
+
   .klods-chart__note {
     display: block;
     font-size: 0.75em;
@@ -225,6 +235,19 @@
   // Such as for twelve months on a phone
   @container (max-width: 2.25rem) {
     .klods-chart__rest {
+      display: none;
+    }
+  }
+
+  @container (max-width: 4rem) {
+    .klods-chart__rest--medium {
+      display: none;
+    }
+  }
+
+  // Such as for the days of the week
+  @container (max-width: 5.5rem) {
+    .klods-chart__rest--long {
       display: none;
     }
   }

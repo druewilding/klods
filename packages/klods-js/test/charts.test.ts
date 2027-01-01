@@ -88,6 +88,37 @@ describe("columnChart", () => {
     expect(html).toContain('<ul class="klods-chart__legend"><li><svg class="klods-chart__key"');
   });
 
+  it("lines up an item without all of its numbers", () => {
+    const series = [{ label: "In" }, { label: "Out" }];
+    const html = columnChart({
+      series,
+      items: [
+        { label: "a", value: [4, 2] },
+        { label: "b", value: [3] },
+        { label: "c", value: 1 },
+      ],
+    }).toString();
+    expect(rects(html).map(([, width]) => width)).toEqual([35, 35, 35, 35]);
+  });
+
+  it("still has columns when there are many side by side", () => {
+    for (const count of [1, 5, 14, 40]) {
+      const html = columnChart({ items: [{ label: "a", value: Array.from({ length: count }, () => 1) }] }).toString();
+      expect(rects(html)).toHaveLength(count);
+      for (const [, width] of rects(html)) expect(width).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses its color for a single one of the series, unless that has its own", () => {
+    const colors = (color?: "danger") =>
+      all(
+        columnChart({ color: 5, series: [{ label: "A", color }], items: items(1) }).toString(),
+        /klods-chart-color-(\w+)/g
+      );
+    expect(colors()).toEqual(["5", "5"]);
+    expect(colors("danger")).toEqual(["danger", "danger"]);
+  });
+
   it("can have links, one that's shown, notes and colors", () => {
     const html = columnChart({
       label: "Spending",
@@ -119,6 +150,17 @@ describe("columnChart", () => {
     expect(label("Jan")).toContain('J<span class="klods-chart__rest">an</span>');
     expect(label("Økt")).toContain('Ø<span class="klods-chart__rest">kt</span>');
     for (const text of [2026, "12", "A", "1 Jun"]) expect(label(text)).not.toContain("klods-chart__rest");
+  });
+
+  it("shortens all names as soon as the longest needs it", () => {
+    const kinds = (...labels: string[]) =>
+      all(
+        columnChart({ items: labels.map((label) => ({ label, value: 1 })) }).toString(),
+        /class="klods-chart__rest([^"]*)"/g
+      );
+    expect(kinds("May", "June")).toEqual(["", ""]);
+    expect(kinds("May", "April")).toEqual([" klods-chart__rest--medium", " klods-chart__rest--medium"]);
+    expect(kinds("Monday", "Tuesday")).toEqual([" klods-chart__rest--long", " klods-chart__rest--long"]);
   });
 
   it("has no inline styles, which some sites don't allow", () => {
@@ -196,6 +238,23 @@ describe("lineChart", () => {
     expect(line(lineChart({ belowZero: "danger", items: items(10, 5) }).toString())).toHaveLength(1);
   });
 
+  it("is all in that color when 0 is above the chart", () => {
+    const html = lineChart({ min: -20, belowZero: "danger", items: items(-10, -4, -4) }).toString();
+    expect(line(html)).toHaveLength(1);
+    expect(new Set(all(html, /klods-chart-color-(\w+)/g))).toEqual(new Set(["danger"]));
+  });
+
+  it("uses its colors for a single one of the series", () => {
+    const html = lineChart({
+      color: 5,
+      belowZero: "danger",
+      series: [{ label: "A" }],
+      items: items(5, -5),
+    }).toString();
+    expect(html).toContain('__dot--shown klods-chart-color-danger"');
+    expect(new Set(all(html, /klods-chart-color-(\w+)/g))).toEqual(new Set(["5", "danger"]));
+  });
+
   it("can start somewhere else than 0", () => {
     const html = lineChart({ min: 150, items: items(152, 183) }).toString();
     expect(amounts(html)).toEqual(["150", "160", "170", "180"]);
@@ -219,6 +278,12 @@ describe("sparkline", () => {
     const html = sparkline({ values: [5, -5], belowZero: "danger" }).toString();
     expect(html).toContain('class="klods-sparkline__zero" d="M 0 50 H 100"');
     expect(html).toContain('klods-sparkline__end klods-chart-color-danger"');
+  });
+
+  it("is all in the other color when 0 is above the drawing", () => {
+    const html = sparkline({ values: [-9, -8, -8.5], min: -10, belowZero: "danger" }).toString();
+    expect(html).not.toMatch(/height="-/);
+    expect(new Set(all(html, /klods-chart-color-(\w+)/g))).toEqual(new Set(["danger"]));
   });
 
   it("copes with one number, none, or all the same", () => {
