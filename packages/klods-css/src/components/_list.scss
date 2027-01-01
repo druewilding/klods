@@ -70,7 +70,7 @@
     flex: 1;
     min-width: 0;
     // Long words wrap, instead of pushing the trailing slot off the edge
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   // A quieter second line
@@ -89,8 +89,9 @@
   }
 
   // An amount is part of what the item says, so it isn't muted like an icon or
-  // a hint. :where() lets any other color win.
-  :where(.klods-list__trail .klods-numeric) {
+  // a hint. :where() lets any other color win, and one inside a badge keeps
+  // the badge's color.
+  :where(.klods-list__trail > .klods-numeric) {
     color: var(--klods-color-fg);
   }
 

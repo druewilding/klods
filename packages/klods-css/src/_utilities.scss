@@ -2,6 +2,7 @@
 //
 // Naming follows BEM-ish conventions: base class with --modifier variants.
 // All gaps default to --klods-space-4 and can be overridden with --gap-{1..8}.
+@use "palettes";
 @use "tokens" as t;
 
 @layer klods.utilities {
@@ -137,7 +138,7 @@
   // should say it too, with a plus or a minus, say.
   @each $status in (success, warning, danger, info) {
     .klods-text-#{$status} {
-      color: var(--klods-color-#{$status}-text);
+      color: palettes.status-text($status);
     }
   }
 

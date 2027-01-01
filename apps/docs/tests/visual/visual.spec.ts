@@ -312,3 +312,63 @@ test("old links to the docs' sections go on to the docs", async ({ page }) => {
   await page.goto("/klods/#themes-builder");
   await expect(page).toHaveURL(/\/klods\/docs\/#themes-builder$/);
 });
+
+// Puts some HTML at the top of the docs page, where klods' CSS applies
+async function showHtml(page: Page, html: string) {
+  await page.goto("/klods/docs/?theme=light", { waitUntil: "networkidle" });
+  await page.evaluate((markup) => {
+    const box = document.createElement("div");
+    box.id = "trying-out";
+    box.innerHTML = markup;
+    document.body.prepend(box);
+  }, html);
+  return page.locator("#trying-out");
+}
+
+const colorOf = (element: Locator) => element.evaluate((el) => getComputedStyle(el).color);
+
+test("an amount at the end of a list item keeps the color of what it's in", async ({ page }) => {
+  const shown = await showHtml(
+    page,
+    `<ul class="klods-list"><li class="klods-list__item"><span class="klods-list__trail">
+      <span id="plain" class="klods-numeric">1</span>
+      <span class="klods-badge klods-badge--accent"><span id="in-badge" class="klods-numeric">2</span></span>
+      <span class="klods-text-danger"><span id="in-color" class="klods-numeric">3</span></span>
+    </span></li></ul>`
+  );
+  expect(await colorOf(shown.locator("#plain"))).toBe("rgb(26, 26, 26)");
+  expect(await colorOf(shown.locator("#in-badge"))).toBe(await colorOf(shown.locator(".klods-badge")));
+  expect(await colorOf(shown.locator("#in-color"))).toBe(await colorOf(shown.locator(".klods-text-danger")));
+});
+
+test("status text follows colors set on a container", async ({ page }) => {
+  const shown = await showHtml(
+    page,
+    `<div style="--klods-color-danger: #00f; --klods-color-fg: #00f">
+      <div class="klods-field klods-field--invalid"><p class="klods-error">Too short</p></div>
+      <span class="klods-text-danger">Late</span>
+    </div>`
+  );
+  // color-mix() gives color(srgb 0 0 1)
+  const blue = /^(rgb\(0, 0, 255\)|color\(srgb 0 0 1\))$/;
+  expect(await colorOf(shown.locator(".klods-error"))).toMatch(blue);
+  expect(await colorOf(shown.locator(".klods-text-danger"))).toMatch(blue);
+});
+
+test("list items wrap long words, but don't squeeze a badge", async ({ page }) => {
+  const shown = await showHtml(
+    page,
+    `<ul class="klods-list" style="width: 200px">
+      <li class="klods-list__item"><span class="klods-list__content">AVERYLONGNAMEWITHNOWHERETOBREAKATALL</span>
+        <span class="klods-list__trail">42.50</span></li>
+      <li class="klods-list__item"><span class="klods-list__content"><span class="klods-row">
+        <span>A fairly long title that wraps onto lines</span><span id="squeezed" class="klods-badge">Archived</span>
+      </span></span></li>
+    </ul>
+    <span id="whole" class="klods-badge">Archived</span>`
+  );
+  const sizeOf = async (selector: string) => (await shown.locator(selector).boundingBox())!;
+  const list = shown.locator(".klods-list");
+  expect(await list.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  expect((await sizeOf("#squeezed")).width).toBeCloseTo((await sizeOf("#whole")).width, 0);
+});

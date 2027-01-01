@@ -63,7 +63,7 @@
     --klods-color-info: #7c3aed;
     --klods-color-success: #0d9488;
     --klods-color-success-fg: #000000;
-    --klods-color-success-text: color-mix(in srgb, var(--klods-color-success) 65%, var(--klods-color-fg));
+    --klods-color-success-text-mix: 65%;
     --klods-color-warning: #ff6b35;
     --klods-color-danger: #c81e1e;
     --klods-radius-sm: 8px;

@@ -1,6 +1,18 @@
 // Color palettes as mixins, so the same tokens can be written on :root and on
 // any [data-theme] container. No CSS is output by this file on its own.
 
+// ── Status colors as text ─────────────────────────────────────────────────
+// The status colors are made for fills and dots, and some are too faint to
+// read, so text has some of the normal text color mixed in. It's mixed where
+// it's used, and not in a token, so it follows colors set on any container.
+@function status-text($status) {
+  @return color-mix(
+    in srgb,
+    var(--klods-color-#{$status}) var(--klods-color-#{$status}-text-mix),
+    var(--klods-color-fg)
+  );
+}
+
 // ── Light ─────────────────────────────────────────────────────────────────
 @mixin light-colors {
   --klods-color-bg: #ffffff;
@@ -79,13 +91,12 @@
 // themed container would inherit values worked out from the page's colors.
 @mixin derived-tokens {
   --klods-color-link: var(--klods-color-accent);
-  // The status colors as text. They're made for fills and dots, and some are
-  // too faint to read, so these have some of the text color mixed in: enough
-  // for 4.5:1 on the background and both surfaces.
-  --klods-color-success-text: var(--klods-color-success);
-  --klods-color-warning-text: color-mix(in srgb, var(--klods-color-warning) 55%, var(--klods-color-fg));
-  --klods-color-danger-text: color-mix(in srgb, var(--klods-color-danger) 85%, var(--klods-color-fg));
-  --klods-color-info-text: color-mix(in srgb, var(--klods-color-info) 85%, var(--klods-color-fg));
+  // How much of each status color is in text of that color (see status-text):
+  // enough for 4.5:1 on the background and both surfaces.
+  --klods-color-success-text-mix: 100%;
+  --klods-color-warning-text-mix: 55%;
+  --klods-color-danger-text-mix: 85%;
+  --klods-color-info-text-mix: 85%;
   --klods-card-bg: var(--klods-color-surface);
   --klods-card-border: var(--klods-color-border);
   --klods-card-radius: var(--klods-radius-md);
