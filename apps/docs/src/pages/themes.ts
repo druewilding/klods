@@ -426,6 +426,14 @@ export function renderThemesSection(): KlodsNode {
 /* Bottom navigation */
 --klods-bottom-nav-label-size: 0.75rem
 
+/* Chat */
+--klods-chat-bg:     var(--klods-color-surface-2)
+--klods-chat-fg:     var(--klods-color-fg)
+--klods-chat-you-bg: var(--klods-color-accent)
+--klods-chat-you-fg: var(--klods-color-accent-fg)
+--klods-chat-border: transparent
+--klods-chat-radius: 1.25rem
+
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
 
