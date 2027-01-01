@@ -14,6 +14,7 @@
     // Hide interactive chrome that makes no sense in print.
     .klods-sidebar,
     .klods-sidebar-toggle,
+    .klods-bottom-nav,
     .klods-toast-region,
     dialog.klods-modal,
     .klods-tooltip__tip {
@@ -28,6 +29,12 @@
         "header"
         "content"
         "footer";
+    }
+
+    // Nor does it need the room for the bottom navigation.
+    .klods-page,
+    .klods-page:has(> .klods-bottom-nav) {
+      padding-block-end: 0;
     }
 
     // Sticky header doesn't make sense on a printed page.

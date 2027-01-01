@@ -3,6 +3,7 @@
 export * from "./components/alert.js";
 export * from "./components/avatar.js";
 export * from "./components/badge.js";
+export * from "./components/bottom-nav.js";
 export * from "./components/box.js";
 export * from "./components/breadcrumb.js";
 export * from "./components/button.js";

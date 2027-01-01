@@ -161,3 +161,17 @@
   background: var(--klods-code-bg);
   color: var(--klods-code-fg);
 }
+
+/* Show the bottom navigation in place, on any screen */
+.docs-example__preview .klods-bottom-nav {
+  position: static;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  max-width: 24rem;
+  height: var(--klods-bottom-nav-height);
+  padding: var(--klods-space-1);
+  margin-inline: auto;
+  background: var(--klods-color-surface);
+  border: 1px solid var(--klods-color-border);
+}

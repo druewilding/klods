@@ -423,6 +423,9 @@ export function renderThemesSection(): KlodsNode {
 --klods-status-bar-bg:        var(--klods-color-surface)
 --klods-status-bar-font-size: var(--klods-font-size-sm)
 
+/* Bottom navigation */
+--klods-bottom-nav-label-size: 0.75rem
+
 /* Tabs */
 --klods-tabs-active: var(--klods-color-accent)
 

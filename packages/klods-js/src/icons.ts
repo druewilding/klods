@@ -117,6 +117,11 @@ export const folderIcon = makeIcon(
   "0 0 16 16"
 );
 
+export const homeIcon = makeIcon(
+  '<path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M1.75 7.75L8 2.25l6.25 5.5M3.5 6.5v7h3.25v-3.75h2.5v3.75h3.25v-7"/>',
+  "0 0 16 16"
+);
+
 export const infoCircleIcon = makeIcon(
   '<circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M8 7.5v3.5"/><circle cx="8" cy="5.5" r="0.75" fill="currentColor"/>',
   "0 0 16 16"
@@ -125,6 +130,11 @@ export const infoCircleIcon = makeIcon(
 export const menuIcon = makeIcon(
   '<rect y="3" width="20" height="2" rx="1" fill="currentColor"/><rect y="9" width="20" height="2" rx="1" fill="currentColor"/><rect y="15" width="20" height="2" rx="1" fill="currentColor"/>',
   "0 0 20 20"
+);
+
+export const moreIcon = makeIcon(
+  '<g fill="currentColor"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></g>',
+  "0 0 16 16"
 );
 
 export const plusIcon = makeIcon(
