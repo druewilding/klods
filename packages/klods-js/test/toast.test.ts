@@ -144,7 +144,7 @@ describe("showToast / clearToasts", () => {
   });
 
   it.each([
-    ["pointed at", "mouseenter", "mouseleave"],
+    ["pointed at", "pointerenter", "pointerleave"],
     ["focused", "focusin", "focusout"],
   ])("waits while it's %s, then starts again", (_, start, stop) => {
     vi.useFakeTimers();
@@ -165,12 +165,24 @@ describe("showToast / clearToasts", () => {
     vi.useFakeTimers();
     showToast({ duration: 1000 }, "Wait");
     const toast = getToasts()[0]!;
-    toast.dispatchEvent(new Event("mouseenter"));
+    toast.dispatchEvent(new Event("pointerenter"));
     toast.dispatchEvent(new Event("focusin"));
-    toast.dispatchEvent(new Event("mouseleave"));
+    toast.dispatchEvent(new Event("pointerleave"));
     vi.advanceTimersByTime(60_000);
     expect(toast.hasAttribute("data-dismissing")).toBe(false);
     vi.useRealTimers();
+  });
+
+  it("works in a browser that doesn't know :modal", () => {
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("open", "");
+    document.body.appendChild(dialog);
+    vi.spyOn(dialog, "matches").mockImplementation(() => {
+      throw new SyntaxError("unknown pseudo-class");
+    });
+    showToast("Hi");
+    expect(getRegion()?.parentElement).toBe(document.body);
+    dialog.remove();
   });
 
   it("clearToasts() removes the region entirely", () => {

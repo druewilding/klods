@@ -20,10 +20,47 @@ export type ToastOptions = {
   duration?: number;
 };
 
-/** The modal dialog that's on top, if any are open. It's the one with focus, as the others can't have it. */
+/** How to start each toast's wait again, for ones that go by themselves. */
+const restarts = new WeakMap<Node, () => void>();
+
+/** Whether a dialog is open on top of everything else, with the page behind it out of reach. */
+function isModal(dialogEl: HTMLDialogElement): boolean {
+  try {
+    return dialogEl.open && dialogEl.matches(":modal");
+  } catch {
+    // Browsers from before :modal don't just say no to it, they throw
+    return false;
+  }
+}
+
+/**
+ * The modal dialog that's on top, if any are open. With several, it's the one
+ * that's hit at its own middle, as the others are behind it.
+ */
 function topDialog(): HTMLDialogElement | undefined {
-  const open = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].filter((d) => d.matches(":modal"));
-  return open.filter((d) => d.contains(document.activeElement)).pop() ?? open.pop();
+  const open = [...document.querySelectorAll("dialog")].filter(isModal);
+  if (open.length < 2) return open[0];
+  const reachable = open.filter((dialogEl) => {
+    const { left, top, width, height } = dialogEl.getBoundingClientRect();
+    return dialogEl.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  });
+  // A dialog can be inside another one, and then the inner one comes last
+  return reachable.pop() ?? open.pop();
+}
+
+/** Moves a dialog's toasts somewhere they can be seen, once it's closed or taken off the page. */
+function moveOutAfter(dialogEl: HTMLDialogElement, region: HTMLElement): void {
+  const observer = new MutationObserver(() => {
+    if (region.isConnected && isModal(dialogEl)) return;
+    observer.disconnect();
+    region.remove();
+    const toasts = [...region.childNodes];
+    if (toasts.length === 0) return;
+    getOrCreateRegion().append(...toasts);
+    // It may have moved away from the pointer, and it has lost focus
+    toasts.forEach((toastEl) => restarts.get(toastEl)?.());
+  });
+  observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
 }
 
 function getOrCreateRegion(): HTMLElement {
@@ -38,16 +75,7 @@ function getOrCreateRegion(): HTMLElement {
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "Notifications");
   (dialog ?? document.body).appendChild(region);
-  dialog?.addEventListener(
-    "close",
-    () => {
-      // clearToasts() may have taken it away already
-      if (region.parentNode !== dialog) return;
-      region.remove();
-      if (region.hasChildNodes()) getOrCreateRegion().append(...region.childNodes);
-    },
-    { once: true }
-  );
+  if (dialog) moveOutAfter(dialog, region);
   return region;
 }
 
@@ -66,11 +94,13 @@ function dismissLater(toastEl: HTMLElement, duration: number): void {
     clearTimeout(timer);
     if (!pointedAt && !focused) timer = setTimeout(() => dismissToast(toastEl), duration);
   };
-  toastEl.addEventListener("mouseenter", () => {
+  // Not mouseenter: after a tap, mouseleave only comes once something else is
+  // tapped. A finger leaves when it's lifted.
+  toastEl.addEventListener("pointerenter", () => {
     pointedAt = true;
     wait();
   });
-  toastEl.addEventListener("mouseleave", () => {
+  toastEl.addEventListener("pointerleave", () => {
     pointedAt = false;
     wait();
   });
@@ -80,6 +110,10 @@ function dismissLater(toastEl: HTMLElement, duration: number): void {
   });
   toastEl.addEventListener("focusout", () => {
     focused = false;
+    wait();
+  });
+  restarts.set(toastEl, () => {
+    pointedAt = focused = false;
     wait();
   });
   wait();
@@ -155,7 +189,11 @@ export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: Klods
  * Useful for cleanup in docs previews or test environments.
  */
 export function clearToasts(): void {
-  document.querySelectorAll<HTMLElement>(".klods-toast-region").forEach((r) => r.remove());
+  document.querySelectorAll<HTMLElement>(".klods-toast-region").forEach((r) => {
+    // Emptied too, or a dialog's toasts would be moved out to the page
+    r.replaceChildren();
+    r.remove();
+  });
 }
 
 export type ToastTriggerProps = {
