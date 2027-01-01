@@ -1,0 +1,21 @@
+@layer klods.components {
+  // ── Stat ──────────────────────────────────────────────────────────────
+  // One big number, such as a total or a balance, with a small label above it.
+  .klods-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--klods-space-1);
+  }
+
+  .klods-stat__label {
+    font-size: var(--klods-font-size-sm);
+    color: var(--klods-color-muted);
+  }
+
+  .klods-stat__value {
+    font-size: var(--klods-font-size-2xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--klods-line-height-tight);
+  }
+}

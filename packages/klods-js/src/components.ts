@@ -22,6 +22,7 @@ export * from "./components/progress.js";
 export * from "./components/prose.js";
 export * from "./components/segmented.js";
 export * from "./components/spinner.js";
+export * from "./components/stat.js";
 export * from "./components/status.js";
 export * from "./components/status-bar.js";
 export * from "./components/table.js";

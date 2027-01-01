@@ -17,6 +17,8 @@ export type ListItemProps = {
   lead?: KlodsChild | KlodsChild[];
   /** Content for the trailing slot (badge, action, status, etc.). */
   trail?: KlodsChild | KlodsChild[];
+  /** A quieter second line, under the item's own text. */
+  note?: KlodsChild | KlodsChild[];
   /** When set, the item renders as a full-row link. */
   href?: string;
 };
@@ -28,7 +30,7 @@ export function listItem(
   b?: KlodsChild | KlodsChild[]
 ): KlodsNode {
   const [props, children] = normalizeArgs<ListItemProps & KlodsAttrs>(a, b);
-  const { lead, trail, href, class: extraClass, ...rest } = props ?? {};
+  const { lead, trail, note, href, class: extraClass, ...rest } = props ?? {};
   const liCls =
     classNames([
       "klods-list__item",
@@ -36,11 +38,12 @@ export function listItem(
       classNames(extraClass as KlodsAttrs["class"]),
     ]) || undefined;
 
-  const hasSlots = lead !== undefined || trail !== undefined;
+  const hasSlots = lead !== undefined || trail !== undefined || note !== undefined;
   const buildSlots = (): KlodsChild[] => {
     const parts: KlodsChild[] = [];
     if (lead !== undefined) parts.push(el("span", { class: "klods-list__lead" }, lead as KlodsChild));
-    parts.push(el("span", { class: "klods-list__content" }, children ?? []));
+    const second = note !== undefined ? el("span", { class: "klods-list__note" }, note) : undefined;
+    parts.push(el("span", { class: "klods-list__content" }, [children, second]));
     if (trail !== undefined) parts.push(el("span", { class: "klods-list__trail" }, trail as KlodsChild));
     return parts;
   };

@@ -125,6 +125,22 @@
     white-space: nowrap;
   }
 
+  // Amounts and other numbers, on one line, with digits that are all as wide as
+  // each other, so they line up in a column. That's up to the font: Comic Neue, in
+  // the playful theme, doesn't have any.
+  .klods-numeric {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // Text in a status color. Color alone isn't enough for everyone, so the text
+  // should say it too, with a plus or a minus, say.
+  @each $status in (success, warning, danger, info) {
+    .klods-text-#{$status} {
+      color: var(--klods-color-#{$status}-text);
+    }
+  }
+
   // Cuts text off after 1, 2 or 3 lines, with an ellipsis. line-clamp only works
   // with the old -webkit-box display for now, in every browser.
   @for $lines from 1 through 3 {

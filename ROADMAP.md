@@ -212,7 +212,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 1. ✅ **Toasts that wait for you** — they stay while you point at them or while something in them has focus, and longer messages stay longer. While a modal dialog is open, they're shown on top of it instead of behind it.
 2. ✅ **Current links for screen readers** — `active` on `navLink` and `tocLink` sets `aria-current` too.
 3. ✅ **Buttons for fingers** — at least 44px high on touch screens, where form fields are too.
-4. **Amounts and lists** — numbers that line up, big numbers, text in a status color, a quieter second line in list items, and groups in a select.
+4. ✅ **Amounts and lists** — `numeric` for numbers that line up, in tables too, `stat` for a big number, text in a status color that's readable in every theme, `note` for a quieter second line in list items, and `optgroup` for groups in a select.
 5. **Navigation along the bottom** — a few main pages within reach of a thumb on a phone, with the sidebar for the rest.
 6. **Charts** — colors for each theme, doughnuts, bars, columns and sparklines, drawn without JavaScript.
 
@@ -228,7 +228,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **The rest of phase 12** — amounts and lists first, then navigation along the bottom, then charts.
+1. **The rest of phase 12** — navigation along the bottom, then charts.
 2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository

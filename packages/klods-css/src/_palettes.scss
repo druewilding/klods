@@ -79,6 +79,13 @@
 // themed container would inherit values worked out from the page's colors.
 @mixin derived-tokens {
   --klods-color-link: var(--klods-color-accent);
+  // The status colors as text. They're made for fills and dots, and some are
+  // too faint to read, so these have some of the text color mixed in: enough
+  // for 4.5:1 on the background and both surfaces.
+  --klods-color-success-text: var(--klods-color-success);
+  --klods-color-warning-text: color-mix(in srgb, var(--klods-color-warning) 55%, var(--klods-color-fg));
+  --klods-color-danger-text: color-mix(in srgb, var(--klods-color-danger) 85%, var(--klods-color-fg));
+  --klods-color-info-text: color-mix(in srgb, var(--klods-color-info) 85%, var(--klods-color-fg));
   --klods-card-bg: var(--klods-color-surface);
   --klods-card-border: var(--klods-color-border);
   --klods-card-radius: var(--klods-radius-md);
