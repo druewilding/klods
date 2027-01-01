@@ -1,0 +1,57 @@
+@layer klods.components {
+  // ── Sparkline ─────────────────────────────────────────────────────────
+  // A tiny line that shows which way something is going, beside an amount. It's
+  // the same size everywhere, so that they can be compared. Set width and
+  // height to change it.
+  //
+  // klods-sparkline        — the <svg>
+  // klods-sparkline__line  — the line, in the chart color
+  // klods-sparkline__end   — the dot where it ends
+  // klods-sparkline__zero  — a faint line for nothing, when it's crossed
+  .klods-sparkline {
+    display: block;
+    flex: none;
+    width: 5.5rem;
+    max-width: 100%;
+    height: 1.25rem;
+    overflow: visible;
+
+    // SVGs are always drawn from left to right
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  }
+
+  // It's stretched to fit, but its thickness isn't
+  .klods-sparkline__line,
+  .klods-sparkline__end,
+  .klods-sparkline__zero {
+    fill: none;
+    stroke: var(--klods-chart-color, var(--klods-chart-1));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .klods-sparkline__end {
+    stroke-width: 7;
+  }
+
+  .klods-sparkline__zero {
+    stroke: var(--klods-color-muted);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  @media (forced-colors: active) {
+    .klods-sparkline__line,
+    .klods-sparkline__end {
+      stroke: Highlight;
+    }
+
+    .klods-sparkline__zero {
+      stroke: CanvasText;
+    }
+  }
+}

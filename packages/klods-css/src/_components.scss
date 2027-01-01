@@ -8,10 +8,12 @@
 @use "components/breadcrumb";
 @use "components/button";
 @use "components/card";
+@use "components/chart";
 @use "components/chart-color";
 @use "components/chart-list";
 @use "components/chart-pair";
 @use "components/code";
+@use "components/column-chart";
 @use "components/details";
 @use "components/dl";
 @use "components/donut";
@@ -19,6 +21,7 @@
 @use "components/forms";
 @use "components/icons";
 @use "components/input-stack";
+@use "components/line-chart";
 @use "components/link";
 @use "components/list";
 @use "components/menu";
@@ -27,6 +30,7 @@
 @use "components/progress";
 @use "components/prose";
 @use "components/segmented";
+@use "components/sparkline";
 @use "components/spinner";
 @use "components/stat";
 @use "components/status";

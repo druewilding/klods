@@ -1,0 +1,59 @@
+@layer klods.components {
+  // ── Line chart ────────────────────────────────────────────────────────
+  // A line through some numbers, or a few. The rest of it is a klods-chart.
+  //
+  // klods-line-chart        — goes with klods-chart
+  // klods-line-chart__line  — a line, in the chart color
+  //   --dashed              — for something to compare with
+  // klods-line-chart__dot   — where an item is on the line, when you point at it
+  //   --shown               — always there, for the last one and any on their own
+  .klods-line-chart__line {
+    fill: none;
+    stroke: var(--klods-chart-color, var(--klods-chart-1));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    // It's stretched to fit, but its thickness isn't
+    vector-effect: non-scaling-stroke;
+  }
+
+  .klods-line-chart__line--dashed {
+    stroke-dasharray: 3 5;
+  }
+
+  .klods-line-chart {
+    .klods-chart__key {
+      width: 1.25rem;
+    }
+  }
+
+  // With an edge in the color of the page, so it shows on top of the line
+  .klods-line-chart__dot {
+    fill: var(--klods-chart-color, var(--klods-chart-1));
+    stroke: var(--klods-color-bg);
+    stroke-width: 2;
+    paint-order: stroke;
+    opacity: 0;
+  }
+
+  .klods-line-chart__dot--shown,
+  .klods-chart__item:hover .klods-line-chart__dot {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    .klods-line-chart__dot {
+      stroke: Canvas;
+    }
+
+    .klods-line-chart:not(:has(.klods-chart__legend)) {
+      .klods-line-chart__line {
+        stroke: Highlight;
+      }
+
+      .klods-line-chart__dot {
+        fill: Highlight;
+      }
+    }
+  }
+}

@@ -61,14 +61,19 @@ const FORCED_COLORS_EXAMPLES = [
   "breadcrumb",
   "button-group-with-active-state",
   "details",
+  "column-chart-links",
+  "column-chart-side-by-side",
   "donut",
   "details-like-a-small-button",
   "form-select-and-option",
   "form-switch",
   "form-switch-that-saves-itself",
+  "line-chart-below-zero",
+  "line-chart-compared-with-what-s-usual",
   "nav",
   "segmented-control-disabled-option",
   "segmented-control-made-of-links",
+  "sparkline",
   "status",
   "tabs",
   "toc-active-link",
@@ -771,4 +776,74 @@ test("a chart list's spots of color are printed", async ({ page }) => {
   // Browsers leave backgrounds out on paper, unless they're asked not to
   const box = await showHtml(page, '<span class="klods-chart-list__key klods-chart-color-1"></span>');
   await expect(box.locator("span")).toHaveCSS("print-color-adjust", "exact");
+});
+
+test("pointing at a chart says what's there, and never past its sides", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const chart = page.locator("#column-chart-links .klods-chart");
+  await chart.scrollIntoViewIfNeeded();
+  const box = (await chart.boundingBox())!;
+  const columns = chart.locator(".klods-chart__item");
+  for (let i = 0; i < (await columns.count()); i++) {
+    const words = columns.nth(i).locator(".klods-chart__words");
+    await expect(words).toHaveCSS("opacity", "0");
+    await columns.nth(i).hover();
+    await expect(words).toHaveCSS("opacity", "1");
+    const { x, width } = (await words.boundingBox())!;
+    // Give or take rounding
+    expect(x).toBeGreaterThan(box.x - 0.5);
+    expect(x + width).toBeLessThan(box.x + box.width + 0.5);
+  }
+  await expect(columns.last().locator(".klods-chart__words")).toHaveText("April 2026: €1075");
+  await page.mouse.move(0, 0);
+  await columns.first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(columns.first().locator(".klods-chart__words")).toHaveCSS("opacity", "1");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
+test("each of many days in a chart can be pointed at, though their dots overlap", async ({ page }) => {
+  const day = (i: number) =>
+    `<li><div class="klods-chart__item" id="day-${i}"><svg class="klods-chart__shapes"><circle class="klods-line-chart__dot" cx="50%" cy="50%" r="5"/></svg></div></li>`;
+  const items = Array.from({ length: 90 }, (_, i) => day(i)).join("");
+  await showHtml(
+    page,
+    `<div class="klods-chart klods-line-chart" style="width: 300px"><div class="klods-chart__plot"><ul class="klods-chart__items">${items}</ul></div></div>`
+  );
+  for (const i of [0, 40, 89]) {
+    const found = await page.locator(`#day-${i}`).evaluate((el) => {
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return document.elementFromPoint(x + width / 2, y + height / 2)?.id;
+    });
+    expect(found).toBe(`day-${i}`);
+  }
+});
+
+test("names under columns shorten to a letter when there's no room", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const chart = page.locator("#column-chart .klods-chart");
+  const rest = chart.locator(".klods-chart__rest").first();
+  await expect(rest).toBeVisible();
+  await chart.evaluate((el: HTMLElement) => (el.style.width = "12rem"));
+  await expect(rest).toBeHidden();
+  await expect(chart.locator(".klods-chart__label").first()).toBeVisible();
+});
+
+test("amounts up the side are level with their lines", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  for (const id of ["column-chart-below-zero", "line-chart-not-from-zero"]) {
+    const middles = (selector: string) =>
+      page.locator(`#${id} ${selector}`).evaluateAll((els) =>
+        els
+          .map((el) => el.getBoundingClientRect())
+          .map(({ y, height }) => y + height / 2)
+          .sort((a, b) => a - b)
+      );
+    const amounts = await middles(".klods-chart__axis text");
+    const lines = await middles(".klods-chart__line");
+    expect(amounts).toHaveLength(lines.length);
+    amounts.forEach((y, i) => expect(Math.abs(y - lines[i]!)).toBeLessThan(2));
+  }
 });

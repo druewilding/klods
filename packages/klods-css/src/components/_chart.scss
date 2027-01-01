@@ -1,0 +1,261 @@
+@layer klods.components {
+  // ── Chart ─────────────────────────────────────────────────────────────
+  // What a klods-column-chart and a klods-line-chart share: amounts up the
+  // side, items side by side, and what each one says when you point at it. It
+  // needs no JavaScript, and no inline styles, which some sites don't allow.
+  // Set --klods-chart-height to make one taller or shorter.
+  //
+  // klods-chart           — the whole chart
+  // klods-chart__legend   — what each color is, when there's more than one
+  // klods-chart__key      — the <svg> with that color
+  // klods-chart__axis     — the amounts up the side: a <span> for each, which
+  //                         only makes room, and an <svg> that shows them
+  // klods-chart__plot     — the chart itself
+  // klods-chart__lines    — the <svg> behind the items, with a line for each amount
+  // klods-chart__line     — one of those lines
+  //   --zero              — the one for nothing
+  // klods-chart__items    — the <ul>
+  // klods-chart__item     — what's in each <li>: a <div>, or a link
+  // klods-chart__shapes   — the <svg> with what's drawn for an item
+  // klods-chart__words    — what it says when you point at it
+  //   --start             — for the first third, so it stays inside the chart
+  //   --end               — for the last third
+  // klods-chart__label    — its name, underneath
+  // klods-chart__rest     — all but the first letter, which goes when there's no room
+  // klods-chart__note     — a quieter second line under the name
+  // klods-chart__ends     — only the first and last names, underneath
+  .klods-chart {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--klods-space-3) var(--klods-space-2);
+    // Half of the highest amount is above the chart
+    padding-block-start: var(--klods-space-2);
+    font-size: var(--klods-font-size-sm);
+  }
+
+  .klods-chart__legend {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: var(--klods-space-1) var(--klods-space-4);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: var(--klods-space-2);
+      align-items: center;
+    }
+  }
+
+  .klods-chart__key {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .klods-chart__swatch {
+    fill: var(--klods-chart-color, var(--klods-chart-1));
+    clip-path: inset(0 round var(--klods-radius-sm));
+  }
+
+  .klods-chart__axis {
+    position: relative;
+    flex: none;
+    height: var(--klods-chart-height, 9rem);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    span {
+      display: block;
+      height: 0;
+      visibility: hidden;
+    }
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      // Or they'd end at the other side
+      direction: ltr;
+    }
+
+    text {
+      text-anchor: end;
+      fill: var(--klods-color-muted);
+    }
+  }
+
+  .klods-chart__plot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .klods-chart__lines {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--klods-chart-height, 9rem);
+    overflow: visible;
+
+    // SVGs are always drawn from left to right
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  }
+
+  .klods-chart__line {
+    fill: none;
+    // Fainter than a border, which is black in some themes
+    stroke: var(--klods-color-muted);
+    stroke-width: 1;
+    opacity: 0.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .klods-chart__line--zero {
+    opacity: 1;
+  }
+
+  .klods-chart__items {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .klods-chart__item {
+    position: relative;
+    display: block;
+    color: var(--klods-color-muted);
+    text-align: center;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--klods-color-fg);
+    }
+
+    &[aria-current] .klods-chart__label {
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--klods-color-accent);
+      outline-offset: 2px;
+      border-radius: var(--klods-radius-sm);
+    }
+  }
+
+  .klods-chart__shapes {
+    display: block;
+    width: 100%;
+    height: var(--klods-chart-height, 9rem);
+    margin-inline: auto;
+    overflow: visible;
+    // A dot is wider than its item when there are many, and would be in the way
+    // of the ones beside it
+    pointer-events: none;
+
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  }
+
+  // Always there for screen readers
+  .klods-chart__words {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 1;
+    width: max-content;
+    max-width: 66cqi;
+    padding: var(--klods-space-1) var(--klods-space-2);
+    color: var(--klods-tooltip-fg);
+    background: var(--klods-tooltip-bg);
+    border-radius: var(--klods-radius-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--klods-line-height-tight);
+    opacity: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+
+    // High contrast drops backgrounds, so it needs an edge
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  .klods-chart__words--start {
+    inset-inline: 0 auto;
+    transform: none;
+  }
+
+  .klods-chart__words--end {
+    inset-inline: auto 0;
+    transform: none;
+  }
+
+  .klods-chart__item:hover .klods-chart__words,
+  .klods-chart__item:focus-visible .klods-chart__words {
+    opacity: 1;
+  }
+
+  .klods-chart__label {
+    display: block;
+    margin-block-start: var(--klods-space-1);
+    line-height: var(--klods-line-height-tight);
+    container-type: inline-size;
+  }
+
+  .klods-chart__note {
+    display: block;
+    font-size: 0.75em;
+  }
+
+  // Such as for twelve months on a phone
+  @container (max-width: 2.25rem) {
+    .klods-chart__rest {
+      display: none;
+    }
+  }
+
+  .klods-chart__ends {
+    display: flex;
+    gap: var(--klods-space-4);
+    justify-content: space-between;
+    margin-block-start: var(--klods-space-1);
+    color: var(--klods-color-muted);
+  }
+
+  // High contrast leaves an SVG's colors alone, so draw what's only for show in
+  // the system's. Colors that say which is which stay, with an edge.
+  @media (forced-colors: active) {
+    .klods-chart__axis text {
+      fill: CanvasText;
+    }
+
+    .klods-chart__line {
+      stroke: GrayText;
+      opacity: 1;
+    }
+
+    .klods-chart__line--zero {
+      stroke: CanvasText;
+    }
+
+    .klods-chart__swatch {
+      stroke: CanvasText;
+      clip-path: none;
+    }
+  }
+}
