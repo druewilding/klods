@@ -1,22 +1,12 @@
 name: Visual regression test
 
+# Runs for every change, whatever it touches: the rules for main wait for this
+# check, and would wait forever if it never started
 on:
   push:
     branches: [main]
-    paths:
-      - "packages/klods-css/**"
-      - "packages/klods-js/**"
-      - "apps/docs/tests/visual/**"
-      - "apps/docs/playwright.config.ts"
-      - ".github/workflows/visual-regression-test.yml"
   pull_request:
     branches: [main]
-    paths:
-      - "packages/klods-css/**"
-      - "packages/klods-js/**"
-      - "apps/docs/tests/visual/**"
-      - "apps/docs/playwright.config.ts"
-      - ".github/workflows/visual-regression-test.yml"
 
 permissions:
   contents: read
