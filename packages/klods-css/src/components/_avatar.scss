@@ -34,6 +34,30 @@
     color: var(--klods-color-accent-fg);
   }
 
+  // A little of a chart color behind an emoji, initials or the icon, so it can
+  // match the same thing in a chart
+  .klods-avatar--tinted {
+    background: color-mix(in oklab, var(--klods-chart-color) 22%, var(--klods-color-bg));
+    color: var(--klods-color-fg);
+  }
+
+  // The emoji fonts come first, as the page's own font would put an emoji off
+  // center. It's half as big as the circle.
+  .klods-avatar--emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+
+    &.klods-avatar--small {
+      font-size: 0.75rem;
+    }
+
+    &.klods-avatar--large {
+      font-size: 1.5rem;
+    }
+  }
+
   .klods-avatar__img {
     width: 100%;
     height: 100%;

@@ -218,7 +218,8 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 7. ✅ **Chart colors and bars** — seven colors for each theme that can be told apart where they touch, `barList` for a bar chart that's also a list, and `bar` for one on its own.
 8. ✅ **Donuts** — `donut`, a ring of slices with an amount in the middle, `chartList` for the same in words, and `chartPair` to put them side by side.
 9. ✅ **Columns and lines** — `columnChart`, `lineChart` and a tiny `sparkline`, with round amounts up the side, and words when you point at them, all without JavaScript.
-10. **The last pieces** — a message for an empty page, an emoji in a soft circle, chat bubbles, newer and older links for a long list, and a button that copies some text.
+10. ✅ **Emoji avatars** — `avatar({ emoji })`, an emoji in a soft circle for things rather than people, and `color` to match a chart.
+11. **The last pieces** — a message for an empty page, chat bubbles, newer and older links for a long list, and a button that copies some text.
 
 ---
 
@@ -232,7 +233,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **The rest of phase 12** — a message for an empty page, an emoji in a soft circle, chat bubbles, newer and older links, and a copy button.
+1. **The rest of phase 12** — a message for an empty page, chat bubbles, newer and older links, and a copy button.
 2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
