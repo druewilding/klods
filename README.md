@@ -134,14 +134,14 @@ Then build the docs, and run the tests:
 npm run build
 cd apps/docs
 
-npm run test:visual:pr       # the default theme (~20s)
-npm run test:visual          # all 4 themes
+npm run test:visual:default  # only the default theme, which is quicker
+npm run test:visual          # everything, in all 4 themes
 npm run test:visual:update   # after a change you meant to make: save new screenshots
 ```
 
 The first run downloads the image (about 2 GB). Its version always matches `@playwright/test`'s, so when Playwright is updated, the next run downloads the new one, and the screenshots may need saving again. When a test fails, `npx playwright show-report` shows each change, with the old and new screenshots side by side.
 
-Commit the new screenshots with your change. GitHub runs the same tests on every pull request (the default theme) and on `main` (all themes).
+Commit the new screenshots with your change. GitHub runs all of these tests on every pull request, and again on `main`.
 
 ## License
 

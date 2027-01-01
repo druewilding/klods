@@ -25,7 +25,7 @@ const THEMES = [
 for (const { name: theme, param } of THEMES) {
   test(`${theme} theme`, async ({ page }) => {
     // Three times the usual 30 seconds: each theme screenshots every example,
-    // and on main all four themes run at once
+    // and all four themes run at once
     test.slow();
     const url = param ? `/klods/docs/?theme=${param}` : "/klods/docs/";
     await page.goto(url, { waitUntil: "networkidle" });
