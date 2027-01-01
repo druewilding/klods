@@ -27,14 +27,19 @@ const FORM_CONTROLS = new Set(["input", "select", "textarea"]);
 
 // Injects aria attrs onto the node itself if it's a form control, or onto the
 // first form-control child if it's a wrapper (e.g. the range / color wrappers).
+// A description the control already has, like a switch's note, is kept.
 function patchAriaAttrs(node: KlodsNode, attrs: KlodsAttrs): KlodsNode {
-  if (FORM_CONTROLS.has(node.tag)) {
-    return new KlodsNode(node.tag, { ...node.attrs, ...attrs }, node.children);
-  }
+  const patch = (control: KlodsNode) => {
+    const describedBy = [control.attrs["aria-describedby"], attrs["aria-describedby"]].filter(Boolean).join(" ");
+    return new KlodsNode(
+      control.tag,
+      { ...control.attrs, ...attrs, ...(describedBy ? { "aria-describedby": describedBy } : {}) },
+      control.children
+    );
+  };
+  if (FORM_CONTROLS.has(node.tag)) return patch(node);
   const patchedChildren = node.children.map((child) =>
-    child instanceof KlodsNode && FORM_CONTROLS.has(child.tag)
-      ? new KlodsNode(child.tag, { ...child.attrs, ...attrs }, child.children)
-      : child
+    child instanceof KlodsNode && FORM_CONTROLS.has(child.tag) ? patch(child) : child
   );
   return new KlodsNode(node.tag, node.attrs, patchedChildren);
 }
@@ -308,11 +313,15 @@ export type SwitchProps = {
 const switchClass = (reverse: boolean | undefined, extraClass: unknown) =>
   mergeClasses("klods-switch", reverse ? "klods-switch--reverse" : undefined, extraClass as KlodsAttrs["class"]);
 
+// Whether there's nothing to show, as with `note: hint ?? null`
+const isEmpty = (child: KlodsChild): boolean =>
+  Array.isArray(child) ? child.every(isEmpty) : child == null || typeof child === "boolean" || child === "";
+
 // The track and the label. A note is inside the label, so without these
 // attributes on the control, screen readers would read it out as part of its name.
 function switchParts(label: string, note: SwitchProps["note"], id: unknown): { aria: KlodsAttrs; parts: KlodsNode[] } {
   const track = el("span", { class: "klods-switch__track" });
-  if (note === undefined) return { aria: {}, parts: [track, el("span", { class: "klods-switch__label" }, label)] };
+  if (isEmpty(note)) return { aria: {}, parts: [track, el("span", { class: "klods-switch__label" }, label)] };
 
   const base = typeof id === "string" ? id : slugId("klods-switch", label);
   return {

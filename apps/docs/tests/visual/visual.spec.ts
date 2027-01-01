@@ -657,3 +657,34 @@ test("switches, segments and quiet details are easy to press on a touch screen",
   }
   await context.close();
 });
+
+test("the chevron on quiet details shows in a dark contrast theme", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
+  const box = await showHtml(
+    page,
+    ["button", "plain"]
+      .map((kind) => `<details class="klods-details klods-details--${kind}"><summary>More</summary></details>`)
+      .join("")
+  );
+  for (const summary of await box.locator("summary").all()) {
+    const chevron = await summary.evaluate((el) => getComputedStyle(el, "::after").backgroundColor);
+    expect(chevron).toBe("rgb(255, 255, 255)");
+  }
+});
+
+test("switches that save themselves are stacked in a modal, as other switches are", async ({ page }) => {
+  const box = await showHtml(
+    page,
+    `<div class="klods-modal__body">${["Sound", "Music"]
+      .map(
+        (name) =>
+          `<button type="button" role="switch" aria-checked="true" class="klods-switch"><span class="klods-switch__track"></span><span class="klods-switch__label">${name}</span></button>`
+      )
+      .join("")}</div>`
+  );
+  await expect(box.locator(".klods-modal__body")).toHaveCSS("display", "flex");
+  const [sound, music] = await Promise.all(
+    ["Sound", "Music"].map((name) => box.getByRole("switch", { name }).boundingBox())
+  );
+  expect(music!.y).toBeGreaterThan(sound!.y + sound!.height);
+});

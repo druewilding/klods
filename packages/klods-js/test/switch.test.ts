@@ -37,6 +37,13 @@ describe("a switch's note", () => {
     );
   });
 
+  it("isn't there when it's empty", () => {
+    for (const note of [null, false, true, "", [], [null, ""]]) {
+      expect(switchInput({ label: "Sound", note }).toString()).toBe(html());
+    }
+    expect(switchInput({ label: "Sound", note: 0 }).toString()).toContain('class="klods-switch__note">0<');
+  });
+
   it("makes its ids from the switch's own, when it has one", () => {
     expect(switchButton({ label: "Sound", note: "When you win", id: "sfx" }).toString()).toBe(
       `<button type="submit" role="switch" aria-checked="false" aria-labelledby="sfx-label" aria-describedby="sfx-note" id="sfx" class="klods-switch">${noteParts("sfx")}</button>`
