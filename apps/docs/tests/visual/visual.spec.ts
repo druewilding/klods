@@ -71,6 +71,7 @@ const FORCED_COLORS_EXAMPLES = [
   "line-chart-below-zero",
   "line-chart-compared-with-what-s-usual",
   "nav",
+  "pagination",
   "segmented-control-disabled-option",
   "segmented-control-made-of-links",
   "sparkline",
