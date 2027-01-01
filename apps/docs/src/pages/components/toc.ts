@@ -20,6 +20,8 @@ export const examples: KlodsNode[] = [
   }),
   example({
     title: "Toc — active link",
+    description:
+      'For screen readers, `active` sets `aria-current` too. It\'s `"page"`, or `"location"` for a link to a section, like `#install`.',
     render: () =>
       toc([
         tocItem(tocLink({ href: "#" }, "Introduction")),

@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 // Moves an element down onto a whole pixel, then scrolls it to the top of
@@ -139,6 +139,88 @@ test("a modal focuses the button or field with autofocus, each time it opens", a
     await page.keyboard.press("Escape");
     await expect(example.locator("dialog[open]")).toHaveCount(0);
   }
+});
+
+test("a toast from a dialog can be used while it's open, and stays when it closes", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const example = page.locator("#toast-from-a-dialog");
+  const dialog = example.locator("dialog[open]");
+  const toasts = page.locator(".klods-toast");
+
+  await example.getByRole("button", { name: "Open dialog" }).click();
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(toasts).toHaveCount(2);
+
+  // Behind the dialog, this click would never reach the toast
+  await toasts.first().getByRole("button", { name: "Dismiss" }).click();
+  await expect(toasts).toHaveCount(1);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(toasts).toHaveCount(1);
+  await expect(toasts).toBeVisible();
+});
+
+// Puts two dialogs on the page, each with a button that shows a toast. The
+// second one in the page opens first, so the first one is on top.
+async function openTwoDialogs(page: Page) {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    const buttons = document.querySelectorAll("#toast .docs-example__preview button");
+    const [upper, lower] = ["upper", "lower"].map((id, i) => {
+      const dialog = document.createElement("dialog");
+      dialog.id = id;
+      dialog.append(buttons[i]!);
+      document.body.append(dialog);
+      return dialog;
+    });
+    lower!.showModal();
+    upper!.showModal();
+    // As in Safari, where clicking a button doesn't focus it
+    (document.activeElement as HTMLElement).blur();
+    upper!.querySelector("button")!.click();
+  });
+}
+
+test("a toast goes in the dialog that's on top, and on to the next one when it closes", async ({ page }) => {
+  await openTwoDialogs(page);
+  await expect(page.locator("#upper .klods-toast")).toBeVisible();
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#upper")!.close());
+  await expect(page.locator("#lower .klods-toast")).toBeVisible();
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#lower")!.close());
+  await expect(page.locator("body > .klods-toast-region .klods-toast")).toBeVisible();
+});
+
+test("a toast outlives a dialog that's taken off the page", async ({ page }) => {
+  await openTwoDialogs(page);
+  await page.evaluate(() => document.querySelectorAll("#upper, #lower").forEach((dialog) => dialog.remove()));
+  await expect(page.locator("body > .klods-toast-region .klods-toast")).toBeVisible();
+});
+
+test("a toast that was pointed at still goes by itself after its dialog closes", async ({ page }) => {
+  await page.clock.install();
+  await openTwoDialogs(page);
+  await page.locator("#upper .klods-toast").hover();
+  await page.clock.runFor(20_000);
+  await expect(page.locator(".klods-toast")).toHaveCount(1);
+  await page.evaluate(() => document.querySelectorAll("dialog").forEach((dialog) => dialog.close()));
+  await expect(page.locator("body > .klods-toast-region .klods-toast")).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(20_000);
+  await expect(page.locator(".klods-toast")).toHaveCount(0);
+});
+
+test("a tap doesn't stop a toast from going by itself", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true });
+  const page = await context.newPage();
+  await page.clock.install();
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  await page.locator("#toast").getByRole("button", { name: "Success" }).tap();
+  await page.locator(".klods-toast__body").tap();
+  await page.clock.runFor(20_000);
+  await expect(page.locator(".klods-toast")).toHaveCount(0);
+  await context.close();
 });
 
 test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {

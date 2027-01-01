@@ -9,6 +9,8 @@ export const anchor = "nav";
 export const examples: KlodsNode[] = [
   example({
     title: "Nav",
+    description:
+      "`active` marks the link to the current page. It sets `aria-current` too, so that screen readers say so.",
     render: () =>
       nav(
         navList([

@@ -4,19 +4,69 @@ import type { ButtonProps } from "./button.js";
 import { button } from "./button.js";
 
 // showToast() appends a toast into a .klods-toast-region at the bottom of
-// <body>, creating the region on first call. The toast auto-dismisses after
-// `duration` ms (default 5 s). Dismissal plays the exit animation then
-// removes the element from the DOM.
+// <body>, creating the region on first call. The toast auto-dismisses once
+// there's been time to read it, but not while it's being pointed at or has
+// focus. Dismissal plays the exit animation then removes the element from the
+// DOM.
+//
+// Nothing outside an open modal dialog can be on top of it, or be clicked. So
+// while one is open, toasts go in a region inside it, and any that are left
+// when it closes move back out to the page.
 
 export type ToastOptions = {
   /** Visual style. Defaults to "default" (no accent border). */
   variant?: "default" | "info" | "success" | "warning" | "danger";
-  /** Auto-dismiss delay in milliseconds. Defaults to 5000. Pass 0 to keep indefinitely. */
+  /** Auto-dismiss delay in milliseconds. Defaults to 5000, or longer for a long message. Pass 0 to keep indefinitely. */
   duration?: number;
 };
 
+/** How to start each toast's wait again, for ones that go by themselves. */
+const restarts = new WeakMap<Node, () => void>();
+
+/** Whether a dialog is open on top of everything else, with the page behind it out of reach. */
+function isModal(dialogEl: HTMLDialogElement): boolean {
+  try {
+    return dialogEl.open && dialogEl.matches(":modal");
+  } catch {
+    // Browsers from before :modal don't just say no to it, they throw
+    return false;
+  }
+}
+
+/**
+ * The modal dialog that's on top, if any are open. With several, it's the one
+ * that's hit at its own middle, as the others are behind it.
+ */
+function topDialog(): HTMLDialogElement | undefined {
+  const open = [...document.querySelectorAll("dialog")].filter(isModal);
+  if (open.length < 2) return open[0];
+  const reachable = open.filter((dialogEl) => {
+    const { left, top, width, height } = dialogEl.getBoundingClientRect();
+    return dialogEl.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+  });
+  // A dialog can be inside another one, and then the inner one comes last
+  return reachable.pop() ?? open.pop();
+}
+
+/** Moves a dialog's toasts somewhere they can be seen, once it's closed or taken off the page. */
+function moveOutAfter(dialogEl: HTMLDialogElement, region: HTMLElement): void {
+  const observer = new MutationObserver(() => {
+    if (region.isConnected && isModal(dialogEl)) return;
+    observer.disconnect();
+    region.remove();
+    const toasts = [...region.childNodes];
+    if (toasts.length === 0) return;
+    getOrCreateRegion().append(...toasts);
+    // It may have moved away from the pointer, and it has lost focus
+    toasts.forEach((toastEl) => restarts.get(toastEl)?.());
+  });
+  observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+}
+
 function getOrCreateRegion(): HTMLElement {
-  const existing = document.querySelector<HTMLElement>(".klods-toast-region");
+  const dialog = topDialog();
+  const regions = [...document.querySelectorAll<HTMLElement>(".klods-toast-region")];
+  const existing = regions.find((r) => (dialog ? r.parentElement === dialog : !r.closest("dialog")));
   if (existing) return existing;
   const region = document.createElement("div");
   region.className = "klods-toast-region";
@@ -24,8 +74,49 @@ function getOrCreateRegion(): HTMLElement {
   region.setAttribute("aria-atomic", "false");
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "Notifications");
-  document.body.appendChild(region);
+  (dialog ?? document.body).appendChild(region);
+  if (dialog) moveOutAfter(dialog, region);
   return region;
+}
+
+/** Long enough to read the message, and never less than 5 seconds. */
+function readingTime(text: string): number {
+  return Math.max(5000, 4000 + text.length * 50);
+}
+
+/** Dismisses a toast after a while. The wait starts again once it's no longer pointed at, or loses focus. */
+function dismissLater(toastEl: HTMLElement, duration: number): void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let pointedAt = false;
+  let focused = false;
+
+  const wait = () => {
+    clearTimeout(timer);
+    if (!pointedAt && !focused) timer = setTimeout(() => dismissToast(toastEl), duration);
+  };
+  // Not mouseenter: after a tap, mouseleave only comes once something else is
+  // tapped. A finger leaves when it's lifted.
+  toastEl.addEventListener("pointerenter", () => {
+    pointedAt = true;
+    wait();
+  });
+  toastEl.addEventListener("pointerleave", () => {
+    pointedAt = false;
+    wait();
+  });
+  toastEl.addEventListener("focusin", () => {
+    focused = true;
+    wait();
+  });
+  toastEl.addEventListener("focusout", () => {
+    focused = false;
+    wait();
+  });
+  restarts.set(toastEl, () => {
+    pointedAt = focused = false;
+    wait();
+  });
+  wait();
 }
 
 function dismissToast(toastEl: HTMLElement): void {
@@ -51,7 +142,8 @@ function dismissToast(toastEl: HTMLElement): void {
 
 /**
  * Display a transient notification toast. Creates a `.klods-toast-region`
- * at the bottom-right of the viewport on first call.
+ * at the bottom-right of the viewport on first call. While a modal dialog is
+ * open, the toast is shown on top of it.
  *
  * @example
  * showToast("File saved.")
@@ -62,7 +154,7 @@ export function showToast(message: KlodsChild | KlodsChild[]): void;
 export function showToast(options: ToastOptions, message: KlodsChild | KlodsChild[]): void;
 export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: KlodsChild | KlodsChild[]): void {
   const [options, message] = normalizeArgs<ToastOptions>(a, b);
-  const { variant = "default", duration = 5000 } = options;
+  const { variant = "default" } = options;
 
   const region = getOrCreateRegion();
 
@@ -88,9 +180,8 @@ export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: Klods
 
   region.appendChild(toastEl);
 
-  if (duration > 0) {
-    setTimeout(() => dismissToast(toastEl), duration);
-  }
+  const duration = options.duration ?? readingTime(body.textContent ?? "");
+  if (duration > 0) dismissLater(toastEl, duration);
 }
 
 /**
@@ -98,7 +189,11 @@ export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: Klods
  * Useful for cleanup in docs previews or test environments.
  */
 export function clearToasts(): void {
-  document.querySelectorAll<HTMLElement>(".klods-toast-region").forEach((r) => r.remove());
+  document.querySelectorAll<HTMLElement>(".klods-toast-region").forEach((r) => {
+    // Emptied too, or a dialog's toasts would be moved out to the page
+    r.replaceChildren();
+    r.remove();
+  });
 }
 
 export type ToastTriggerProps = {
@@ -106,7 +201,7 @@ export type ToastTriggerProps = {
   message?: KlodsChild | KlodsChild[];
   /** Visual style of the toast. Defaults to "default". */
   toastVariant?: ToastOptions["variant"];
-  /** Auto-dismiss delay in ms. Pass 0 to keep indefinitely. Defaults to 5000. */
+  /** Auto-dismiss delay in ms. Pass 0 to keep indefinitely. Defaults to 5000, or longer for a long message. */
   duration?: number;
 };
 
@@ -123,12 +218,19 @@ export function toastTrigger(
   a?: (ToastTriggerProps & ButtonProps & KlodsAttrs) | KlodsChild | KlodsChild[] | null,
   b?: KlodsChild | KlodsChild[]
 ): KlodsNode {
-  const [{ message, toastVariant = "default", duration = 5000, ...buttonProps }, children] = normalizeArgs<
+  const [{ message, toastVariant = "default", duration, ...buttonProps }, children] = normalizeArgs<
     ToastTriggerProps & ButtonProps & KlodsAttrs
   >(a, b);
   const msg = message ?? children;
   return button(
-    { ...buttonProps, onClick: () => showToast({ variant: toastVariant, duration }, msg as KlodsChild | KlodsChild[]) },
+    {
+      ...buttonProps,
+      onClick: () =>
+        showToast(
+          { variant: toastVariant, ...(duration === undefined ? {} : { duration }) },
+          msg as KlodsChild | KlodsChild[]
+        ),
+    },
     children
   );
 }

@@ -21,7 +21,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Button sizes",
     description:
-      "`size` makes a button smaller or larger. A small one fits beside text or in a card's footer; a large one is easy to tap, for the main thing to do on a phone.",
+      "`size` makes a button smaller or larger. A small one fits beside text or in a card's footer; a large one is for the main thing to do. On touch screens, they're all at least 44px high, so that they're easy to tap.",
     render: () =>
       stack({ gap: 4 }, [
         cluster({ align: "center" }, [

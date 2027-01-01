@@ -40,6 +40,15 @@
     font-size: var(--klods-font-size-lg);
   }
 
+  // Easier to press with a finger, as form fields are. It goes by the pointer,
+  // so that buttons stay compact in a small window on a computer.
+  @media (pointer: coarse) {
+    .klods-button {
+      min-width: 2.75rem; // ~44px
+      min-height: 2.75rem;
+    }
+  }
+
   .klods-button--primary {
     background: var(--klods-color-accent);
     color: var(--klods-color-accent-fg);
