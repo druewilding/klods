@@ -1,5 +1,27 @@
 # Changelog
 
+## [4.6.0](https://github.com/druewilding/klods/compare/klods-js-v4.5.0...klods-js-v4.6.0) (2027-01-01)
+
+
+### Features
+
+* Add a copy button, which says when it has copied ([#231](https://github.com/druewilding/klods/issues/231)) ([2f1ccfd](https://github.com/druewilding/klods/commit/2f1ccfd1289a27e6f9aaf3ef9426f86cd56f19f4))
+* Add a switch that saves itself, segmented links and quieter details ([#224](https://github.com/druewilding/klods/issues/224)) ([82cbe1e](https://github.com/druewilding/klods/commit/82cbe1eebff2a0d444bafadeb478ffdd54de47ed))
+* Add chart colors for each theme, and bar charts ([#225](https://github.com/druewilding/klods/issues/225)) ([e2949e7](https://github.com/druewilding/klods/commit/e2949e756705a0ee19657583d8fbf1de9b8cd58e))
+* Add chat bubbles, for showing a conversation ([#232](https://github.com/druewilding/klods/issues/232)) ([cb3af63](https://github.com/druewilding/klods/commit/cb3af63da50ecccc155318b3b7a8adaf4ecd144d))
+* Add column charts, line charts and sparklines ([#227](https://github.com/druewilding/klods/issues/227)) ([4e5d9b5](https://github.com/druewilding/klods/commit/4e5d9b5ee488fd621e5c41f0175252e6eaf5cdd0))
+* Add donut charts, with a list beside them ([#226](https://github.com/druewilding/klods/issues/226)) ([b8b0f77](https://github.com/druewilding/klods/commit/b8b0f77c02e7bd75dd5c2c34993bccf5a2ae4e0e))
+* Add emoji avatars, with soft colors that match charts ([#228](https://github.com/druewilding/klods/issues/228)) ([ea48d02](https://github.com/druewilding/klods/commit/ea48d02bbf98b175c59a7775b99f7e44cbaa1d18))
+* Add empty states, for a page with nothing in it ([#229](https://github.com/druewilding/klods/issues/229)) ([523ad17](https://github.com/druewilding/klods/commit/523ad1720b59eaff3fe9461c663abf173979b6fc))
+* Add navigation along the bottom for phones, and close the sidebar with Escape ([#223](https://github.com/druewilding/klods/issues/223)) ([3b1f2af](https://github.com/druewilding/klods/commit/3b1f2af0a3db9c1719d909ab29403cdb3cb48ee1))
+* Add numbers that line up, big numbers, readable status text, second lines in lists and grouped options ([#222](https://github.com/druewilding/klods/issues/222)) ([8cf9efb](https://github.com/druewilding/klods/commit/8cf9efb420497982229fa93e3a574160a449627a))
+* Add pagination, for moving through a long list ([#230](https://github.com/druewilding/klods/issues/230)) ([73bfe08](https://github.com/druewilding/klods/commit/73bfe08437e407e471ffd8953f53304f6ab7ad8f))
+
+
+### Bug Fixes
+
+* Keep toasts while they're being read, mark current links and make buttons easier to tap ([#221](https://github.com/druewilding/klods/issues/221)) ([4e0e21a](https://github.com/druewilding/klods/commit/4e0e21a7d2541172a6e8bfb0cc6bf818f3b4f9bf))
+
 ## [4.5.0](https://github.com/druewilding/klods/compare/klods-js-v4.4.1...klods-js-v4.5.0) (2026-12-29)
 
 
