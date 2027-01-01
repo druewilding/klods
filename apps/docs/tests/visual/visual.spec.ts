@@ -141,6 +141,27 @@ test("a modal focuses the button or field with autofocus, each time it opens", a
   }
 });
 
+test("a toast from a dialog can be used while it's open, and stays when it closes", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const example = page.locator("#toast-from-a-dialog");
+  const dialog = example.locator("dialog[open]");
+  const toasts = page.locator(".klods-toast");
+
+  await example.getByRole("button", { name: "Open dialog" }).click();
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(toasts).toHaveCount(2);
+
+  // Behind the dialog, this click would never reach the toast
+  await toasts.first().getByRole("button", { name: "Dismiss" }).click();
+  await expect(toasts).toHaveCount(1);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(toasts).toHaveCount(1);
+  await expect(toasts).toBeVisible();
+});
+
 test("a right-click menu opens at the click, with its submenu beside it", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 480 });
   await page.goto("/klods/docs/#menu-right-click", { waitUntil: "networkidle" });

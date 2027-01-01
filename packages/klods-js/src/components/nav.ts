@@ -1,6 +1,7 @@
 import type { KlodsAttrs, KlodsChild } from "../core.js";
 import { builder, el, KlodsNode, normalizeArgs } from "../core.js";
 import { menuIcon } from "../icons.js";
+import { withAriaCurrent } from "./_utils.js";
 
 export const nav = builder({ tag: "nav", base: "klods-nav" });
 export const navList = builder({ tag: "ul", base: "klods-nav__list" });
@@ -41,6 +42,7 @@ export function toggleNav(targetEl: HTMLElement): void {
 
 export type NavLinkProps = {
   href?: string;
+  /** Marks the link to the current page, for screen readers too. */
   active?: boolean;
 };
 const navLinkBuilder = builder<NavLinkProps>({
@@ -56,5 +58,5 @@ export function navLink(
 ): KlodsNode {
   const [props, children] = normalizeArgs<NavLinkProps & KlodsAttrs>(a, b);
   // Wrap each link in <li> so it's idiomatic inside <ul class="klods-nav__list">.
-  return el("li", {}, [navLinkBuilder(props, children)]);
+  return el("li", {}, [navLinkBuilder(withAriaCurrent(props), children)]);
 }

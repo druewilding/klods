@@ -121,6 +121,58 @@ describe("showToast / clearToasts", () => {
     expect(toast.isConnected).toBe(true);
   });
 
+  it("stays longer for a long message", () => {
+    vi.useFakeTimers();
+    showToast("x".repeat(100)); // 4 s, and 50 ms for each character
+    const toast = getToasts()[0]!;
+    vi.advanceTimersByTime(8999);
+    expect(toast.hasAttribute("data-dismissing")).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(toast.hasAttribute("data-dismissing")).toBe(true);
+    vi.useRealTimers();
+  });
+
+  it("stays for 5 seconds with a short message", () => {
+    vi.useFakeTimers();
+    showToast("Saved.");
+    const toast = getToasts()[0]!;
+    vi.advanceTimersByTime(4999);
+    expect(toast.hasAttribute("data-dismissing")).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(toast.hasAttribute("data-dismissing")).toBe(true);
+    vi.useRealTimers();
+  });
+
+  it.each([
+    ["pointed at", "mouseenter", "mouseleave"],
+    ["focused", "focusin", "focusout"],
+  ])("waits while it's %s, then starts again", (_, start, stop) => {
+    vi.useFakeTimers();
+    showToast({ duration: 1000 }, "Wait");
+    const toast = getToasts()[0]!;
+    toast.dispatchEvent(new Event(start));
+    vi.advanceTimersByTime(60_000);
+    expect(toast.hasAttribute("data-dismissing")).toBe(false);
+    toast.dispatchEvent(new Event(stop));
+    vi.advanceTimersByTime(999);
+    expect(toast.hasAttribute("data-dismissing")).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(toast.hasAttribute("data-dismissing")).toBe(true);
+    vi.useRealTimers();
+  });
+
+  it("keeps waiting if it's still focused when the pointer leaves", () => {
+    vi.useFakeTimers();
+    showToast({ duration: 1000 }, "Wait");
+    const toast = getToasts()[0]!;
+    toast.dispatchEvent(new Event("mouseenter"));
+    toast.dispatchEvent(new Event("focusin"));
+    toast.dispatchEvent(new Event("mouseleave"));
+    vi.advanceTimersByTime(60_000);
+    expect(toast.hasAttribute("data-dismissing")).toBe(false);
+    vi.useRealTimers();
+  });
+
   it("clearToasts() removes the region entirely", () => {
     showToast("First");
     showToast("Second");

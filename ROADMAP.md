@@ -205,6 +205,19 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ---
 
+## Phase 12 — Amounts and charts, from Tuppence
+
+[Tuppence](https://tuppence.druewilding.com/), a money tracker, worked around a few things in klods and made pieces of its own. They're moving into klods.
+
+1. ✅ **Toasts that wait for you** — they stay while you point at them or while something in them has focus, and longer messages stay longer. While a modal dialog is open, they're shown on top of it instead of behind it.
+2. ✅ **Current links for screen readers** — `active` on `navLink` and `tocLink` sets `aria-current` too.
+3. ✅ **Buttons for fingers** — at least 44px high on touch screens, where form fields are too.
+4. **Amounts and lists** — numbers that line up, big numbers, text in a status color, a quieter second line in list items, and groups in a select.
+5. **Navigation along the bottom** — a few main pages within reach of a thumb on a phone, with the sidebar for the rest.
+6. **Charts** — colors for each theme, doughnuts, bars, columns and sparklines, drawn without JavaScript.
+
+---
+
 ## Phase 10 — Docs site (done ✅)
 
 1. ✅ **Landing page** at [druewilding.com/klods](https://www.druewilding.com/klods/) — what klods is, a live demo app made of klods pieces, which its code puts together a piece at a time and then shows in each theme, three ways to build, where klods is used, and how to contribute.
@@ -215,8 +228,9 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
-2. **Maybe later:**
+1. **The rest of phase 12** — amounts and lists first, then navigation along the bottom, then charts.
+2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
    - A flush ghost button, whose text lines up with the page's edge, for back links
@@ -266,3 +280,4 @@ The lowest-risk, highest-leverage path from here:
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
 | 11 (step by step)       | ✅ done (progress, button sizes, clickable card, eyebrow, step list, ghost danger, text utilities)                    |
+| 12 (amounts and charts) | started — toasts, current links and buttons for fingers done; amounts, navigation along the bottom and charts to come |

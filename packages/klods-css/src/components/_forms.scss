@@ -372,8 +372,9 @@
   }
 
   // ── Mobile form tap targets ────────────────────────────────────────────
-  // WCAG 2.5.8 requires a minimum 24×24px target; aim for ~44px on touch screens.
-  @media (max-width: #{t.$klods-bp-md}) {
+  // WCAG 2.5.8 requires a minimum 24×24px target; aim for ~44px on touch screens,
+  // which can be as large as a tablet.
+  @media (max-width: #{t.$klods-bp-md}), (pointer: coarse) {
     .klods-input,
     .klods-select {
       min-height: 2.75rem; // ~44px

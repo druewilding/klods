@@ -4,19 +4,32 @@ import type { ButtonProps } from "./button.js";
 import { button } from "./button.js";
 
 // showToast() appends a toast into a .klods-toast-region at the bottom of
-// <body>, creating the region on first call. The toast auto-dismisses after
-// `duration` ms (default 5 s). Dismissal plays the exit animation then
-// removes the element from the DOM.
+// <body>, creating the region on first call. The toast auto-dismisses once
+// there's been time to read it, but not while it's being pointed at or has
+// focus. Dismissal plays the exit animation then removes the element from the
+// DOM.
+//
+// Nothing outside an open modal dialog can be on top of it, or be clicked. So
+// while one is open, toasts go in a region inside it, and any that are left
+// when it closes move back out to the page.
 
 export type ToastOptions = {
   /** Visual style. Defaults to "default" (no accent border). */
   variant?: "default" | "info" | "success" | "warning" | "danger";
-  /** Auto-dismiss delay in milliseconds. Defaults to 5000. Pass 0 to keep indefinitely. */
+  /** Auto-dismiss delay in milliseconds. Defaults to 5000, or longer for a long message. Pass 0 to keep indefinitely. */
   duration?: number;
 };
 
+/** The modal dialog that's on top, if any are open. It's the one with focus, as the others can't have it. */
+function topDialog(): HTMLDialogElement | undefined {
+  const open = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].filter((d) => d.matches(":modal"));
+  return open.filter((d) => d.contains(document.activeElement)).pop() ?? open.pop();
+}
+
 function getOrCreateRegion(): HTMLElement {
-  const existing = document.querySelector<HTMLElement>(".klods-toast-region");
+  const dialog = topDialog();
+  const regions = [...document.querySelectorAll<HTMLElement>(".klods-toast-region")];
+  const existing = regions.find((r) => (dialog ? r.parentElement === dialog : !r.closest("dialog")));
   if (existing) return existing;
   const region = document.createElement("div");
   region.className = "klods-toast-region";
@@ -24,8 +37,52 @@ function getOrCreateRegion(): HTMLElement {
   region.setAttribute("aria-atomic", "false");
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", "Notifications");
-  document.body.appendChild(region);
+  (dialog ?? document.body).appendChild(region);
+  dialog?.addEventListener(
+    "close",
+    () => {
+      // clearToasts() may have taken it away already
+      if (region.parentNode !== dialog) return;
+      region.remove();
+      if (region.hasChildNodes()) getOrCreateRegion().append(...region.childNodes);
+    },
+    { once: true }
+  );
   return region;
+}
+
+/** Long enough to read the message, and never less than 5 seconds. */
+function readingTime(text: string): number {
+  return Math.max(5000, 4000 + text.length * 50);
+}
+
+/** Dismisses a toast after a while. The wait starts again once it's no longer pointed at, or loses focus. */
+function dismissLater(toastEl: HTMLElement, duration: number): void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let pointedAt = false;
+  let focused = false;
+
+  const wait = () => {
+    clearTimeout(timer);
+    if (!pointedAt && !focused) timer = setTimeout(() => dismissToast(toastEl), duration);
+  };
+  toastEl.addEventListener("mouseenter", () => {
+    pointedAt = true;
+    wait();
+  });
+  toastEl.addEventListener("mouseleave", () => {
+    pointedAt = false;
+    wait();
+  });
+  toastEl.addEventListener("focusin", () => {
+    focused = true;
+    wait();
+  });
+  toastEl.addEventListener("focusout", () => {
+    focused = false;
+    wait();
+  });
+  wait();
 }
 
 function dismissToast(toastEl: HTMLElement): void {
@@ -51,7 +108,8 @@ function dismissToast(toastEl: HTMLElement): void {
 
 /**
  * Display a transient notification toast. Creates a `.klods-toast-region`
- * at the bottom-right of the viewport on first call.
+ * at the bottom-right of the viewport on first call. While a modal dialog is
+ * open, the toast is shown on top of it.
  *
  * @example
  * showToast("File saved.")
@@ -62,7 +120,7 @@ export function showToast(message: KlodsChild | KlodsChild[]): void;
 export function showToast(options: ToastOptions, message: KlodsChild | KlodsChild[]): void;
 export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: KlodsChild | KlodsChild[]): void {
   const [options, message] = normalizeArgs<ToastOptions>(a, b);
-  const { variant = "default", duration = 5000 } = options;
+  const { variant = "default" } = options;
 
   const region = getOrCreateRegion();
 
@@ -88,9 +146,8 @@ export function showToast(a: ToastOptions | KlodsChild | KlodsChild[], b?: Klods
 
   region.appendChild(toastEl);
 
-  if (duration > 0) {
-    setTimeout(() => dismissToast(toastEl), duration);
-  }
+  const duration = options.duration ?? readingTime(body.textContent ?? "");
+  if (duration > 0) dismissLater(toastEl, duration);
 }
 
 /**
@@ -106,7 +163,7 @@ export type ToastTriggerProps = {
   message?: KlodsChild | KlodsChild[];
   /** Visual style of the toast. Defaults to "default". */
   toastVariant?: ToastOptions["variant"];
-  /** Auto-dismiss delay in ms. Pass 0 to keep indefinitely. Defaults to 5000. */
+  /** Auto-dismiss delay in ms. Pass 0 to keep indefinitely. Defaults to 5000, or longer for a long message. */
   duration?: number;
 };
 
@@ -123,12 +180,19 @@ export function toastTrigger(
   a?: (ToastTriggerProps & ButtonProps & KlodsAttrs) | KlodsChild | KlodsChild[] | null,
   b?: KlodsChild | KlodsChild[]
 ): KlodsNode {
-  const [{ message, toastVariant = "default", duration = 5000, ...buttonProps }, children] = normalizeArgs<
+  const [{ message, toastVariant = "default", duration, ...buttonProps }, children] = normalizeArgs<
     ToastTriggerProps & ButtonProps & KlodsAttrs
   >(a, b);
   const msg = message ?? children;
   return button(
-    { ...buttonProps, onClick: () => showToast({ variant: toastVariant, duration }, msg as KlodsChild | KlodsChild[]) },
+    {
+      ...buttonProps,
+      onClick: () =>
+        showToast(
+          { variant: toastVariant, ...(duration === undefined ? {} : { duration }) },
+          msg as KlodsChild | KlodsChild[]
+        ),
+    },
     children
   );
 }
