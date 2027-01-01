@@ -10,10 +10,13 @@ type Triple = [number, number, number];
 
 const css = compile(fileURLToPath(new URL("../../../packages/klods-css/src/klods.scss", import.meta.url))).css;
 
-// A theme can set a token twice, first from the light theme it builds on: the last one counts
+// A theme can set a token twice, first from the light theme it builds on: the
+// last one counts. One that points at another token gives that one's color.
 function token(theme: string, name: string): string {
   const rule = css.split(`[data-theme=${theme}] {`)[1]!.split("}")[0]!;
-  return [...rule.matchAll(new RegExp(`${name}:\\s*(#[0-9a-f]{6});`, "g"))].at(-1)![1]!;
+  const value = [...rule.matchAll(new RegExp(`${name}:\\s*([^;]+);`, "g"))].at(-1)![1]!;
+  const other = value.match(/^var\((--[\w-]+)\)$/)?.[1];
+  return other ? token(theme, other) : value;
 }
 
 const times = (rows: Triple[], [a, b, c]: Triple) => rows.map(([x, y, z]) => x * a + y * b + z * c) as Triple;
@@ -82,6 +85,7 @@ function contrast(a: string, b: string): number {
 }
 
 const COLORS = ["1", "2", "3", "4", "5", "6", "7"];
+const STATUSES = ["success", "warning", "danger", "info"];
 
 // Which can touch in a ring of any size: each and the next, the last and the
 // first, and any of them and the rest
@@ -100,11 +104,23 @@ describe.each(["light", "dark", "playful", "brutalist"])("chart colors in the %s
     expect(tooClose.filter(({ apart }) => apart < enough)).toEqual([]);
   });
 
-  it("show on the page and on a card", () => {
-    for (const background of [token(theme, "--klods-color-bg"), token(theme, "--klods-color-surface")]) {
-      for (const name of COLORS) expect(contrast(color(name), background), name).toBeGreaterThanOrEqual(3);
-      // The rest is meant to be quieter
-      expect(contrast(color("rest"), background), "rest").toBeGreaterThanOrEqual(2.25);
+  // Color 1 is what most charts are drawn in, so a bar that's gone over has to
+  // stand out from it
+  it.each(STATUSES)("%s can be told apart from color 1", (status) => {
+    for (const [name, seeing] of Object.entries(SEEING)) {
+      // Tritanopia is very rare, and there aren't enough colors to go around
+      const enough = name === "full color vision" ? 15 : name === "tritanopia" ? 6 : 8;
+      expect(difference(color("1"), color(status), seeing), name).toBeGreaterThanOrEqual(enough);
     }
+  });
+
+  // The last is the track behind a bar
+  it.each(["bg", "surface", "surface-2"])("show on --klods-color-%s", (name) => {
+    const background = token(theme, `--klods-color-${name}`);
+    for (const shown of [...COLORS, ...STATUSES]) {
+      expect(contrast(color(shown), background), shown).toBeGreaterThanOrEqual(3);
+    }
+    // The rest is meant to be quieter
+    expect(contrast(color("rest"), background), "rest").toBeGreaterThanOrEqual(2.25);
   });
 });

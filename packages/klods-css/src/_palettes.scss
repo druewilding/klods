@@ -19,6 +19,10 @@
 // people who see colors differently. A test in apps/docs checks that, so run
 // it after changing one, or their order. Light and dark have the same hues in
 // the same places, so nothing changes color with the theme.
+//
+// --klods-chart-success, -warning, -danger and -info are the theme's status
+// colors, or one close to it where that looks too much like color 1, which
+// most charts are drawn in.
 
 // ── Light ─────────────────────────────────────────────────────────────────
 @mixin light-colors {
@@ -63,6 +67,8 @@
   --klods-chart-6: #0e92a9;
   --klods-chart-7: #da5a11;
   --klods-chart-rest: #55575e;
+  --klods-chart-warning: #d06d0a;
+  --klods-chart-info: #0e92a9;
 }
 
 // ── Dark ──────────────────────────────────────────────────────────────────
@@ -108,6 +114,8 @@
   --klods-chart-6: #4dc9cf;
   --klods-chart-7: #f97e1b;
   --klods-chart-rest: #6b6e79;
+  --klods-chart-warning: var(--klods-color-warning);
+  --klods-chart-info: #1fbdf2;
 }
 
 // ── Derived tokens ────────────────────────────────────────────────────────
@@ -131,6 +139,8 @@
   --klods-button-radius: var(--klods-radius-sm);
   --klods-badge-bg: var(--klods-color-surface-2);
   --klods-badge-fg: var(--klods-color-fg);
+  --klods-chart-success: var(--klods-color-success);
+  --klods-chart-danger: var(--klods-color-danger);
   --klods-status-dot: var(--klods-color-muted);
   --klods-modal-bg: var(--klods-color-surface);
   --klods-modal-radius: var(--klods-radius-lg);

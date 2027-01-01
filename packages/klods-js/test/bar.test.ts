@@ -58,6 +58,17 @@ describe("barList", () => {
     expect(html).toContain('__mark" x="100%"');
   });
 
+  it("draws the other bars when a value or mark isn't a number", () => {
+    const html = barList({
+      items: [
+        { label: "Apples", value: 8 },
+        { label: "Pears", value: NaN, amount: "?" },
+        { label: "Plums", value: 4, mark: NaN },
+      ],
+    }).toString();
+    expect([...html.matchAll(/__fill" width="([^"]+)"/g)].map((match) => match[1])).toEqual(["100%", "0%", "50%"]);
+  });
+
   it("uses max as the scale, and a color for the whole list", () => {
     const html = barList({ max: 10, color: 2, items: [{ label: "Apples", value: 5, color: 4 }] }).toString();
     expect(html).toContain('<ul class="klods-bar-list klods-chart-color-2">');

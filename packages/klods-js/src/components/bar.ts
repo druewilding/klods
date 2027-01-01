@@ -79,7 +79,8 @@ export type BarListProps = {
  */
 export function barList(props: BarListProps & KlodsAttrs): KlodsNode {
   const { items, max, color, class: extraClass, ...rest } = props;
-  const scale = max ?? items.reduce((most, item) => Math.max(most, item.value, item.mark ?? 0), 0);
+  // One that isn't a number is only missing its own bar
+  const scale = max ?? Math.max(0, ...items.flatMap((item) => [item.value, item.mark ?? 0]).filter(Number.isFinite));
 
   const rows = items.map((item) => {
     const { label, value, amount = value, note, href, color: ownColor, mark, class: itemClass, ...itemRest } = item;

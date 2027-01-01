@@ -85,13 +85,17 @@
     --klods-code-title: #9333ea;
 
     --klods-chart-1: #c4206e;
-    --klods-chart-2: #008ba2;
-    --klods-chart-3: #e0621e;
-    --klods-chart-4: #1155a5;
-    --klods-chart-5: #895e15;
-    --klods-chart-6: #399a36;
-    --klods-chart-7: #521ed5;
-    --klods-chart-rest: #a19da0;
+    --klods-chart-2: #007487;
+    --klods-chart-3: #923b09;
+    --klods-chart-4: #297fd5;
+    --klods-chart-5: #8b7809;
+    --klods-chart-6: #814bf6;
+    --klods-chart-7: #286035;
+    --klods-chart-rest: #a68fa3;
+    --klods-chart-success: #286035;
+    --klods-chart-warning: #e34b14;
+    --klods-chart-danger: #7f0d0d;
+    --klods-chart-info: #7c3aed;
   }
 
   [data-theme="brutalist"] {
@@ -140,6 +144,11 @@
     --klods-chart-6: #e739a3;
     --klods-chart-7: #2087e0;
     --klods-chart-rest: #5a5a5a;
+    // The status colors are all black here, which says nothing in a chart
+    --klods-chart-success: #119c5b;
+    --klods-chart-warning: #b4820b;
+    --klods-chart-danger: #be0100;
+    --klods-chart-info: #2087e0;
 
     --klods-tabs-active: var(--klods-color-fg);
     --klods-breadcrumb-link: var(--klods-color-fg);

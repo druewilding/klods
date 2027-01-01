@@ -11,7 +11,7 @@
   // For when the color means something, like being over budget
   @each $status in (success, warning, danger, info) {
     .klods-chart-color-#{$status} {
-      --klods-chart-color: var(--klods-color-#{$status});
+      --klods-chart-color: var(--klods-chart-#{$status});
     }
   }
 }
