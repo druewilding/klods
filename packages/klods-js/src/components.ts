@@ -14,6 +14,7 @@ export * from "./components/chart-color.js";
 export * from "./components/chart-list.js";
 export * from "./components/code.js";
 export * from "./components/column-chart.js";
+export * from "./components/copy-button.js";
 export * from "./components/details.js";
 export * from "./components/dl.js";
 export * from "./components/donut.js";

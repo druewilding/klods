@@ -1,8 +1,8 @@
 /**
  * klods.js — interactive helpers for vanilla HTML pages.
  *
- * A tiny companion to klods-css that wires up sidebar and nav toggling
- * without requiring a build step or klods-js.
+ * A tiny companion to klods-css that wires up sidebar and nav toggling,
+ * and copy buttons, without requiring a build step or klods-js.
  *
  * Usage:
  *   <script src="https://unpkg.com/klods-css/dist/klods.js"></script>
@@ -10,6 +10,7 @@
  * The helpers are exposed on `window.klods`:
  *   klods.toggleSidebar(buttonEl)
  *   klods.toggleNav(buttonEl)
+ *   klods.copyText(buttonEl)
  */
 (function (global) {
   "use strict";
@@ -115,5 +116,110 @@
     }
   }
 
-  global.klods = { toggleSidebar: toggleSidebar, toggleNav: toggleNav };
+  // How long a button says "Copied" for, in milliseconds
+  var SAYS_SO_FOR = 2000;
+  var copyTimers = new WeakMap();
+
+  // The way from before navigator.clipboard, which is only there on HTTPS and
+  // localhost. It copies what's selected.
+  function copySelected() {
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    }
+  }
+
+  function copyTheOlderWay(text, sourceEl, isField, buttonEl) {
+    var copied;
+    if (sourceEl) {
+      if (isField) {
+        sourceEl.focus();
+        sourceEl.select();
+      } else {
+        getSelection().selectAllChildren(sourceEl);
+      }
+      copied = copySelected();
+      // Left selected if this didn't work either, ready to copy by hand
+      if (copied) {
+        getSelection().removeAllRanges();
+        buttonEl.focus();
+      }
+      return copied;
+    }
+    var fieldEl = document.createElement("textarea");
+    fieldEl.value = text;
+    fieldEl.readOnly = true;
+    fieldEl.className = "klods-sr-only";
+    // Beside the button, as nothing outside an open dialog can have the focus
+    buttonEl.after(fieldEl);
+    fieldEl.select();
+    copied = copySelected();
+    fieldEl.remove();
+    buttonEl.focus();
+    return copied;
+  }
+
+  // Changes inside a button aren't always read out by screen readers, so it's
+  // said from the end of the page, or of an open dialog
+  function announce(buttonEl, words) {
+    var placeEl = buttonEl.closest("dialog") || document.body;
+    var statusEl = placeEl.querySelector(":scope > [data-copy-status]");
+    if (!statusEl) {
+      statusEl = document.createElement("div");
+      statusEl.className = "klods-sr-only";
+      statusEl.setAttribute("role", "status");
+      statusEl.setAttribute("data-copy-status", "");
+      placeEl.append(statusEl);
+    }
+    statusEl.textContent = "";
+    // It's only read out if it changes after it's on the page
+    setTimeout(function () {
+      statusEl.textContent = words;
+    }, 100);
+  }
+
+  /**
+   * Copy some text, and say so on the button for a moment.
+   * Pass a .klods-copy-button, with the text in its data-copy-text, or the id
+   * of something on the page in its data-copy-from. If copying isn't allowed,
+   * what's on the page is selected instead.
+   * Gives a promise of whether it worked. copyText in klods-js does the same,
+   * so change them together.
+   */
+  function copyText(buttonEl) {
+    var from = buttonEl.getAttribute("data-copy-from");
+    var sourceEl = from === null ? null : document.getElementById(from);
+    var isField = !!sourceEl && /^(INPUT|TEXTAREA)$/.test(sourceEl.tagName);
+    var text = sourceEl ? (isField ? sourceEl.value : sourceEl.textContent) : buttonEl.getAttribute("data-copy-text");
+    if (text === null) return Promise.resolve(false);
+
+    return new Promise(function (resolve) {
+      resolve(navigator.clipboard.writeText(text));
+    })
+      .then(
+        function () {
+          return true;
+        },
+        function () {
+          return copyTheOlderWay(text, sourceEl, isField, buttonEl);
+        }
+      )
+      .then(function (copied) {
+        var state = copied ? "copied" : "failed";
+        var wordsEl = buttonEl.querySelector(".klods-copy-button__" + state);
+        buttonEl.setAttribute("data-copy-state", state);
+        announce(buttonEl, wordsEl ? wordsEl.textContent : "");
+        clearTimeout(copyTimers.get(buttonEl));
+        copyTimers.set(
+          buttonEl,
+          setTimeout(function () {
+            buttonEl.removeAttribute("data-copy-state");
+          }, SAYS_SO_FOR)
+        );
+        return copied;
+      });
+  }
+
+  global.klods = { toggleSidebar: toggleSidebar, toggleNav: toggleNav, copyText: copyText };
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this);
