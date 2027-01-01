@@ -1,5 +1,18 @@
 import type { KlodsNode } from "klods-js";
-import { avatar, barList, button, chat, chatBubble, chatNote, cluster, link, p, progress, typingDots } from "klods-js";
+import {
+  avatar,
+  barList,
+  button,
+  chat,
+  chatBubble,
+  chatNote,
+  cluster,
+  columnChart,
+  link,
+  p,
+  strong,
+  typingDots,
+} from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -36,7 +49,10 @@ export const examples: KlodsNode[] = [
           { name: "Snail", avatar: avatar({ emoji: "🐌", color: 4 }), color: 4, footer: "9:02" },
           "Me! Setting off now."
         ),
-        chatBubble({ you: true, footer: "9:03 · Read" }, "I'll bring the lemonade 🍋"),
+        chatBubble(
+          { you: true, avatar: avatar({ emoji: "🦊", color: 7 }), footer: "9:03 · Read" },
+          "I'll bring the lemonade 🍋"
+        ),
         chatNote("Thursday"),
         chatBubble(
           { name: "Snail", avatar: avatar({ emoji: "🐌", color: 4 }), color: 4, footer: "16:47" },
@@ -58,12 +74,42 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
-    title: "Chat — with other pieces in it",
+    title: "Chat — with a chart",
     description:
-      'A bubble can hold any other klods pieces, like links, buttons or a chart. With more than words in it, a bubble of yours gets a lighter color, so that everything in it is easy to see. In a chat that changes while people are reading, put it in an element with `role="log"`, so screen readers say what\'s new.',
+      "For an AI assistant that answers with more than words. A chart takes all the room a bubble can have, and pointing at a column still says how much it is.",
     render: () =>
       chat([
-        chatBubble({ you: true }, "Who ate all the cookies?"),
+        chatBubble({ you: true }, "How much tea did I drink last week?"),
+        chatBubble({ name: "Tea bot", avatar: avatar({ emoji: "🤖", color: 6 }) }, [
+          p(["You had ", strong("27 cups"), ". Most days it was 3 or 4, but Thursday got a little out of hand."]),
+          columnChart({
+            label: "Cups of tea each day",
+            items: [
+              { label: "Mon", value: 3, amount: "3 cups" },
+              { label: "Tue", value: 4, amount: "4 cups" },
+              { label: "Wed", value: 3, amount: "3 cups" },
+              { label: "Thu", value: 9, amount: "9 cups", color: 7 },
+              { label: "Fri", value: 4, amount: "4 cups" },
+              { label: "Sat", value: 2, amount: "2 cups" },
+              { label: "Sun", value: 2, amount: "2 cups" },
+            ],
+          }),
+        ]),
+        chatBubble({ you: true }, "What happened on Thursday?"),
+        chatBubble(
+          { name: "Tea bot", nameHidden: true, avatar: avatar({ emoji: "🤖", color: 6 }) },
+          "Your calendar says “Quick chat about the printer”. It lasted six hours."
+        ),
+      ]),
+  }),
+
+  example({
+    title: "Chat — with other pieces in it",
+    description:
+      'A bubble can hold any other klods pieces, like links, buttons or a chart. For a few messages in a row, give only the last one the `avatar`, and the others line up with it. In a chat that changes while people are reading, put it in an element with `role="log"`, so screen readers say what\'s new.',
+    render: () =>
+      chat([
+        chatBubble({ you: true, avatar: avatar({ emoji: "😇", color: 5 }) }, "Who ate all the cookies?"),
         chatBubble({ name: "Cookie jar", avatar: avatar({ emoji: "🍪", color: 7 }) }, [
           p("I've counted the crumbs. It isn't looking good for you."),
           barList({
@@ -80,10 +126,7 @@ export const examples: KlodsNode[] = [
           ]),
         ]),
         chatBubble({ you: true }, ["Bake more. I have ", link({ href: "#" }, "a recipe"), "!"]),
-        chatBubble({ you: true }, [
-          p("3 out of the oven, 9 to go."),
-          progress({ value: 3, max: 12, "aria-label": "Cookies baked" }),
-        ]),
+        chatBubble({ you: true, avatar: avatar({ emoji: "😇", color: 5 }) }, "And I still blame the dog."),
       ]),
   }),
 ];
