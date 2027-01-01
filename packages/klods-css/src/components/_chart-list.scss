@@ -49,6 +49,9 @@
     height: 0.75rem;
     background: var(--klods-chart-color, var(--klods-chart-1));
     border-radius: var(--klods-radius-sm);
+    // Paper leaves backgrounds out too, unless they're asked for
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
 
     // High contrast drops backgrounds, and this is one
     @media (forced-colors: active) {

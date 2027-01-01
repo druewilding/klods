@@ -216,6 +216,11 @@ describe("tsToRuby (full pipeline)", () => {
     expect(tsToRuby(ts)).toBe(ruby);
   });
 
+  it("removes `as const`, and the `const` of a variable", () => {
+    const ts = '{\n  const items = [{ value: 1, color: "rest" as const }];\n  return chartList({ items });\n}';
+    expect(tsToRuby(ts)).toBe('items = [{ value: 1, color: "rest" }]\nchart_list({ items: items })');
+  });
+
   it("removes onClick and converts camelCase", () => {
     const ts = 'button({ variant: "primary", onClick: () => alert("x") }, "Save")';
     const ruby = tsToRuby(ts);

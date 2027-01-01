@@ -758,3 +758,17 @@ test("a long amount stays inside a donut's ring", async ({ page }) => {
   // The hole is 142 of the SVG's 200 across
   expect(value.width).toBeLessThan(ring.width * 0.68);
 });
+
+test("a donut keeps its own width beside its list", async ({ page }) => {
+  const box = await showHtml(
+    page,
+    '<div class="klods-chart-pair"><div class="klods-donut" style="width: 20rem"></div><ul class="klods-chart-list"><li>Wool</li></ul></div>'
+  );
+  expect((await box.locator(".klods-donut").boundingBox())!.width).toBe(320);
+});
+
+test("a chart list's spots of color are printed", async ({ page }) => {
+  // Browsers leave backgrounds out on paper, unless they're asked not to
+  const box = await showHtml(page, '<span class="klods-chart-list__key klods-chart-color-1"></span>');
+  await expect(box.locator("span")).toHaveCSS("print-color-adjust", "exact");
+});

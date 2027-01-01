@@ -13,7 +13,8 @@
     }
 
     > .klods-donut {
-      flex: 0 1 13rem;
+      // As wide as it says itself
+      flex: 0 1 auto;
       margin-inline: auto;
     }
   }

@@ -285,8 +285,9 @@ export function convertCamelIdentifiers(source: string): string {
 /** Auto-convert a TypeScript render body to idiomatic Ruby. */
 export function tsToRuby(tsSource: string): string {
   let s = tsSource;
-  s = unwrapBlockBody(s);
+  // Casts first, or unwrapping would take the `const` out of `as const`
   s = removeTypeCasts(s);
+  s = unwrapBlockBody(s);
   s = removeTypeAnnotations(s);
   s = removeEventHandlers(s);
   s = cleanEmptyHashes(s);

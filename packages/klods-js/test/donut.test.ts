@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { barList, chartList, chartPair, donut, stat } from "../src/index.js";
+import { barList, chartList, chartPair, donut, stat, strong } from "../src/index.js";
 
 const part = (label: string, value: number) => ({ label, value });
 const paths = (html: string) => [...html.matchAll(/ d="([^"]+)"/g)].map((match) => match[1]!);
@@ -25,6 +25,39 @@ describe("donut", () => {
     for (const path of paths(donut({ items: [part("A", 1e12), part("B", 1)] }).toString())) {
       expect(path.match(/^M (\S+ \S+)/)![1]).not.toBe(path.match(/(\S+ \S+)$/)![1]);
     }
+  });
+
+  it("leaves room for tiny parts between bigger ones, so nothing covers them", () => {
+    // How far round each slice starts and ends, in parts of the whole
+    const turn = (x: string, y: string) => (Math.atan2(Number(x) - 100, 100 - Number(y)) / (2 * Math.PI) + 1) % 1;
+    const ends = (values: number[]) =>
+      paths(donut({ items: values.map((value, i) => part(`P${i}`, value)) }).toString()).map((path) => {
+        const [x1, y1, x2, y2] = path.match(/^M (\S+) (\S+) .* (\S+) (\S+)$/)!.slice(1) as [
+          string,
+          string,
+          string,
+          string,
+        ];
+        return { from: turn(x1, y1), to: turn(x2, y2) };
+      });
+    for (const values of [
+      [10000, 1, 1, 10000],
+      [1, 10000, 1],
+      [1, 2, 170, 30000],
+      Array.from({ length: 400 }, () => 1),
+    ]) {
+      const slices = ends(values);
+      expect(slices).toHaveLength(values.length);
+      slices.forEach(({ from, to }, i) => {
+        expect(to).toBeGreaterThan(from);
+        // The last one stops before the top, where the first one starts
+        expect(to).toBeLessThan(slices[i + 1]?.from ?? 1);
+      });
+    }
+    // The tiny ones are all as big as each other, and big enough to see
+    const [, a, b] = ends([10000, 1, 1, 10000]);
+    expect(a!.to - a!.from).toBeCloseTo(0.002, 4);
+    expect(b!.to - b!.from).toBeCloseTo(0.002, 4);
   });
 
   it("is an empty ring when there's nothing to share out", () => {
@@ -74,6 +107,13 @@ describe("donut", () => {
     const spent = (amount: string) => donut({ items: [] }, stat({ label: "Spent" }, amount)).toString();
     expect(spent("€1,240.00")).not.toContain("klods-donut--long");
     expect(spent("12.345,67 kr.")).toContain('class="klods-donut klods-donut--long"');
+  });
+
+  it("only measures the amount, all of it", () => {
+    const middle = (...args: Parameters<typeof stat>) => donut({ items: [] }, stat(...args)).toString();
+    expect(middle({ label: "Left to spend" }, "€7")).not.toContain("klods-donut--long");
+    expect(middle({ label: "Spent" }, ["1.234.567", " kr."])).toContain("klods-donut--long");
+    expect(middle({ label: "Spent" }, [strong("1.234.567"), " kr."])).toContain("klods-donut--long");
   });
 });
 

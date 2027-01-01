@@ -24,11 +24,12 @@ export type DonutProps = {
 };
 
 // The ring is in a square of 200, and this is how far the middle of its band
-// is from the center. Gaps and slices are in parts of the whole.
+// is from the center. Gaps and slices are in parts of the whole. A slice has at
+// least this much room, gap and all, however little it is.
 const CENTER = 100;
 const RADIUS = 84;
 const GAP = 0.004;
-const THINNEST = 0.002;
+const LEAST_ROOM = 0.006;
 
 // Clockwise from the top
 function point(turn: number): string {
@@ -43,23 +44,53 @@ const arc = (to: number, long: boolean) => `A ${RADIUS} ${RADIUS} 0 ${long ? 1 :
 // An arc can't end where it started, so a whole ring is two halves
 const WHOLE = `M ${point(0)} ${arc(0.5, false)} ${arc(1, false)}`;
 
-function slicePath(from: number, size: number): string {
-  if (size === 1) return WHOLE;
-  const length = Math.max(size - GAP, THINNEST);
+// How much of the ring each slice gets. Tiny ones get enough to see and point
+// at, which the bigger ones make room for.
+function roomFor(sizes: number[]): number[] {
+  const drawn = sizes.filter((size) => size > 0);
+  const least = Math.min(LEAST_ROOM, 1 / drawn.length);
+  const rooms = sizes.map(() => 0);
+  let sizeLeft = drawn.reduce((sum, size) => sum + size, 0);
+  let roomLeft = 1;
+  // Smallest first, so that what's left is shared out between bigger ones
+  const order = sizes.map((_, i) => i).sort((a, b) => sizes[a]! - sizes[b]!);
+  for (const i of order) {
+    const size = sizes[i]!;
+    if (size === 0) continue;
+    const room = Math.max(least, (roomLeft * size) / sizeLeft);
+    rooms[i] = room;
+    roomLeft -= room;
+    sizeLeft -= size;
+  }
+  return rooms;
+}
+
+function slicePath(from: number, room: number): string {
+  if (room === 1) return WHOLE;
+  // With hundreds of slices, there's less room for gaps too
+  const length = Math.max(room - GAP, room / 3);
   return `M ${point(from)} ${arc(from + length, length > 0.5)}`;
 }
 
 const shareText = (share: number) => (share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`);
 
 // The text in something, as far as it's known before it's drawn
-const textsIn = (child: KlodsChild): string[] =>
+const textIn = (child: KlodsChild): string =>
   Array.isArray(child)
-    ? child.flatMap(textsIn)
+    ? child.map(textIn).join("")
     : child instanceof KlodsNode
-      ? child.children.flatMap(textsIn)
+      ? textIn(child.children)
       : typeof child === "string" || typeof child === "number"
-        ? [String(child)]
-        : [];
+        ? String(child)
+        : "";
+
+// The big amount of each `stat` in something, without its label
+const amountsIn = (child: KlodsChild): string[] => {
+  if (Array.isArray(child)) return child.flatMap(amountsIn);
+  if (!(child instanceof KlodsNode)) return [];
+  const isAmount = mergeClasses(child.attrs.class).split(" ").includes("klods-stat__value");
+  return isAmount ? [textIn(child)] : child.children.flatMap(amountsIn);
+};
 
 /** What a slice says when you point at it, with its share, unless the amount is one already. */
 function sliceTitle(name: string, amount: string | number, share: number): string {
@@ -70,16 +101,19 @@ function sliceTitle(name: string, amount: string | number, share: number): strin
  * One whole shared out into parts, as slices of a ring, biggest first. What you
  * put inside goes in the middle, like `stat({ label: "Spent" }, "€741")`. Put a
  * `chartList` with the same items beside it, in a `chartPair`, so that it's in
- * words too. Long amounts are written a little smaller, to fit.
+ * words too. A long amount in a `stat` is written a little smaller, to fit.
  */
 export function donut(props: DonutProps & KlodsAttrs, children?: KlodsChild | KlodsChild[]): KlodsNode {
   const { items, label, class: extraClass, ...rest } = props;
-  const size = ({ value }: DonutItem) => (Number.isFinite(value) && value > 0 ? value : 0);
-  const total = items.reduce((sum, item) => sum + size(item), 0);
+  const sizes = items.map(({ value }) => (Number.isFinite(value) && value > 0 ? value : 0));
+  const total = sizes.reduce((sum, size) => sum + size, 0);
+  const rooms = roomFor(sizes);
 
   let from = 0;
   const slices = items.map((item, i) => {
-    if (size(item) === 0) return undefined;
+    const size = sizes[i]!;
+    const room = rooms[i]!;
+    if (size === 0) return undefined;
     const {
       label: name,
       value,
@@ -90,21 +124,20 @@ export function donut(props: DonutProps & KlodsAttrs, children?: KlodsChild | Kl
       class: itemClass,
       ...itemRest
     } = item;
-    const share = size(item) / total;
     const path = el(
       "path",
       {
         ...(href === undefined ? itemRest : {}),
         class: mergeClasses("klods-donut__slice", chartColor(color), itemClass as KlodsAttrs["class"]),
-        d: slicePath(from, share),
+        d: slicePath(from, room),
       },
-      el("title", sliceTitle(name, amount, share))
+      el("title", sliceTitle(name, amount, size / total))
     );
-    from += share;
+    from += room;
     return href === undefined ? path : el("a", { href, ...itemRest, tabindex: "-1" }, path);
   });
 
-  const long = textsIn(children).some((text) => text.length > 10);
+  const long = amountsIn(children).some((amount) => amount.length > 10);
   const donutClass = mergeClasses(
     "klods-donut",
     long ? "klods-donut--long" : undefined,
