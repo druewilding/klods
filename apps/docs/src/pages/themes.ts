@@ -9,6 +9,7 @@ import {
   cardTitle,
   cluster,
   code,
+  copyButton,
   el,
   field,
   h2,
@@ -136,21 +137,6 @@ function tbSyncValues(): void {
   }
 }
 
-function tbCopy(): void {
-  const textarea = document.getElementById("tb-output") as HTMLTextAreaElement | null;
-  if (!textarea) return;
-  navigator.clipboard.writeText(textarea.value).catch(() => {
-    textarea.select();
-    document.execCommand("copy");
-  });
-  const btn = document.getElementById("tb-copy");
-  if (!btn) return;
-  btn.textContent = "Copied!";
-  setTimeout(() => {
-    btn.textContent = "Copy CSS";
-  }, 2000);
-}
-
 function tbReset(): void {
   for (const { token, kind } of ALL_TOKEN_DEFS) {
     document.documentElement.style.removeProperty(token);
@@ -259,7 +245,7 @@ function themeBuilderSection(): KlodsNode {
         spellcheck: "false",
       }),
       row({ gap: 3 }, [
-        button({ id: "tb-copy", variant: "primary", onClick: tbCopy }, "Copy CSS"),
+        copyButton({ from: "tb-output", variant: "primary" }, "Copy CSS"),
         button({ id: "tb-reset", onClick: tbReset }, "Reset"),
       ]),
     ]),

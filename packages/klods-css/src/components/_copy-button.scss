@@ -1,0 +1,71 @@
+@layer klods.components {
+  // ── Copy button ───────────────────────────────────────────────────────
+  // A button that copies some text, and says so for a moment. The label and
+  // "Copied" share one place, so the button is always wide enough for either
+  // and nothing beside it moves. Copying needs JavaScript: copyButton in
+  // klods-js, or klods.copyText(this) from klods.js.
+  //
+  //   data-copy-state="copied" — it worked
+  //   data-copy-state="failed" — it isn't allowed
+  .klods-copy-button {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    place-items: center;
+  }
+
+  .klods-copy-button__label,
+  .klods-copy-button__copied,
+  .klods-copy-button__failed {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    gap: var(--klods-space-2);
+    align-items: center;
+  }
+
+  .klods-copy-button__copied {
+    visibility: hidden;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 1em;
+      height: 1em;
+      background-color: currentColor;
+      // stylelint-disable-next-line function-url-quotes
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 8.5l3.5 3.5L13 4.5'/></svg>");
+      mask-repeat: no-repeat;
+      mask-size: contain;
+
+      // High contrast drops backgrounds, and this tick is one
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: ButtonText;
+      }
+    }
+  }
+
+  // Rarely seen, and longer, so the button only makes room for it when it is
+  .klods-copy-button__failed {
+    display: none;
+  }
+
+  .klods-copy-button[data-copy-state] {
+    // Still there for screen readers, as it's the button's name
+    .klods-copy-button__label {
+      opacity: 0;
+    }
+  }
+
+  .klods-copy-button[data-copy-state="copied"] .klods-copy-button__copied {
+    visibility: visible;
+  }
+
+  .klods-copy-button[data-copy-state="failed"] .klods-copy-button__failed {
+    display: inline-flex;
+  }
+
+  .klods-copy-button--icon {
+    padding-inline: var(--klods-space-2);
+  }
+}

@@ -480,6 +480,71 @@ test("More opens the sidebar, which closes with a tap beside it or Escape", asyn
   await expect(more).toBeFocused();
 });
 
+for (const script of ["klods-js", "klods.js"]) {
+  test(`a copy button copies, and says so, with ${script}`, async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/klods/docs/#copy-button-from-the-page", { waitUntil: "networkidle" });
+    const copy = page.getByRole("button", { name: "Copy pattern" });
+    if (script === "klods.js") {
+      // Only the HTML, without klods-js's listeners
+      await page.addScriptTag({ path: "../../packages/klods-css/dist/klods.js" });
+      await copy.evaluate((el) => {
+        el.setAttribute("onclick", "klods.copyText(this)");
+        el.outerHTML = String(el.outerHTML);
+      });
+    }
+    const width = (await copy.boundingBox())!.width;
+
+    await copy.click();
+    await expect(copy.getByText("Copied")).toBeVisible();
+    expect((await copy.boundingBox())!.width).toBe(width);
+    await expect(page.getByRole("status").filter({ hasText: "Copied" })).toBeAttached();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "cast on 24\nknit 2, purl 2\nrepeat until it's a scarf"
+    );
+    await expect(copy.getByText("Copied")).toBeHidden();
+
+    // The older way, for a page without HTTPS
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await page.evaluate(() => (navigator.clipboard.writeText = () => Promise.reject(new Error("Not allowed"))));
+    await copy.press("Enter");
+    await expect(copy.getByText("Copied")).toBeVisible();
+    await expect(copy).toBeFocused();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("knit 2, purl 2");
+
+    // When that isn't allowed either
+    await page.evaluate(() => (document.execCommand = () => false));
+    await copy.click();
+    await expect(copy.getByText("Selected, now copy it")).toBeVisible();
+    expect(await page.evaluate(() => String(getSelection()))).toContain("knit 2, purl 2");
+  });
+}
+
+test("what copy buttons say once they've copied", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  // Set by hand, as it only lasts a moment
+  const say = (state: string) =>
+    page.locator(".klods-copy-button").evaluateAll((buttons, state) => {
+      buttons.forEach((button) => button.setAttribute("data-copy-state", state));
+    }, state);
+  const shoot = async (id: string, folder: string, name: string) => {
+    const preview = page.locator(`#${id} .docs-example__preview`);
+    await preview.scrollIntoViewIfNeeded();
+    await ontoWholePixel(preview);
+    await expect.soft(preview).toHaveScreenshot([folder, name]);
+  };
+
+  await say("copied");
+  await shoot("copy-button", "default", "copy-button-copied.png");
+  await shoot("copy-button-only-an-icon", "default", "copy-button-only-an-icon-copied.png");
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await shoot("copy-button", "forced-colors", "copy-button-copied.png");
+  await page.emulateMedia({ forcedColors: "none", reducedMotion: "reduce" });
+  await say("failed");
+  await shoot("copy-button-from-the-page", "default", "copy-button-from-the-page-failed.png");
+});
+
 // The same buttons in plain HTML, with the small script that comes with klods-css
 test("More works with klods.js too", async ({ page }) => {
   await openPhonePage(page);
