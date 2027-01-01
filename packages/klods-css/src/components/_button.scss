@@ -1,3 +1,5 @@
+@use "../palettes";
+
 @layer klods.components {
   // ── Button ─────────────────────────────────────────────────────────────
   .klods-button {
@@ -85,7 +87,7 @@
   // point at it, for actions like Reset that shouldn't shout. The text gets a
   // little darker on the tint, to stay readable.
   .klods-button--ghost.klods-button--danger {
-    color: var(--klods-color-danger);
+    color: palettes.status-text("danger");
     background: transparent;
     border-color: transparent;
   }

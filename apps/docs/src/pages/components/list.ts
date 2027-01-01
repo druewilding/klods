@@ -1,5 +1,5 @@
 import type { KlodsNode } from "klods-js";
-import { badge, card, cardTitle, chevRightIcon, list, listItem, showToast, step, steps } from "klods-js";
+import { badge, card, cardTitle, chevRightIcon, list, listItem, numeric, showToast, step, steps } from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -45,6 +45,18 @@ export const examples: KlodsNode[] = [
           "klods-css"
         ),
         listItem({ lead: badge("Docs"), trail: badge({ variant: "danger" }, "Beta") }, "docs site"),
+      ]),
+  }),
+
+  example({
+    title: "List — second line",
+    description:
+      "Use `note` for a quieter second line. Long words wrap, so there's always room for the trailing slot. Amounts there keep the normal text color.",
+    render: () =>
+      list([
+        listItem({ note: "December 29 · Crafts", trail: numeric("€42.50") }, "Yarn"),
+        listItem({ note: "December 28 · Home", trail: numeric("€1,120.00") }, "Rent"),
+        listItem({ note: "December 27 · Work", trail: numeric({ variant: "success" }, "+€2,400.00") }, "Wages"),
       ]),
   }),
 

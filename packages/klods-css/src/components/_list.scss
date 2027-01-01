@@ -69,6 +69,15 @@
   .klods-list__content {
     flex: 1;
     min-width: 0;
+    // Long words wrap, instead of pushing the trailing slot off the edge
+    overflow-wrap: break-word;
+  }
+
+  // A quieter second line
+  .klods-list__note {
+    display: block;
+    font-size: var(--klods-font-size-sm);
+    color: var(--klods-color-muted);
   }
 
   .klods-list__trail {
@@ -77,6 +86,13 @@
     flex-shrink: 0;
     margin-inline-start: auto;
     color: var(--klods-color-muted);
+  }
+
+  // An amount is part of what the item says, so it isn't muted like an icon or
+  // a hint. :where() lets any other color win, and one inside a badge keeps
+  // the badge's color.
+  :where(.klods-list__trail > .klods-numeric) {
+    color: var(--klods-color-fg);
   }
 
   // ── Step list ──────────────────────────────────────────────────────────

@@ -194,6 +194,9 @@ export function select(a?: KlodsAttrs | KlodsChild | KlodsChild[] | null, b?: Kl
 
 export const option = tagBuilder("option");
 
+/** A group of options in a select, with a name: `optgroup({ label: "Nordic" }, [option("Denmark"), …])`. */
+export const optgroup = tagBuilder("optgroup");
+
 export const textarea = builder({ tag: "textarea", base: "klods-textarea" });
 
 // ── Checkbox ─────────────────────────────────────────────────────────────────

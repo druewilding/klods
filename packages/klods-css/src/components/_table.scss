@@ -23,6 +23,11 @@
     background: var(--klods-color-surface);
   }
 
+  // A column of numbers lines up at the end, and so does its heading
+  .klods-table :is(th, td).klods-numeric {
+    text-align: end;
+  }
+
   .klods-table--striped tbody tr:nth-child(even) td {
     background: var(--klods-color-surface);
   }

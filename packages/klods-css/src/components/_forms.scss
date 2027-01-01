@@ -1,3 +1,4 @@
+@use "../palettes";
 @use "../tokens" as t;
 
 @layer klods.components {
@@ -34,7 +35,7 @@
 
   .klods-label--required::after {
     content: " *";
-    color: var(--klods-color-danger);
+    color: palettes.status-text("danger");
     font-weight: 400;
   }
 
@@ -207,7 +208,7 @@
 
   .klods-error {
     font-size: var(--klods-font-size-sm);
-    color: var(--klods-color-danger);
+    color: palettes.status-text("danger");
     display: none;
     margin-top: calc(var(--klods-space-1) - var(--klods-space-2));
   }

@@ -35,6 +35,21 @@ export const examples: KlodsNode[] = [
   }),
 
   example({
+    title: "Table — numbers",
+    description:
+      "Use `numeric` on a column of numbers, and on its heading. They line up at the end, and every digit is as wide as the others.",
+    render: () =>
+      table([
+        thead(tr([th("Yarn"), th({ numeric: true }, "Balls"), th({ numeric: true }, "Price")])),
+        tbody([
+          tr([td("Merino"), td({ numeric: true }, "12"), td({ numeric: true }, "€111.60")]),
+          tr([td("Alpaca"), td({ numeric: true }, "4"), td({ numeric: true }, "€47.80")]),
+          tr([td("Cotton"), td({ numeric: true }, "108"), td({ numeric: true }, "€1,290.00")]),
+        ]),
+      ]),
+  }),
+
+  example({
     title: "Table — scroll wrapper",
     description: "Wrap any table in tableWrap() so it scrolls horizontally on small screens instead of overflowing.",
     render: () =>

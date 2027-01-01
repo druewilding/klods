@@ -5,7 +5,7 @@
 //
 // Names that collide with klods component or layout exports
 // (e.g. `nav`, `button`, `form`, `header`, `footer`, `section`, `table`,
-// `input`, `select`, `option`, `textarea`, `thead`, `tbody`, `tr`, `th`, `td`)
+// `input`, `select`, `option`, `optgroup`, `textarea`, `thead`, `tbody`, `tr`, `th`, `td`)
 // are intentionally not re-exported here — use the BEM components instead.
 
 import { tagBuilder } from "./core.js";

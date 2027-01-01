@@ -9,6 +9,7 @@ import {
   form,
   grid,
   input,
+  optgroup,
   option,
   p,
   push,
@@ -110,6 +111,18 @@ export const examples: KlodsNode[] = [
           ])
         ),
       ]),
+  }),
+
+  example({
+    title: "Form - Groups in a select",
+    description: "Use `optgroup` to put a long list of options in groups, each with a `label`.",
+    render: () =>
+      field({ label: "Category" }, (id) =>
+        select({ id }, [
+          optgroup({ label: "Everyday" }, [option("Groceries"), option("Transport"), option("Eating out")]),
+          optgroup({ label: "Now and then" }, [option("Crafts"), option("Travel"), option("Presents")]),
+        ])
+      ),
   }),
 
   example({
