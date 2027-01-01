@@ -159,3 +159,21 @@ describe("html tag shortcuts", () => {
     expect(el("span", raw("<em>x</em>")).toString()).toBe("<span><em>x</em></span>");
   });
 });
+
+describe("rendering an SVG", () => {
+  const SVG = "http://www.w3.org/2000/svg";
+  const HTML = "http://www.w3.org/1999/xhtml";
+
+  it("makes what's in it in the SVG namespace, so it's drawn", () => {
+    const box = el("div", [el("svg", { viewBox: "0 0 1 1" }, [el("g", el("rect")), raw("<path></path>")]), el("p")]);
+    const rendered = box.render();
+    for (const tag of ["svg", "g", "rect", "path"]) expect(rendered.querySelector(tag)?.namespaceURI).toBe(SVG);
+    expect(rendered.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 1 1");
+    expect(rendered.querySelector("p")?.namespaceURI).toBe(HTML);
+  });
+
+  it("goes back to HTML in a foreignObject", () => {
+    const rendered = el("svg", el("foreignObject", el("p", "Hi"))).render();
+    expect(rendered.querySelector("p")?.namespaceURI).toBe(HTML);
+  });
+});

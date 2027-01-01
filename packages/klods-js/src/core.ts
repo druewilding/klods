@@ -43,6 +43,9 @@ const VOID_TAGS = new Set([
   "wbr",
 ]);
 
+// Elements in an <svg> are only drawn when they're made in its namespace
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
 const RAW = Symbol("klods.raw");
 
 export type RawHtml = { [RAW]: true; html: string };
@@ -129,7 +132,18 @@ export class KlodsNode {
 
   /** Render to a real DOM element. If `target` is given, append to it. */
   render(target?: Element | null): HTMLElement {
-    const el = document.createElement(this.tag);
+    const el = this.toElement(false);
+    if (target) target.appendChild(el);
+    return el;
+  }
+
+  private toElement(parentInSvg: boolean): HTMLElement {
+    const inSvg = parentInSvg || this.tag === "svg";
+    const el = (
+      inSvg ? document.createElementNS(SVG_NAMESPACE, this.tag) : document.createElement(this.tag)
+    ) as HTMLElement;
+    // What's in a <foreignObject> is HTML again
+    const childrenInSvg = inSvg && this.tag !== "foreignObject";
     for (const [name, value] of Object.entries(this.attrs)) {
       if (value === undefined || value === null || value === false) continue;
       if (name === "children") continue;
@@ -153,18 +167,17 @@ export class KlodsNode {
       el.setAttribute(name, String(value));
     }
     for (const child of flattenChildren(this.children)) {
-      if (child instanceof KlodsNode) el.appendChild(child.render());
+      if (child instanceof KlodsNode) el.appendChild(child.toElement(childrenInSvg));
       else if (typeof child === "object" && child !== null && "nodeType" in child) {
         el.appendChild(child as Node);
       } else if (isRaw(child)) {
         const tpl = document.createElement("template");
-        tpl.innerHTML = child.html;
-        el.appendChild(tpl.content);
+        tpl.innerHTML = childrenInSvg ? `<svg>${child.html}</svg>` : child.html;
+        el.append(...(childrenInSvg ? tpl.content.firstElementChild! : tpl.content).childNodes);
       } else {
         el.appendChild(document.createTextNode(String(child)));
       }
     }
-    if (target) target.appendChild(el);
     return el;
   }
 

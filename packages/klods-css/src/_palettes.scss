@@ -13,6 +13,13 @@
   );
 }
 
+// ── Chart colors ──────────────────────────────────────────────────────────
+// --klods-chart-1 to -7, and -rest for everything else together. Used in
+// order, they can be told apart where they touch, in a row or a ring, also by
+// people who see colors differently. A test in apps/docs checks that, so run
+// it after changing one, or their order. Light and dark have the same hues in
+// the same places, so nothing changes color with the theme.
+
 // ── Light ─────────────────────────────────────────────────────────────────
 @mixin light-colors {
   --klods-color-bg: #ffffff;
@@ -47,6 +54,15 @@
   --klods-code-attr: #116329;
   --klods-code-tag: #116329;
   --klods-code-title: #8250df;
+
+  --klods-chart-1: #5b5bd6;
+  --klods-chart-2: #1a9a54;
+  --klods-chart-3: #9a1711;
+  --klods-chart-4: #d45e93;
+  --klods-chart-5: #987727;
+  --klods-chart-6: #0e92a9;
+  --klods-chart-7: #da5a11;
+  --klods-chart-rest: #55575e;
 }
 
 // ── Dark ──────────────────────────────────────────────────────────────────
@@ -83,6 +99,15 @@
   --klods-code-attr: #7ee787;
   --klods-code-tag: #7ee787;
   --klods-code-title: #d2a8ff;
+
+  --klods-chart-1: #8a8aff;
+  --klods-chart-2: #71cb69;
+  --klods-chart-3: #bf4437;
+  --klods-chart-4: #fc88ae;
+  --klods-chart-5: #b59d41;
+  --klods-chart-6: #4dc9cf;
+  --klods-chart-7: #f97e1b;
+  --klods-chart-rest: #6b6e79;
 }
 
 // ── Derived tokens ────────────────────────────────────────────────────────

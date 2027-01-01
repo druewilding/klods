@@ -407,6 +407,16 @@ export function renderThemesSection(): KlodsNode {
 /* Status (default variant) */
 --klods-status-dot: var(--klods-color-muted)
 
+/* Charts: seven colors and one for the rest. Each theme has its own, and these are light's */
+--klods-chart-1:    #5b5bd6
+--klods-chart-2:    #1a9a54
+--klods-chart-3:    #9a1711
+--klods-chart-4:    #d45e93
+--klods-chart-5:    #987727
+--klods-chart-6:    #0e92a9
+--klods-chart-7:    #da5a11
+--klods-chart-rest: #55575e
+
 /* Modal */
 --klods-modal-bg:            var(--klods-color-surface)
 --klods-modal-radius:        var(--klods-radius-lg)

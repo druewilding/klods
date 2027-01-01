@@ -1,0 +1,17 @@
+@layer klods.components {
+  // ── Chart colors ──────────────────────────────────────────────────────
+  // Which color something in a chart is drawn in. It's passed on to what's
+  // inside, so one on a whole chart colors everything that hasn't its own.
+  @each $color in (1, 2, 3, 4, 5, 6, 7, rest) {
+    .klods-chart-color-#{$color} {
+      --klods-chart-color: var(--klods-chart-#{$color});
+    }
+  }
+
+  // For when the color means something, like being over budget
+  @each $status in (success, warning, danger, info) {
+    .klods-chart-color-#{$status} {
+      --klods-chart-color: var(--klods-color-#{$status});
+    }
+  }
+}

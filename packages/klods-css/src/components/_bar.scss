@@ -1,0 +1,123 @@
+@layer klods.components {
+  // ── Bar ───────────────────────────────────────────────────────────────
+  // How big something is, next to others. It's an SVG with its sizes as
+  // attributes, so it needs no inline styles, which some sites don't allow.
+  // It's only for show: the words beside it have to say the amount.
+  //
+  // klods-bar         — the <svg>. Set height to make it thicker.
+  // klods-bar__track  — the whole length
+  // klods-bar__fill   — how much of it is filled, in the chart color
+  // klods-bar__mark   — a line across it, for what's usual or a limit
+  .klods-bar {
+    display: block;
+    width: 100%;
+    height: var(--klods-space-2);
+    // The mark is taller than the bar
+    overflow: visible;
+
+    // SVGs are always drawn from left to right
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  }
+
+  // Rounded by clipping, as an SVG's own round corners (rx) would be stretched
+  // along the bar
+  .klods-bar__track {
+    fill: var(--klods-color-surface-2);
+    clip-path: inset(0 round var(--klods-radius-pill));
+  }
+
+  .klods-bar__fill {
+    fill: var(--klods-chart-color, var(--klods-chart-1));
+    clip-path: inset(0 round var(--klods-radius-pill));
+  }
+
+  // With an edge in the color of the page, so it shows on top of the fill
+  .klods-bar__mark {
+    fill: var(--klods-color-fg);
+    stroke: var(--klods-color-bg);
+    stroke-width: 2;
+    paint-order: stroke;
+    transform: translateX(-1px);
+  }
+
+  // High contrast leaves an SVG's colors alone, so they wouldn't go with the
+  // background: draw it in the system's colors instead
+  @media (forced-colors: active) {
+    .klods-bar__track {
+      fill: Canvas;
+      stroke: CanvasText;
+      // Or the outline would be cut off
+      clip-path: none;
+    }
+
+    .klods-bar__fill {
+      fill: Highlight;
+    }
+
+    .klods-bar__mark {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+  }
+
+  // ── Bar list ──────────────────────────────────────────────────────────
+  // A bar chart that's also a list: each row has a name, an amount, and a bar
+  // underneath, all on the same scale.
+  //
+  // klods-bar-list          — the <ul>
+  // klods-bar-list__row     — what's in each <li>: a <div>, or a link
+  // klods-bar-list__label   — the name, and its note
+  // klods-bar-list__name    — only the name
+  // klods-bar-list__note    — a quieter second line under the name
+  // klods-bar-list__amount  — the amount, at the end
+  .klods-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--klods-space-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .klods-bar-list__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--klods-space-1) var(--klods-space-3);
+    padding-block: var(--klods-space-1);
+    color: inherit;
+    text-decoration: none;
+
+    > .klods-bar {
+      grid-column: 1 / -1;
+    }
+
+    &:is(a):hover .klods-bar-list__name {
+      text-decoration: underline;
+      text-underline-offset: var(--klods-space-1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--klods-color-accent);
+      outline-offset: 2px;
+      border-radius: var(--klods-radius-sm);
+    }
+  }
+
+  .klods-bar-list__label {
+    overflow-wrap: break-word;
+  }
+
+  .klods-bar-list__note {
+    display: block;
+    font-size: var(--klods-font-size-sm);
+    color: var(--klods-color-muted);
+  }
+
+  .klods-bar-list__amount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
