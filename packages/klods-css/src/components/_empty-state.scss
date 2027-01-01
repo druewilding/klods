@@ -1,0 +1,117 @@
+@layer klods.components {
+  // ── Empty state ───────────────────────────────────────────────────────
+  // What a page or a card says when there's nothing in it: a picture, a few
+  // words and a button, in the middle. It has no background of its own, so put
+  // it in a card for one.
+  .klods-empty-state {
+    display: flex;
+    flex-direction: column;
+    gap: var(--klods-space-3);
+    align-items: center;
+    padding-block: var(--klods-space-5);
+    text-align: center;
+  }
+
+  .klods-empty-state__picture {
+    flex: none;
+    max-width: 8rem;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--klods-color-muted);
+
+    :is(img, svg) {
+      display: block;
+    }
+
+    // One without a size of its own would shrink to nothing
+    > svg:not([width]) {
+      width: 8rem;
+    }
+  }
+
+  // The emoji fonts come first, as the page's own font would put an emoji off
+  // center
+  .klods-empty-state__emoji {
+    display: block;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  .klods-empty-state__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--klods-space-2);
+    align-items: center;
+    min-width: 0;
+    max-width: 30rem;
+    overflow-wrap: anywhere;
+  }
+
+  .klods-empty-state__heading {
+    font-size: var(--klods-font-size-lg);
+    font-weight: 700;
+    line-height: var(--klods-line-height-tight);
+    text-wrap: balance;
+
+    // An h2 or h3 in here looks the same as plain words
+    > * {
+      margin: 0;
+      font: inherit;
+    }
+  }
+
+  .klods-empty-state__text {
+    max-width: 100%;
+    text-wrap: balance;
+
+    > * {
+      margin: 0;
+    }
+
+    > * + * {
+      margin-top: var(--klods-space-2);
+    }
+  }
+
+  .klods-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--klods-space-3);
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--klods-space-2);
+  }
+
+  // The picture goes beside the words, for a smaller part of a page
+  .klods-empty-state--small {
+    flex-direction: row;
+    gap: var(--klods-space-4);
+    padding-block: 0;
+    text-align: start;
+
+    .klods-empty-state__picture {
+      max-width: 4rem;
+      font-size: 2rem;
+
+      > svg:not([width]) {
+        width: 4rem;
+      }
+    }
+
+    .klods-empty-state__body {
+      gap: var(--klods-space-1);
+      align-items: flex-start;
+    }
+
+    .klods-empty-state__heading {
+      font-size: inherit;
+    }
+
+    .klods-empty-state__text {
+      text-wrap: wrap;
+    }
+
+    .klods-empty-state__actions {
+      justify-content: flex-start;
+    }
+  }
+}
