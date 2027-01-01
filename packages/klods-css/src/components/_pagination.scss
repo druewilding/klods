@@ -1,0 +1,72 @@
+@layer klods.components {
+  // ── Pagination ────────────────────────────────────────────────────────
+  // Links to the parts of a long list before and after this one, with where
+  // you are between them. Both sides are as wide as each other, so the words
+  // and links stay where they are when there's only one link.
+  .klods-pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--klods-space-3);
+    align-items: center;
+  }
+
+  .klods-pagination__previous,
+  .klods-pagination__next {
+    max-width: 100%;
+
+    &::before,
+    &::after {
+      flex: none;
+      width: 0.75em;
+      height: 0.75em;
+      background-color: currentColor;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+
+      // High contrast drops backgrounds, and these arrows are made of them
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: LinkText;
+      }
+    }
+  }
+
+  button:is(.klods-pagination__previous, .klods-pagination__next) {
+    &::before,
+    &::after {
+      @media (forced-colors: active) {
+        background-color: ButtonText;
+      }
+    }
+  }
+
+  .klods-pagination__previous {
+    grid-column: 1;
+    justify-self: end;
+
+    &::before {
+      content: "";
+      // stylelint-disable-next-line function-url-quotes
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 2l-6 6 6 6'/></svg>");
+    }
+  }
+
+  .klods-pagination__next {
+    grid-column: 3;
+    justify-self: start;
+
+    &::after {
+      content: "";
+      // stylelint-disable-next-line function-url-quotes
+      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 2l6 6-6 6'/></svg>");
+    }
+  }
+
+  .klods-pagination__current {
+    grid-column: 2;
+    font-size: var(--klods-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--klods-color-muted);
+    text-align: center;
+  }
+}
