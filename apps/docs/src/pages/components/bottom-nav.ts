@@ -62,7 +62,7 @@ export const examples: KlodsNode[] = [
         p([
           "The page and its toasts keep clear of it. For anything of your own that sticks to the bottom of the window, use ",
           code("bottom: var(--klods-bottom-inset)"),
-          ". It's the height of the navigation while it's there, and nearly always 0 when it isn't.",
+          ". It's the height of the navigation while it's there. When it isn't, it's 0, or the height of the phone's own bar if your page goes behind that.",
         ]),
         p([
           "For a page that goes all the way to the phone's edges, behind its notch and its own bar, add ",
