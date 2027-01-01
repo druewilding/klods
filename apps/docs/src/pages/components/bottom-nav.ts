@@ -62,12 +62,12 @@ export const examples: KlodsNode[] = [
         p([
           "The page and its toasts keep clear of it. For anything of your own that sticks to the bottom of the window, use ",
           code("bottom: var(--klods-bottom-inset)"),
-          ". It's the height of the bar while it's there, and 0 when it isn't.",
+          ". It's the height of the navigation while it's there, and nearly always 0 when it isn't.",
         ]),
         p([
-          "For a page that goes behind the phone's own bar, add ",
+          "For a page that goes all the way to the phone's edges, behind its notch and its own bar, add ",
           code("viewport-fit=cover"),
-          " to its viewport meta tag. The navigation leaves room for that bar.",
+          " to its viewport meta tag. The header, sidebar, content, footer and navigation all keep their words clear of them.",
         ]),
       ]),
   }),

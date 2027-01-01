@@ -127,16 +127,28 @@ function setSidebarOpen(pageEl: HTMLElement, open: boolean, { moveFocus = true }
   if (!moveFocus) return;
 
   // The bottom navigation comes after the sidebar, so Tab wouldn't get there
-  // from it. On a wide screen, the sidebar isn't a drawer, and is there already.
-  // It's the sidebar that gets the focus, not its first field, which would
-  // bring up the phone's keyboard.
+  // from it. It's the sidebar that gets the focus, not its first field, which
+  // would bring up the phone's keyboard.
   if (open && sidebarEl && opener?.closest(".klods-bottom-nav")) {
-    if (getComputedStyle(sidebarEl).position !== "fixed") return;
     if (!sidebarEl.hasAttribute("tabindex")) sidebarEl.tabIndex = -1;
-    sidebarEl.focus();
+    sidebarEl.focus({ preventScroll: true });
   } else if (!open && focusInside) {
-    opener?.focus();
+    opener?.focus({ preventScroll: true });
   }
+}
+
+// On the document, as the focus may not be in the page, and the key with it
+let escapeWired = false;
+function closeSidebarsWithEscape(): void {
+  if (escapeWired) return;
+  escapeWired = true;
+  document.addEventListener("keydown", (e) => {
+    // An open dialog closes first
+    if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+    for (const pageEl of document.querySelectorAll<HTMLElement>(".klods-page[data-sidebar-open]")) {
+      setSidebarOpen(pageEl, false);
+    }
+  });
 }
 
 /**
@@ -175,18 +187,20 @@ export function toggleSidebar(targetEl: HTMLElement): void {
       const headerEl = pageEl.querySelector<HTMLElement>(":scope > .klods-header");
       if (headerEl?.contains(e.target as Node)) return;
       // The click that opened it gets here too
-      if (sidebarOpeners.get(pageEl)?.contains(e.target as Node)) return;
+      const opener = sidebarOpeners.get(pageEl);
+      if (opener !== pageEl && opener?.contains(e.target as Node)) return;
       setSidebarOpen(pageEl, false);
     });
-    pageEl.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || e.defaultPrevented || !pageEl.hasAttribute("data-sidebar-open")) return;
-      // An open dialog closes first
-      if ((e.target as HTMLElement).closest("dialog[open]")) return;
-      setSidebarOpen(pageEl, false);
-    });
+    closeSidebarsWithEscape();
   }
 
   const open = !pageEl.hasAttribute("data-sidebar-open");
+  // The bottom navigation is only for phones, but can be shown elsewhere. On a
+  // wide screen the sidebar is part of the page, so there's nothing to open.
+  if (open && targetEl.closest(".klods-bottom-nav")) {
+    const sidebarEl = pageEl.querySelector(":scope > .klods-sidebar");
+    if (!sidebarEl || getComputedStyle(sidebarEl).position === "static") return;
+  }
   if (open) sidebarOpeners.set(pageEl, targetEl);
   setSidebarOpen(pageEl, open);
 }

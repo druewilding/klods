@@ -486,3 +486,126 @@ test("More works with klods.js too", async ({ page }) => {
   await expect(drawer).toBeHidden();
   await expect(more).toBeFocused();
 });
+
+// Both scripts that can open the sidebar: klods-js, and the small one that comes
+// with klods-css for pages without a build step
+for (const script of ["klods-js", "klods.js"] as const) {
+  test.describe(`the sidebar, opened with ${script}`, () => {
+    // Adds a sidebar toggle to the header, and hands its click and More's to the script
+    async function openPage(page: Page) {
+      await openPhonePage(page);
+      await page.addScriptTag({ path: "../../packages/klods-css/dist/klods.js" });
+      await page.evaluate((name) => {
+        document.body.innerHTML = String(document.body.innerHTML);
+        const button = document.createElement("button");
+        button.className = "klods-sidebar-toggle";
+        button.setAttribute("aria-label", "Toggle sidebar");
+        document.querySelector(".klods-header")!.prepend(button);
+        document.querySelector(".klods-sidebar")!.insertAdjacentHTML("beforeend", "<p>Only words</p>");
+        const { Klods, klods } = window as unknown as Record<string, { toggleSidebar: (el: Element) => void }>;
+        const { toggleSidebar } = (name === "klods-js" ? Klods : klods)!;
+        const more = document.querySelector('[aria-label="More pages"]')!;
+        for (const el of [button, more]) el.addEventListener("click", () => toggleSidebar(el));
+        Object.assign(window, { toggleSidebar });
+      }, script);
+      return {
+        drawer: page.locator(".klods-sidebar"),
+        toggle: page.getByRole("button", { name: "Toggle sidebar" }),
+        more: page.getByRole("button", { name: "More pages" }),
+      };
+    }
+
+    test("doesn't scroll the page when it closes", async ({ page }) => {
+      const { drawer, toggle } = await openPage(page);
+      await toggle.click();
+      await page.evaluate(() => window.scrollTo(0, 400));
+      await page.mouse.click(345, 300);
+      await expect(drawer).toBeHidden();
+      expect(await page.evaluate(() => window.scrollY)).toBe(400);
+    });
+
+    test("closes with Escape wherever the focus is, but after a dialog", async ({ page }) => {
+      const { drawer, toggle } = await openPage(page);
+      await toggle.click();
+      await drawer.getByText("Only words").click();
+      await expect(page.locator("body")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
+
+      await toggle.click();
+      await page.evaluate(() => {
+        const dialog = document.body.appendChild(document.createElement("dialog"));
+        dialog.append("Sure?");
+        dialog.showModal();
+      });
+      await page.keyboard.press("Escape");
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
+      await expect(drawer).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
+    });
+
+    test("closes with a tap beside it when it was opened from the page itself", async ({ page }) => {
+      const { drawer } = await openPage(page);
+      await page.evaluate(() => {
+        const { toggleSidebar } = window as unknown as { toggleSidebar: (el: Element) => void };
+        toggleSidebar(document.querySelector(".klods-page")!);
+      });
+      await expect(drawer).toBeVisible();
+      await page.mouse.click(345, 300);
+      await expect(drawer).toBeHidden();
+    });
+
+    test("isn't opened by More on a wide screen, where it's there already", async ({ page }) => {
+      const { more } = await openPage(page);
+      await page.setViewportSize({ width: 1000, height: 640 });
+      // As in the docs, where the navigation is shown on any screen
+      await page.addStyleTag({ content: ".klods-bottom-nav { display: grid }" });
+      await more.click();
+      await expect(more).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator(".klods-page")).not.toHaveAttribute("data-sidebar-open");
+    });
+  });
+}
+
+test("a page that goes behind a phone's notch keeps everything clear of it", async ({ page }) => {
+  await openPhonePage(page);
+  const session = await page.context().newCDPSession(page);
+  await session.send(
+    "Emulation.setSafeAreaInsetsOverride" as never,
+    {
+      insets: { top: 50, left: 47, right: 47, bottom: 34 },
+    } as never
+  );
+  // Where the words are, inside each part's padding
+  const inside = (selector: string) =>
+    page.locator(selector).evaluate((el) => {
+      const { top, left, right, bottom } = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return {
+        top: top + parseFloat(style.paddingTop),
+        left: left + parseFloat(style.paddingLeft),
+        right: innerWidth - right + parseFloat(style.paddingRight),
+        bottom: innerHeight - bottom + parseFloat(style.paddingBottom),
+      };
+    });
+
+  expect((await inside(".klods-header")).top).toBe(50);
+  for (const part of [".klods-header", ".klods-content", ".klods-footer", ".klods-bottom-nav"]) {
+    const { left, right } = await inside(part);
+    expect(left, part).toBeGreaterThanOrEqual(47);
+    expect(right, part).toBeGreaterThanOrEqual(47);
+  }
+  await page.getByRole("button", { name: "More pages" }).click();
+  const drawer = await inside(".klods-sidebar");
+  expect(drawer.top).toBeGreaterThanOrEqual(50);
+  expect(drawer.left).toBeGreaterThanOrEqual(47);
+  expect(drawer.bottom).toBeGreaterThanOrEqual(34);
+
+  // Without a header or the navigation, the page leaves the room itself
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.querySelectorAll(".klods-header, .klods-bottom-nav").forEach((el) => el.remove()));
+  await expect(page.locator(".klods-page")).toHaveCSS("padding-top", "50px");
+  await expect(page.locator(".klods-page")).toHaveCSS("padding-bottom", "34px");
+  await expect(page.locator(".klods-toast-region")).toHaveCount(0);
+});

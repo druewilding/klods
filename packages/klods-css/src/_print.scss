@@ -32,6 +32,7 @@
     }
 
     // Nor does it need the room for the bottom navigation.
+    .klods-page,
     .klods-page:has(> .klods-bottom-nav) {
       padding-block-end: 0;
     }

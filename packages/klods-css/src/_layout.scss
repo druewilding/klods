@@ -6,16 +6,33 @@
 @use "tokens" as t;
 //   - --with-sidebar.--sidebar-trailing : sidebar on the trailing side
 
+// A page with viewport-fit=cover goes behind a phone's notch and its own bar, so
+// each part keeps its words clear of them, and its background goes all the way
+// out. Everywhere else, these are all 0.
+$safe-top: env(safe-area-inset-top, 0px);
+$safe-bottom: env(safe-area-inset-bottom, 0px);
+
+@mixin gutter-inline {
+  padding-left: max(var(--klods-gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--klods-gutter), env(safe-area-inset-right, 0px));
+}
+
 @layer klods.layout {
   .klods-page {
     display: grid;
     min-height: 100dvh;
+    padding-block-end: $safe-bottom;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "header"
       "content"
       "footer";
+  }
+
+  // The header does this, if there is one
+  .klods-page:not(:has(> .klods-header)) {
+    padding-block-start: $safe-top;
   }
 
   .klods-page--with-sidebar {
@@ -39,8 +56,9 @@
     display: flex;
     align-items: center;
     gap: var(--klods-space-4);
-    padding: 0 var(--klods-gutter);
-    min-height: var(--klods-header-height);
+    @include gutter-inline;
+    padding-block: $safe-top 0;
+    min-height: calc(var(--klods-header-height) + #{$safe-top});
     background: var(--klods-color-surface);
     border-bottom: 1px solid var(--klods-color-border);
   }
@@ -52,12 +70,13 @@
   }
 
   html:has(.klods-page--sticky-header) {
-    scroll-padding-top: var(--klods-header-height);
+    scroll-padding-top: calc(var(--klods-header-height) + #{$safe-top});
   }
 
   .klods-sidebar {
     grid-area: sidebar;
-    padding: var(--klods-gutter);
+    padding-block: var(--klods-gutter);
+    @include gutter-inline;
     background: var(--klods-color-surface);
     border-right: 1px solid var(--klods-color-border);
   }
@@ -73,8 +92,8 @@
 
   // Offset the sticky top when the header is also sticky.
   .klods-page--sticky-header .klods-sidebar > * {
-    top: calc(var(--klods-header-height) + var(--klods-gutter));
-    max-height: calc(100dvh - var(--klods-header-height) - var(--klods-gutter) * 2);
+    top: calc(var(--klods-header-height) + #{$safe-top} + var(--klods-gutter));
+    max-height: calc(100dvh - var(--klods-header-height) - #{$safe-top} - var(--klods-gutter) * 2);
   }
 
   .klods-page--sidebar-trailing .klods-sidebar {
@@ -84,7 +103,8 @@
 
   .klods-content {
     grid-area: content;
-    padding: var(--klods-gutter);
+    padding-block: var(--klods-gutter);
+    @include gutter-inline;
     min-width: 0; // prevent grid-blowout from long content
     max-width: var(--klods-content-max);
     margin-inline: auto;
@@ -99,7 +119,8 @@
 
   .klods-footer {
     grid-area: footer;
-    padding: var(--klods-gutter);
+    padding-block: var(--klods-gutter);
+    @include gutter-inline;
     background: var(--klods-color-surface);
     border-top: 1px solid var(--klods-color-border);
     color: var(--klods-color-muted);
@@ -130,8 +151,8 @@
       border-bottom: none;
       overflow-y: auto;
       box-shadow: var(--klods-shadow-lg);
-      // Clear of the phone's own bar, for pages that go behind it
-      padding-block-end: calc(var(--klods-gutter) + env(safe-area-inset-bottom, 0px));
+      // From the top of the window to the bottom, beside the header
+      padding-block: calc(var(--klods-gutter) + #{$safe-top}) calc(var(--klods-gutter) + #{$safe-bottom});
     }
 
     .klods-page[data-sidebar-open] > .klods-sidebar {

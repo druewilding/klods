@@ -57,9 +57,9 @@ $klods-bp-lg: 64rem; // 1024px — desktop
     --klods-footer-height: auto;
     --klods-bottom-nav-height: 4rem;
     // How much of the bottom of the window is taken: by the bottom navigation,
-    // while it's shown, or nothing. Keep anything of your own that sticks to the
-    // bottom above it.
-    --klods-bottom-inset: 0px;
+    // while it's shown, and by the phone's own bar, if the page goes behind it.
+    // Keep anything of your own that sticks to the bottom above it.
+    --klods-bottom-inset: env(safe-area-inset-bottom, 0px);
     --klods-gutter: var(--klods-space-5);
 
     // ── Motion ─────────────────────────────────────────────────────────────
