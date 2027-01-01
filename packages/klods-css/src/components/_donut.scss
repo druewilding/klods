@@ -1,0 +1,80 @@
+@layer klods.components {
+  // ── Donut ─────────────────────────────────────────────────────────────
+  // One whole shared out into parts, as slices of a ring, with room in the
+  // middle for an amount. The ring is an SVG, and only for show: a list beside
+  // it has to say the same in words, which is also where the links are for
+  // anyone using a keyboard.
+  //
+  // klods-donut          — the ring and its middle. Set width to change its size.
+  //   --long             — smaller text in the middle, for more than 10 characters
+  // klods-donut__ring    — the <svg>
+  // klods-donut__slice   — one part, in the chart color
+  //   --empty            — the whole ring, when there's nothing to share out
+  // klods-donut__middle  — what's in the middle, such as a klods-stat
+  .klods-donut {
+    display: grid;
+    width: 13rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+
+    // On top of each other
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .klods-donut__ring {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .klods-donut__slice {
+    fill: none;
+    stroke: var(--klods-chart-color, var(--klods-chart-1));
+    stroke-width: 26;
+    transition: opacity var(--klods-transition);
+  }
+
+  .klods-donut__slice--empty {
+    stroke: var(--klods-color-surface-2);
+  }
+
+  // Pointing at a slice makes the others fainter
+  @media (hover: hover) {
+    .klods-donut__ring:has(.klods-donut__slice:hover) .klods-donut__slice:not(:hover) {
+      opacity: 0.4;
+    }
+  }
+
+  .klods-donut__middle {
+    place-self: center;
+    // As wide as the hole
+    max-width: 66%;
+    text-align: center;
+
+    .klods-stat {
+      align-items: center;
+      gap: 0;
+    }
+
+    .klods-stat__value {
+      font-size: var(--klods-font-size-xl);
+    }
+  }
+
+  .klods-donut--long .klods-stat__value {
+    font-size: var(--klods-font-size-lg);
+  }
+
+  // High contrast leaves an SVG's colors alone, and they say which part is
+  // which, so keep the theme's background and text with them
+  @media (forced-colors: active) {
+    .klods-donut {
+      forced-color-adjust: none;
+      color: var(--klods-color-fg);
+      background: var(--klods-color-bg);
+      border-radius: 50%;
+    }
+  }
+}

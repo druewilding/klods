@@ -216,7 +216,8 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 5. ✅ **Navigation along the bottom** — `bottomNav`, with a few main pages within reach of a thumb on a phone, and a "More" button that opens the sidebar for the rest. Escape closes the sidebar now too.
 6. ✅ **Small things** — `switchButton`, a switch that saves itself, `note` for a quieter second line on switches, `segmentedNav` for a segmented control made of links, and two quieter kinds of `details`.
 7. ✅ **Chart colors and bars** — seven colors for each theme that can be told apart where they touch, `barList` for a bar chart that's also a list, and `bar` for one on its own.
-8. **More charts** — doughnuts with a list beside them, columns and sparklines, drawn without JavaScript.
+8. ✅ **Donuts** — `donut`, a ring of slices with an amount in the middle, `chartList` for the same in words, and `chartPair` to put them side by side.
+9. **Columns and sparklines** — drawn without JavaScript, with amounts up the side.
 
 ---
 
@@ -230,7 +231,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **The rest of phase 12** — doughnuts, columns and sparklines.
+1. **The rest of phase 12** — columns and sparklines.
 2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
@@ -282,4 +283,4 @@ The lowest-risk, highest-leverage path from here:
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
 | 11 (step by step)       | ✅ done (progress, button sizes, clickable card, eyebrow, step list, ghost danger, text utilities)                    |
-| 12 (amounts and charts) | started — everything but doughnuts, columns and sparklines done                                                       |
+| 12 (amounts and charts) | started — everything but columns and sparklines done                                                                  |

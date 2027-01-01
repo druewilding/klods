@@ -11,3 +11,8 @@ export function chartColor(color: ChartColor | undefined): string | undefined;
 export function chartColor(color: ChartColor | undefined): string | undefined {
   return color === undefined ? undefined : `klods-chart-color-${color}`;
 }
+
+/** The color for the thing at this place in a chart, from 0. After seven, they're all `"rest"`. */
+export function chartColorAt(place: number): ChartColor {
+  return place < 7 ? ((place + 1) as ChartColor) : "rest";
+}

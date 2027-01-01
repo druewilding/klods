@@ -127,20 +127,20 @@ export function cleanEmptyHashes(s: string): string {
 }
 
 /**
- * Expand the `id` JS shorthand prop to explicit `id: id`.
- * This is the only shorthand that appears in the klods docs
- * (it comes from `(id) => builder({ id, ... })`).
+ * Expand the `id` and `items` JS shorthand props to explicit `id: id`.
+ * These are the only shorthands that appear in the klods docs: `id` comes from
+ * `(id) => builder({ id, ... })`, and `items` is shared by a chart and its list.
  *
  * Uses `[ \t]*` (not `\s*`) so it never matches across a newline and
  * accidentally collapses a multi-line object literal to a single line.
  */
 export function expandShorthandProps(s: string): string {
   // Same-line: { id, ... } → { id: id, ... }
-  s = s.replace(/\{[ \t]*id(?!\s*:)([ \t]*,)/g, "{ id: id$1");
+  s = s.replace(/\{[ \t]*(id|items)(?!\s*:)([ \t]*,)/g, "{ $1: $1$2");
   // Same-line: { id } → { id: id }
-  s = s.replace(/\{[ \t]*id(?!\s*:)[ \t]*\}/g, "{ id: id }");
+  s = s.replace(/\{[ \t]*(id|items)(?!\s*:)[ \t]*\}/g, "{ $1: $1 }");
   // Multi-line: id on its own line as a shorthand prop (followed by ,)
-  s = s.replace(/^([ \t]*)id\b(?![ \t]*:)(?=[ \t]*,)/gm, "$1id: id");
+  s = s.replace(/^([ \t]*)(id|items)\b(?![ \t]*:)(?=[ \t]*,)/gm, "$1$2: $2");
   return s;
 }
 

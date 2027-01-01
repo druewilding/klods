@@ -112,6 +112,11 @@ describe("expandShorthandProps", () => {
     expect(expandShorthandProps("select({ id }, [...])")).toBe("select({ id: id }, [...])");
   });
 
+  it("expands items too, which a chart and its list share", () => {
+    expect(expandShorthandProps("chartList({ items })")).toBe("chartList({ items: items })");
+    expect(expandShorthandProps("barList({ items, max: 25 })")).toBe("barList({ items: items, max: 25 })");
+  });
+
   it("does not touch explicit { id: id }", () => {
     expect(expandShorthandProps("input({ id: id })")).toBe("input({ id: id })");
   });

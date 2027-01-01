@@ -1,0 +1,20 @@
+@layer klods.components {
+  // ── Chart pair ────────────────────────────────────────────────────────
+  // A chart with its list beside it, or underneath when there's no room.
+  .klods-chart-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--klods-space-4) var(--klods-space-6);
+    align-items: center;
+
+    > * {
+      flex: 1 1 14rem;
+      min-width: 0;
+    }
+
+    > .klods-donut {
+      flex: 0 1 13rem;
+      margin-inline: auto;
+    }
+  }
+}
