@@ -36,7 +36,7 @@ npm run format:check        # Prettier --check (for CI)
 
 1. **CSS** — BEM classes in `packages/klods-css/src/components/_<name>.scss` inside `@layer klods.components`
 2. **JS builder** — exported function in `packages/klods-js/src/components/<name>.ts`
-3. **Docs example** — a file in `apps/docs/src/pages/components/<name>.ts`
+3. **Docs example** — a file in `apps/docs/src/pages/components/<name>.ts` (or `charts/` for a chart)
 
 Never add CSS without a builder. Never add a builder without a docs example. The docs are the proof the component works.
 
@@ -55,7 +55,7 @@ Never add CSS without a builder. Never add a builder without a docs example. The
    - For bare HTML element wrappers with no BEM class, use `tagBuilder("tagName")` from `core.ts` (or, if it's already in `html.ts`, just import it)
    - Add an `export * from "./components/<name>.js"` line in `packages/klods-js/src/components.ts`
 
-3. **Docs example** in `apps/docs/src/pages/components/<name>.ts`:
+3. **Docs example** in `apps/docs/src/pages/components/<name>.ts` (or `charts/` for a chart):
    - Import the new builder at the top of the file
    - Add one or more `example({ title, render: () => … })` calls
    - Show every meaningful modifier/variant
@@ -122,6 +122,8 @@ export const myIcon = makeIcon(
 - Any `KlodsAttrs` (class, style, data-\*, …)
 
 All icons use `currentColor` for strokes/fills so they automatically inherit color from context. Keep exports alphabetically ordered in the file.
+
+**Chart docs** live in `apps/docs/src/pages/charts/`, in their own section after Components. The files are numbered, like those in `layout/` and `utilities/`, as they aren't in alphabetical order.
 
 **Icon docs** live in `apps/docs/src/pages/icons/` — one file per subsection (e.g. `built-in.ts`). Each file exports `anchor`, `label`, and `examples: KlodsNode[]`. The aggregator at `apps/docs/src/pages/icons.ts` picks them up via `import.meta.glob`.
 

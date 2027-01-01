@@ -16,6 +16,7 @@ import {
   toggleSidebar,
 } from "klods-js";
 
+import { chartLinks, renderChartsSection } from "./pages/charts.js";
 import { componentLinks, renderComponentsSection } from "./pages/components.js";
 import { iconLinks, renderIconsSection } from "./pages/icons.js";
 import { renderIntroSection } from "./pages/intro.js";
@@ -32,6 +33,7 @@ const SECTIONS: Section[] = [
   { id: "layout", title: "Layout", render: renderLayoutSection, links: layoutLinks },
   { id: "utilities", title: "Utilities", render: renderUtilitiesSection, links: utilityLinks },
   { id: "components", title: "Components", render: renderComponentsSection, links: componentLinks },
+  { id: "charts", title: "Charts", render: renderChartsSection, links: chartLinks },
   { id: "icons", title: "Icons", render: renderIconsSection, links: iconLinks },
   { id: "themes", title: "Themes", render: renderThemesSection, links: themesLinks },
 ];
