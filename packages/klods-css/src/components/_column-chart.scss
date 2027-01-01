@@ -1,0 +1,49 @@
+@layer klods.components {
+  // ── Column chart ──────────────────────────────────────────────────────
+  // Columns side by side, up from nothing or down from it. The rest of it is a
+  // klods-chart.
+  //
+  // klods-column-chart          — goes with klods-chart
+  // klods-column-chart__column  — a <rect>, in the chart color
+  //   --below                   — one that goes down
+  .klods-column-chart {
+    // A few columns aren't as wide as the whole chart
+    .klods-chart__shapes {
+      max-width: 5rem;
+    }
+
+    // Pointing at one, or showing one, makes the others fainter
+    .klods-chart__items:has([aria-current]) .klods-chart__item:not([aria-current], :hover) .klods-chart__shapes {
+      opacity: 0.5;
+    }
+
+    @media (hover: hover) {
+      .klods-chart__items:has(.klods-chart__item:hover) .klods-chart__item:not(:hover) .klods-chart__shapes {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  // Only the far end is round, by clipping, as it's what stays round in an SVG
+  // of any size
+  .klods-column-chart__column {
+    fill: var(--klods-chart-color, var(--klods-chart-1));
+    clip-path: inset(0 round var(--klods-radius-sm) var(--klods-radius-sm) 0 0);
+  }
+
+  .klods-column-chart__column--below {
+    clip-path: inset(0 round 0 0 var(--klods-radius-sm) var(--klods-radius-sm));
+  }
+
+  @media (forced-colors: active) {
+    .klods-column-chart__column {
+      stroke: CanvasText;
+      // Or the edge would be cut off
+      clip-path: none;
+    }
+
+    .klods-column-chart:not(:has(.klods-chart__legend)) .klods-column-chart__column {
+      fill: Highlight;
+    }
+  }
+}

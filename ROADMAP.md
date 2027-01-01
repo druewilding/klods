@@ -217,7 +217,8 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 6. ✅ **Small things** — `switchButton`, a switch that saves itself, `note` for a quieter second line on switches, `segmentedNav` for a segmented control made of links, and two quieter kinds of `details`.
 7. ✅ **Chart colors and bars** — seven colors for each theme that can be told apart where they touch, `barList` for a bar chart that's also a list, and `bar` for one on its own.
 8. ✅ **Donuts** — `donut`, a ring of slices with an amount in the middle, `chartList` for the same in words, and `chartPair` to put them side by side.
-9. **Columns and sparklines** — drawn without JavaScript, with amounts up the side.
+9. ✅ **Columns and lines** — `columnChart`, `lineChart` and a tiny `sparkline`, with round amounts up the side, and words when you point at them, all without JavaScript.
+10. **The last pieces** — a message for an empty page, an emoji in a soft circle, chat bubbles, newer and older links for a long list, and a button that copies some text.
 
 ---
 
@@ -231,7 +232,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **The rest of phase 12** — columns and sparklines.
+1. **The rest of phase 12** — a message for an empty page, an emoji in a soft circle, chat bubbles, newer and older links, and a copy button.
 2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
@@ -283,4 +284,4 @@ The lowest-risk, highest-leverage path from here:
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
 | 11 (step by step)       | ✅ done (progress, button sizes, clickable card, eyebrow, step list, ghost danger, text utilities)                    |
-| 12 (amounts and charts) | started — everything but columns and sparklines done                                                                  |
+| 12 (amounts and charts) | started — everything from amounts to charts done, a few small pieces to come                                          |
