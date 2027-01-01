@@ -60,10 +60,13 @@ const FORCED_COLORS_EXAMPLES = [
   "breadcrumb",
   "button-group-with-active-state",
   "details",
+  "details-like-a-small-button",
   "form-select-and-option",
   "form-switch",
+  "form-switch-that-saves-itself",
   "nav",
   "segmented-control-disabled-option",
+  "segmented-control-made-of-links",
   "status",
   "tabs",
   "toc-active-link",
@@ -608,4 +611,49 @@ test("a page that goes behind a phone's notch keeps everything clear of it", asy
   await expect(page.locator(".klods-page")).toHaveCSS("padding-top", "50px");
   await expect(page.locator(".klods-page")).toHaveCSS("padding-bottom", "34px");
   await expect(page.locator(".klods-toast-region")).toHaveCount(0);
+});
+
+test("a switch that saves itself sends only its own value, by mouse or keyboard", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const example = page.locator("#form-switch-that-saves-itself");
+  await example.evaluate((el) => {
+    el.addEventListener(
+      "submit",
+      (e) => {
+        const { submitter, target } = e as SubmitEvent & { target: HTMLFormElement };
+        el.setAttribute("data-sent", new URLSearchParams(new FormData(target, submitter) as never).toString());
+      },
+      { capture: true }
+    );
+  });
+  const summary = example.getByRole("switch", { name: "Weekly summary", exact: true });
+  await expect(summary).toHaveAccessibleDescription("An email every Monday, with what changed.");
+  await expect(summary).toBeChecked();
+
+  await summary.click();
+  await expect(example).toHaveAttribute("data-sent", "summary=false");
+  await expect(summary).not.toBeChecked();
+
+  const profile = example.getByRole("switch", { name: "Public profile", exact: true });
+  await profile.press("Space");
+  await expect(example).toHaveAttribute("data-sent", "public=true");
+  await expect(profile).toBeChecked();
+});
+
+test("switches, segments and quiet details are easy to press on a touch screen", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 740 } });
+  const page = await context.newPage();
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  for (const selector of [
+    "#form-switch .klods-switch",
+    "#form-switch-that-saves-itself .klods-switch",
+    "#segmented-control .klods-segmented__option",
+    "#segmented-control-made-of-links .klods-segmented__option",
+    "#details-like-a-small-button summary",
+    "#details-only-a-few-words summary",
+  ]) {
+    const box = await page.locator(`${selector}`).first().boundingBox();
+    expect(box?.height, selector).toBeGreaterThanOrEqual(44);
+  }
+  await context.close();
 });

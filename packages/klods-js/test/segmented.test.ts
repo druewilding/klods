@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { segmented } from "../src/index.js";
+import { segmented, segmentedLink, segmentedNav } from "../src/index.js";
 
 const option = (value: string, extra = "") =>
   `<label class="klods-segmented__option"><input type="radio" class="klods-segmented__input" name="view" value="${value}"${extra} />${value}</label>`;
@@ -50,5 +50,18 @@ describe("segmented", () => {
 
   it("escapes option text", () => {
     expect(segmented({ name: "x", options: ["<b>"] }).toString()).toContain("&lt;b&gt;</label>");
+  });
+});
+
+describe("segmentedNav", () => {
+  it("renders links in a nav, and marks the one you're on for screen readers too", () => {
+    expect(
+      segmentedNav({ "aria-label": "View" }, [
+        segmentedLink({ href: "?view=day", active: true }, "Day"),
+        segmentedLink({ href: "?view=week" }, "Week"),
+      ]).toString()
+    ).toBe(
+      '<nav aria-label="View" class="klods-segmented"><a aria-current="page" href="?view=day" class="klods-segmented__option klods-segmented__option--active">Day</a><a href="?view=week" class="klods-segmented__option">Week</a></nav>'
+    );
   });
 });

@@ -65,8 +65,78 @@
     }
 
     // Pad the content area (everything that isn't the summary)
-    > *:not(summary) {
+    &:where(:not(.klods-details--button, .klods-details--plain)) > *:not(summary) {
       padding: var(--klods-space-3) var(--klods-space-4);
+    }
+  }
+
+  // Two quieter kinds, with no frame around them. The summary is only as wide
+  // as its text, with the chevron right after it.
+  // --button — the summary looks like a small button, for "See the rest"
+  // --plain  — only a few words, in the color of a link
+  .klods-details--button,
+  .klods-details--plain {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+
+    > summary {
+      display: inline-flex;
+      gap: var(--klods-space-1);
+      font-size: var(--klods-font-size-sm);
+      font-weight: 600;
+
+      &::after {
+        width: 0.75rem;
+        height: 0.75rem;
+        background-color: currentColor;
+      }
+
+      &:focus-visible {
+        outline-offset: 2px;
+      }
+    }
+
+    > *:not(summary) {
+      margin-block-start: var(--klods-space-3);
+    }
+  }
+
+  .klods-details--button > summary,
+  .klods-details--button[open] > summary {
+    padding: var(--klods-space-1) var(--klods-space-3);
+    color: var(--klods-button-fg);
+    background: var(--klods-button-bg);
+    border: 1px solid var(--klods-button-border);
+    border-radius: var(--klods-button-radius);
+
+    &:hover {
+      background: var(--klods-button-bg);
+      filter: brightness(0.95);
+    }
+  }
+
+  .klods-details--plain > summary,
+  .klods-details--plain[open] > summary {
+    padding: 0;
+    color: var(--klods-color-link);
+    border: 0;
+    border-radius: var(--klods-radius-sm);
+
+    &:hover {
+      background: none;
+      text-decoration: underline;
+      text-underline-offset: var(--klods-space-1);
+    }
+  }
+
+  // Easier to press with a finger, as buttons are
+  @media (pointer: coarse) {
+    .klods-details--button,
+    .klods-details--plain {
+      > summary {
+        min-height: 2.75rem; // ~44px
+      }
     }
   }
 }
