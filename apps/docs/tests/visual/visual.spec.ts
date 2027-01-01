@@ -61,6 +61,7 @@ const FORCED_COLORS_EXAMPLES = [
   "breadcrumb",
   "button-group-with-active-state",
   "details",
+  "donut",
   "details-like-a-small-button",
   "form-select-and-option",
   "form-switch",
@@ -711,4 +712,63 @@ test("bars are drawn by render() and from HTML alike, and follow the reading dir
   const html = await bar.evaluate((el) => el.outerHTML);
   const box = await showHtml(page, html);
   expect((await box.locator(".klods-bar__fill").boundingBox())?.width).toBeGreaterThan(0);
+});
+
+test("a donut's list goes beside it, or underneath when there's no room", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const boxOf = async (name: string) => (await page.locator(`#donut .klods-${name}`).boundingBox())!;
+  const beside = [await boxOf("donut"), await boxOf("chart-list")] as const;
+  expect(beside[1].x).toBeGreaterThan(beside[0].x + beside[0].width);
+
+  await page.setViewportSize({ width: 360, height: 740 });
+  const under = [await boxOf("donut"), await boxOf("chart-list")] as const;
+  expect(under[1].y).toBeGreaterThan(under[0].y + under[0].height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
+test("a donut's slices are links, but Tab only goes to the ones in its list", async ({ page }) => {
+  await page.goto("/klods/docs/", { waitUntil: "networkidle" });
+  const example = page.locator("#donut-links-and-the-rest");
+  const slice = example.locator(".klods-donut a").first();
+  // On the band itself, a little clockwise from the top
+  const ring = (await example.locator(".klods-donut__ring").boundingBox())!;
+  const hit = await page.evaluate(
+    ([x, y]) => {
+      window.scrollTo(0, y! - 300);
+      return document.elementFromPoint(x!, 300)?.closest("a")?.textContent;
+    },
+    [ring.x + ring.width * 0.6, ring.y + ring.height * 0.085 + (await page.evaluate(() => window.scrollY))]
+  );
+  expect(hit).toBe("Denmark: 38%");
+
+  await slice.evaluate((el) => el.closest(".klods-chart-pair")!.setAttribute("tabindex", "-1"));
+  await example.locator(".klods-chart-pair").focus();
+  await page.keyboard.press("Tab");
+  await expect(example.locator(".klods-chart-list a").first()).toBeFocused();
+});
+
+test("a long amount stays inside a donut's ring", async ({ page }) => {
+  const amount = "12.345,67\u00a0kr.";
+  const box = await showHtml(
+    page,
+    `<div class="klods-donut klods-donut--long"><svg viewBox="0 0 200 200" class="klods-donut__ring"></svg><div class="klods-donut__middle"><div class="klods-stat"><span class="klods-stat__label">Spent</span><span class="klods-stat__value">${amount}</span></div></div></div>`
+  );
+  const ring = (await box.locator(".klods-donut__ring").boundingBox())!;
+  const value = (await box.locator(".klods-stat__value").boundingBox())!;
+  // The hole is 142 of the SVG's 200 across
+  expect(value.width).toBeLessThan(ring.width * 0.68);
+});
+
+test("a donut keeps its own width beside its list", async ({ page }) => {
+  const box = await showHtml(
+    page,
+    '<div class="klods-chart-pair"><div class="klods-donut" style="width: 20rem"></div><ul class="klods-chart-list"><li>Wool</li></ul></div>'
+  );
+  expect((await box.locator(".klods-donut").boundingBox())!.width).toBe(320);
+});
+
+test("a chart list's spots of color are printed", async ({ page }) => {
+  // Browsers leave backgrounds out on paper, unless they're asked not to
+  const box = await showHtml(page, '<span class="klods-chart-list__key klods-chart-color-1"></span>');
+  await expect(box.locator("span")).toHaveCSS("print-color-adjust", "exact");
 });
