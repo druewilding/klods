@@ -2,7 +2,7 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
-**Now:** phases 0–5 and 9–11 are done, and released in [klods-css](https://www.npmjs.com/package/klods-css), [klods-js](https://www.npmjs.com/package/klods-js) and [klods-ruby](https://rubygems.org/gems/klods-ruby). See [Next up](#next-up) for what's planned.
+**Now:** phases 0–5 and 9–12 are done. Everything up to phase 11 is released in [klods-css](https://www.npmjs.com/package/klods-css), [klods-js](https://www.npmjs.com/package/klods-js) and [klods-ruby](https://rubygems.org/gems/klods-ruby). See [Next up](#next-up) for what's planned.
 
 ## Phase 0 — v0 → v1.0 (done ✅)
 
@@ -205,9 +205,9 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ---
 
-## Phase 12 — Amounts and charts, from Tuppence
+## Phase 12 — Amounts and charts, from Tuppence (done ✅)
 
-[Tuppence](https://tuppence.druewilding.com/), a money tracker, worked around a few things in klods and made pieces of its own. They're moving into klods.
+[Tuppence](https://tuppence.druewilding.com/), a money tracker, worked around a few things in klods and made pieces of its own. They've moved into klods.
 
 1. ✅ **Toasts that wait for you** — they stay while you point at them or while something in them has focus, and longer messages stay longer. While a modal dialog is open, they're shown on top of it instead of behind it.
 2. ✅ **Current links for screen readers** — `active` on `navLink` and `tocLink` sets `aria-current` too.
@@ -222,7 +222,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 11. ✅ **Empty states** — `emptyState`, a picture, a few words and a button for a page with nothing in it, and a small one with the picture beside the words.
 12. ✅ **Pagination** — `pagination`, links to the older and newer parts of a long list, with "Page 2 of 5" between them.
 13. ✅ **Copy button** — `copyButton`, which copies some text or something on the page, and says "Copied" for a moment. `klods.js` can do it too, for plain HTML.
-14. **The last piece** — chat bubbles.
+14. ✅ **Chat bubbles** — `chat`, `chatBubble` and `chatNote`, for showing a conversation, with names, pictures and colors to tell people apart, and `typingDots` for someone who's still typing.
 
 ---
 
@@ -236,7 +236,7 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **The rest of phase 12** — chat bubbles.
+1. **Phase 12 in Ruby** — builders for all of it in klods-ruby, so Tuppence can use them.
 2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 3. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
@@ -288,4 +288,4 @@ The lowest-risk, highest-leverage path from here:
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |
 | 11 (step by step)       | ✅ done (progress, button sizes, clickable card, eyebrow, step list, ghost danger, text utilities)                    |
-| 12 (amounts and charts) | started — everything from amounts to charts done, a few small pieces to come                                          |
+| 12 (amounts and charts) | ✅ done (amounts, charts, bottom navigation, empty states, pagination, copy button, chat)                             |

@@ -12,6 +12,7 @@ export * from "./components/card.js";
 export type { ChartItem, ChartProps, ChartSeries, ChartValue } from "./components/chart.js";
 export * from "./components/chart-color.js";
 export * from "./components/chart-list.js";
+export * from "./components/chat.js";
 export * from "./components/code.js";
 export * from "./components/column-chart.js";
 export * from "./components/copy-button.js";
