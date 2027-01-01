@@ -1,5 +1,5 @@
 import type { KlodsNode } from "klods-js";
-import { avatar, barList, button, chat, chatBubble, chatNote, cluster, link, p, typingDots } from "klods-js";
+import { avatar, barList, button, chat, chatBubble, chatNote, cluster, link, p, progress, typingDots } from "klods-js";
 
 import { example } from "../../example.js";
 
@@ -60,7 +60,7 @@ export const examples: KlodsNode[] = [
   example({
     title: "Chat — with other pieces in it",
     description:
-      'A bubble can hold any other klods pieces, like links, buttons or a chart. In a chat that changes while people are reading, put it in an element with `role="log"`, so screen readers say what\'s new.',
+      'A bubble can hold any other klods pieces, like links, buttons or a chart. With more than words in it, a bubble of yours gets a lighter color, so that everything in it is easy to see. In a chat that changes while people are reading, put it in an element with `role="log"`, so screen readers say what\'s new.',
     render: () =>
       chat([
         chatBubble({ you: true }, "Who ate all the cookies?"),
@@ -80,6 +80,10 @@ export const examples: KlodsNode[] = [
           ]),
         ]),
         chatBubble({ you: true }, ["Bake more. I have ", link({ href: "#" }, "a recipe"), "!"]),
+        chatBubble({ you: true }, [
+          p("3 out of the oven, 9 to go."),
+          progress({ value: 3, max: 12, "aria-label": "Cookies baked" }),
+        ]),
       ]),
   }),
 ];

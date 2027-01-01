@@ -52,6 +52,14 @@
   }
 
   .klods-chat__bubble {
+    // Colored and muted text is a little stronger than on the page, to stay
+    // readable on the bubble
+    --klods-color-muted: color-mix(in oklab, var(--klods-color-fg) 75%, var(--klods-color-bg));
+    --klods-color-success-text-mix: 60%;
+    --klods-color-warning-text-mix: 45%;
+    --klods-color-danger-text-mix: 70%;
+    --klods-color-info-text-mix: 70%;
+
     grid-row: 2;
     grid-column: 2;
     min-width: 0;
@@ -72,8 +80,17 @@
       margin: 0;
     }
 
-    > * + * {
+    // Room around blocks, but not between words and what's in line with them,
+    // like a badge
+    > :not(a, button, img, input, select, span) + *,
+    > * + :not(a, button, img, input, select, span) {
       margin-top: var(--klods-space-3);
+    }
+
+    // These are as wide as what they're in, and a bubble is only as wide as
+    // what's in it, so they'd have no width at all
+    &:has(.klods-bar, .klods-chart, .klods-progress) {
+      width: 100%;
     }
 
     // On paper too, as your own words could be white
@@ -111,15 +128,31 @@
     }
   }
 
-  .klods-chat__line--tinted .klods-chat__bubble {
+  // Other pieces are made for the color of the page, so they'd be hard to see
+  // on a strong color. Your words are on the color itself, but a bubble of
+  // yours with more than words in it gets a tint of it instead.
+  .klods-chat__line--tinted .klods-chat__bubble,
+  .klods-chat__line--you
+    .klods-chat__bubble:has(
+      code,
+      pre,
+      [class*="klods-"]:not(.klods-link, .klods-icon, .klods-sr-only, .klods-typing-dots, .klods-typing-dots__dot)
+    ) {
+    --klods-chat-tint: var(--klods-chat-you-bg);
+
     color: var(--klods-color-fg);
-    background: color-mix(in oklab, var(--klods-chart-color) 22%, var(--klods-color-bg));
+    background: color-mix(in oklab, var(--klods-chat-tint) 22%, var(--klods-color-bg));
   }
 
-  // The color of a link could be the same as the bubble's
+  .klods-chat__line.klods-chat__line--tinted .klods-chat__bubble {
+    --klods-chat-tint: var(--klods-chart-color);
+  }
+
+  // The color of a link could be the same as the bubble's. Only links in the
+  // text, as pieces that are links, like a button, have colors of their own.
   .klods-chat__line--you,
   .klods-chat__line--tinted {
-    .klods-chat__bubble a {
+    .klods-chat__bubble :is(.klods-link, a:not([class*="klods-"])) {
       color: inherit;
 
       &:focus-visible {
