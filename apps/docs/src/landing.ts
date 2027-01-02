@@ -1,5 +1,5 @@
-// The landing page at /klods/: what klods is, a live demo, and where it's
-// used, with links on to the docs and the vanilla HTML demo.
+// The landing page at /klods/: what klods is, a live demo, examples, charts,
+// and where it's used, with links on to the docs and the vanilla HTML demo.
 import type { KlodsNode } from "klods-js";
 import {
   a,
@@ -38,6 +38,7 @@ import {
 import hljs from "./hljs";
 import { codeHtml, DEMO_SOURCE, startBuilding } from "./landing-build.js";
 import { demoApp } from "./landing-demo/demo-app.js";
+import { charts, examples } from "./landing-examples.js";
 import { ghostLink, GITHUB, siteFooter, siteHeader, themeLink } from "./site-header.js";
 
 // ── The demo ────────────────────────────────────────────────────────────
@@ -212,6 +213,80 @@ const SITES = [
   { name: "How Old Am I?", url: "https://www.druewilding.com/howoldami/", text: "Work out your exact age" },
 ];
 
+// Real screenshots, in public/screenshots. `theme` is the picture's own, for
+// its edge. Graft is an app, so it has the top of its window too. dayglow,
+// Graft and Tuppence only have made-up people, plans and money in them: Graft's
+// and Tuppence's pictures are from their own sites, and dayglow's has the same
+// made-up data as its README.
+const SHOTS = [
+  {
+    name: "druewilding",
+    url: "https://www.druewilding.com/",
+    alt: "druewilding.com, with big black letters on a mint green gradient, and a blog post about building a planetarium",
+    theme: "light",
+    height: 910,
+  },
+  {
+    name: "dayglow",
+    url: "https://www.druewilding.com/dayglow/",
+    alt: "dayglow, in black and glowing pink, with a clock, the weather, a calendar, pull requests and a countdown to New Year",
+    theme: "dark",
+    height: 937,
+  },
+  {
+    name: "graft",
+    url: "https://www.druewilding.com/graft/",
+    bar: "Graft",
+    alt: "Graft, as an app in dark green, with a repository's branches drawn beside its commits",
+    theme: "dark",
+    height: 941,
+  },
+  {
+    name: "fancy-gradients",
+    url: "https://www.druewilding.com/fancy-gradients/",
+    alt: "Fancy Gradients, in white and purple, with a gradient that glows from pale yellow to pink",
+    theme: "light",
+    height: 910,
+  },
+  {
+    name: "tuppence",
+    url: "https://tuppence.druewilding.com/",
+    alt: "Tuppence on a phone, in cream and green, with a donut chart of the month's spending",
+    theme: "light",
+    phone: true,
+    width: 720,
+    height: 1480,
+  },
+  {
+    name: "knitthis",
+    url: "https://www.druewilding.com/knitthis/",
+    alt: "KnitThis on a phone, at step 7 of a crochet octopus, with a photo of where its eyes go",
+    theme: "light",
+    phone: true,
+    width: 720,
+    height: 1480,
+  },
+];
+
+function shots(): KlodsNode {
+  return div(
+    { class: "landing-shots" },
+    SHOTS.map(({ name, url, bar, alt, theme, phone, width = 1400, height }) =>
+      a(
+        {
+          href: url,
+          "data-theme": theme,
+          class: `landing-shot landing-shot--${name}${phone ? " landing-shot--phone" : ""}`,
+        },
+        [
+          bar ? span({ class: "landing-shot__bar", "aria-hidden": "true" }, span(bar)) : undefined,
+          img({ src: `./screenshots/${name}.webp`, alt, width, height, loading: "lazy" }),
+        ]
+      )
+    )
+  );
+}
+
 function usedIn(): KlodsNode {
   return section({ "aria-labelledby": "used-in", class: "landing-section" }, [
     stack({ gap: 7 }, [
@@ -219,6 +294,7 @@ function usedIn(): KlodsNode {
         h2({ id: "used-in" }, "Where klods is used"),
         lead("These sites and apps are built with klods. They look different, but they're made of the same bricks."),
       ]),
+      shots(),
       ul(
         { class: "klods-grid klods-grid--fit klods-grid--gap-5 landing-sites", role: "list" },
         SITES.map(({ name, url, text }) =>
@@ -292,7 +368,16 @@ function nextSteps(theme: string): KlodsNode {
 export function landing(theme = ""): KlodsNode {
   return page({ stickyHeader: true, class: "landing" }, [
     siteHeader({ root: "./", theme }),
-    content([hero(theme), features(), threeWays(), usedIn(), openSource(), nextSteps(theme)]),
+    content([
+      hero(theme),
+      features(),
+      examples(),
+      charts(theme),
+      threeWays(),
+      usedIn(),
+      openSource(),
+      nextSteps(theme),
+    ]),
     siteFooter(),
   ]);
 }
