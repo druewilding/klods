@@ -131,10 +131,10 @@ const SOLD = [
 ];
 
 export function charts(theme: string): KlodsNode {
-  return section({ "aria-labelledby": "charts", class: "landing-section" }, [
+  return section({ "aria-labelledby": "chart-examples", class: "landing-section" }, [
     stack({ gap: 7 }, [
       stack({ gap: 3 }, [
-        h2({ id: "charts" }, "Charts are bricks too"),
+        h2({ id: "chart-examples" }, "Charts are bricks too"),
         lead(
           "Here's a yarn shop's dashboard. There's no chart library: klods draws every chart itself, in the theme's colors. Point at one to see its numbers."
         ),

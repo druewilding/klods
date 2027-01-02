@@ -251,7 +251,7 @@ const SHOTS = [
   {
     name: "tuppence",
     url: "https://tuppence.druewilding.com/",
-    alt: "Tuppence on a phone, in cream and green, with a donut chart of the month's spending",
+    alt: "Tuppence on a phone, in cream and green, with a smiling coin on its way to payday",
     theme: "light",
     phone: true,
     width: 720,
