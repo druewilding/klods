@@ -6,9 +6,11 @@
   <img src="apps/docs/public/social.jpg" width="1200" alt="klods: build with bricks, beside a pile of screenshots of sites and apps made with it" />
 </a>
 
-`klods` (Danish for _brick_) is a component kit with two independent packages you can use
-separately or together.
+`klods` (Danish for _brick_) is a component kit: a stylesheet you can use on its own, and
+builders for TypeScript and Ruby that write the HTML for you.
 
+🧱 **[See what klods can do →](https://www.druewilding.com/klods/)**
+&nbsp;&nbsp;
 📖 **[Live docs →](https://www.druewilding.com/klods/docs/)**
 &nbsp;&nbsp;
 🎨 **[Vanilla HTML demo →](https://www.druewilding.com/klods/vanilla.html)**
@@ -18,11 +20,17 @@ separately or together.
 ### CDN — no build step
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/klods-css/dist/klods.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/klods-css@2/dist/klods.min.css" />
 ```
 
 Then drop in BEM classes — `klods-button--primary`, `klods-card`, `klods-table--striped`, … See
-the [vanilla demo](https://www.druewilding.com/klods/vanilla.html) for a full example.
+the [vanilla demo](https://www.druewilding.com/klods/vanilla.html) for a full example. `@2` brings in fixes and new features, but not breaking changes.
+
+The sidebar and menu on phones, and copy buttons, also need a small script:
+
+```html
+<script src="https://unpkg.com/klods-css@2/dist/klods.js"></script>
+```
 
 ### npm
 
@@ -59,6 +67,21 @@ p({ class: "klods-muted" }, ["Run ", code("npm i klods-js"), " to get started."]
 ul([li("Tiny"), li("Themeable"), li("SSR-ready")]);
 ```
 
+Charts are builders like any other:
+
+```ts
+import { columnChart } from "klods-js";
+
+columnChart({
+  label: "Books read each month",
+  items: [
+    { label: "Jan", value: 4, amount: "4 books" },
+    { label: "Feb", value: 2, amount: "2 books" },
+    { label: "Mar", value: 5, amount: "5 books" },
+  ],
+});
+```
+
 ### Ruby / Rails
 
 ```ruby
@@ -83,12 +106,23 @@ No imports, and no JavaScript to write. See the [klods-ruby repo](https://github
 
 ## Features
 
-- **No-JS path** — every layout and component works with plain HTML and one `<link>` tag.
+- **No build step** — most of klods works with plain HTML and one `<link>` tag. Pieces that open, close or switch, like modals, tabs, menus and toasts, need JavaScript, which the builders take care of.
 - **Typed builders** — `button({ variant: "primary" }, "Save")` generates the right markup automatically, with full TypeScript autocompletion.
+- **Charts** — bars, columns, lines, sparklines and donuts, in the theme's colors, with no chart library. See them in [the docs](https://www.druewilding.com/klods/docs/#bars).
 - **Themeable** — follows the visitor's light or dark setting out of the box, with four built-in themes to choose instead (`light`, `dark`, `playful`, `brutalist`); override anything with CSS custom properties.
 - **Any highlighter** — code colors work with highlight.js, Rouge (Jekyll), Pygments and Chroma (Hugo) out of the box.
 - **Cascade layers** — klods lives inside `@layer klods.*` so your own styles always win without needing `!important`.
 - **SSR-ready** — every builder has a `.toString()` that returns valid HTML, so it works in Node, Rails, or any server-side template.
+
+## Made with klods
+
+- [druewilding.com](https://www.druewilding.com/) — a blog and portfolio, in a new color every day
+- [Graft](https://www.druewilding.com/graft/) — a git client for macOS, Windows and Linux
+- [Tuppence](https://tuppence.druewilding.com/) — a money tracker, made with Rails and klods-ruby
+- [dayglow](https://www.druewilding.com/dayglow/) — a dashboard for a second screen
+- [KnitThis](https://www.druewilding.com/knitthis/) — knitting and crochet patterns, one step at a time
+
+There are more [on the landing page](https://www.druewilding.com/klods/#used-in).
 
 ## Packages
 
@@ -105,7 +139,7 @@ No imports, and no JavaScript to write. See the [klods-ruby repo](https://github
 npm install
 npm run dev      # docs site at http://localhost:5173
 npm run build    # builds CSS + TS packages, then docs with SSG pre-rendering
-npm test         # runs klods-js unit tests
+npm test         # unit tests for klods-js and the docs
 ```
 
 ### Testing
