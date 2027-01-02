@@ -2,7 +2,7 @@
 
 A phased plan for getting klods from "scaffold that works" to "stable v1 you can build real apps with". Each phase ships a meaningful, releasable improvement; phases roughly correspond to minor versions.
 
-**Now:** phases 0–5 and 9–12 are done. Everything up to phase 11 is released in [klods-css](https://www.npmjs.com/package/klods-css), [klods-js](https://www.npmjs.com/package/klods-js) and [klods-ruby](https://rubygems.org/gems/klods-ruby). See [Next up](#next-up) for what's planned.
+**Now:** phases 0–5 and 9–12 are done. All of it is released in [klods-css](https://www.npmjs.com/package/klods-css), [klods-js](https://www.npmjs.com/package/klods-js) and [klods-ruby](https://rubygems.org/gems/klods-ruby). See [Next up](#next-up) for what's planned.
 
 ## Phase 0 — v0 → v1.0 (done ✅)
 
@@ -114,8 +114,8 @@ A Ruby gem that provides the same builder API as `klods-js` — same component n
 
 All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript. Same three call shapes. Every builder returns a `Klods::Node`; in Rails the Railtie automatically makes all builders available in every ERB view and treats `Klods::Node` as HTML-safe with no extra work from the developer.
 
-1. ✅ All components ported: card, button, badge, alert, list, breadcrumbs, tabs, form (field/input/select/checkbox/radio/radio_group/switch_input), modal, tooltip, toast, avatar, nav, table, details, dl, code helpers, box, prose, layout (page/header/sidebar/content/footer/stack/cluster/row/grid/center/spread), utilities (push/fill), sidebar_toggle, toc, icons (all 19)
-2. ✅ RSpec coverage — 231 examples
+1. ✅ All components ported: card, button, badge, alert, list, breadcrumbs, tabs, form (field/input/select/checkbox/radio/radio_group/switch_input), modal, tooltip, toast, avatar, nav, table, details, dl, code helpers, box, prose, layout (page/header/sidebar/content/footer/stack/cluster/row/grid/center/spread), utilities (push/fill), sidebar_toggle, toc, icons
+2. ✅ RSpec coverage
 3. ✅ Railtie — prepends `RailsSafety` onto `Klods::Node` so `to_s` returns `html_safe`; includes `Klods::Builders` into `ActionView` so all builders are available in ERB with no imports
 4. ✅ StandardRB enforced in CI
 5. ✅ Release Please automation — `feat:`/`fix:` commits open a Release PR that publishes to RubyGems on merge
@@ -124,6 +124,7 @@ All builders use `camelCase` → `snake_case`, otherwise 1-to-1 with TypeScript.
 8. ✅ **SSR-friendly interactive components** — modal, tabs, tooltip, and toast all emit self-contained inline event handlers (`onclick`, `onmouseenter`, etc.) so they work without any client-side JS bundle. The JS is vanilla, minimal, and mirrors the klods-js behavior exactly.
 9. ✅ **Auto-generated Ruby tabs** — every component example in the klods docs site shows a Ruby pane auto-translated from the TypeScript source via `ruby-gen.ts`.
 10. ✅ **Opinionated self-wiring builders** — `modal_trigger`, `modal_dismiss`, `modal_close`, `toast_trigger`, `clear_toasts_trigger` wire their own event handlers automatically, so call sites need no `onclick` attributes.
+11. ✅ **Strict content security policies** — from klods-ruby 2.0.0, `Klods.inline_js = false` writes data attributes instead of inline event handlers, and a small script that comes with the gem listens for them.
 
 **Imperative helper functions intentionally omitted** (DOM APIs with no server-side equivalent): `toggleNav`, `toggleSidebar`, `openModal`, `closeModal`, `activateTab`, `showToast`, `clearToasts`. SSR-friendly alternatives are provided: `toast_trigger` / `clear_toasts_trigger` replace `showToast` / `clearToasts`; `modal_trigger` replaces the need to call `openModal` manually.
 
@@ -224,6 +225,8 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 13. ✅ **Copy button** — `copyButton`, which copies some text or something on the page, and says "Copied" for a moment. `klods.js` can do it too, for plain HTML.
 14. ✅ **Chat bubbles** — `chat`, `chatBubble` and `chatNote`, for showing a conversation, with names, pictures and colors to tell people apart, and `typingDots` for someone who's still typing.
 
+All of it is in klods-ruby too, since 1.13.0.
+
 ---
 
 ## Phase 10 — Docs site (done ✅)
@@ -236,9 +239,8 @@ KnitThis now uses klods' progress bar, button sizes and ghost danger button, and
 
 ## Next up
 
-1. **Phase 12 in Ruby** — builders for all of it in klods-ruby, so Tuppence can use them.
-2. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
-3. **Maybe later:**
+1. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+2. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
    - A flush ghost button, whose text lines up with the page's edge, for back links
