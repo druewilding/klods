@@ -21,8 +21,8 @@ export type ChartItem = {
 };
 
 export type ChartSeries = {
-  /** What it is. */
-  label: string;
+  /** What it is, for the legend above the chart. Without one, it isn't in the legend. */
+  label?: string;
   /** Its color (default: the next of the theme's seven, then `"rest"`). */
   color?: ChartColor;
 };
@@ -252,17 +252,13 @@ export function chartFrame(frame: Frame): KlodsNode {
     ]);
   });
 
+  const legend = series?.flatMap(({ label: name }, i) =>
+    name ? [el("li", [el("svg", { class: "klods-chart__key", "aria-hidden": "true" }, swatch(i)), name])] : []
+  );
+
   const ends = onlyEnds ? [items[0], items.length > 1 ? items[items.length - 1] : undefined] : [];
   return el("div", attrs, [
-    series
-      ? el(
-          "ul",
-          { class: "klods-chart__legend" },
-          series.map((one, i) =>
-            el("li", [el("svg", { class: "klods-chart__key", "aria-hidden": "true" }, swatch(i)), one.label])
-          )
-        )
-      : undefined,
+    legend?.length ? el("ul", { class: "klods-chart__legend" }, legend) : undefined,
     axis
       ? el("div", { class: "klods-chart__axis", "aria-hidden": "true" }, [
           // As wide as the longest amount, thanks to these, which aren't shown
