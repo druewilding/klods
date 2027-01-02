@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.1](https://github.com/druewilding/klods/compare/klods-css-v2.6.0...klods-css-v2.6.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* Improve the READMEs, and add a contributing guide ([#240](https://github.com/druewilding/klods/issues/240)) ([9650e4e](https://github.com/druewilding/klods/commit/9650e4ebda799e43884dec913824068e6460292d))
+
 ## [2.6.0](https://github.com/druewilding/klods/compare/klods-css-v2.5.0...klods-css-v2.6.0) (2027-01-01)
 
 
