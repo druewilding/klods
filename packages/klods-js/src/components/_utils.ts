@@ -1,14 +1,16 @@
 // Internal utilities shared across component builders. Not exported from the public API.
 
 // Converts a label string to a stable, URL-safe id segment.
-// "Email address" → "email-address", "First name" → "first-name"
-// Falls back to a djb2 hash when the label produces no alphanumeric slug
-// (e.g. empty string or all-symbol text), keeping IDs deterministic.
+// "Email address" → "email-address", "Ærø" → "ærø"
+// Keeps the letters of every language, which an id can have, so that labels
+// that only differ by those don't share one. Falls back to a djb2 hash when
+// there are no letters or numbers (e.g. empty string or all-symbol text),
+// keeping IDs deterministic.
 export function slugId(prefix: string, text: string): string {
   const safe = text ?? "";
   const slug = safe
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-|-$/g, "");
   if (slug) return `${prefix}-${slug}`;
   let h = 5381;

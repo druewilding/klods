@@ -24,6 +24,16 @@ describe("avatar", () => {
     expect(initials).toContain("AS");
   });
 
+  it("has an icon that fits its size, without a name", () => {
+    const widths = (["small", "medium", "large"] as const).map(
+      (size) =>
+        avatar({ size })
+          .toString()
+          .match(/<svg width="(\d+)"/)?.[1]
+    );
+    expect(widths).toEqual(["12", "20", "32"]);
+  });
+
   it("leaves initials and images as they were", () => {
     expect(avatar({ name: "Ari Smith" }).toString()).toBe(
       '<span class="klods-avatar klods-avatar--initials" role="img" aria-label="Ari Smith"><span aria-hidden="true">AS</span></span>'
