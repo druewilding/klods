@@ -133,51 +133,14 @@ There are more [on the landing page](https://www.druewilding.com/klods/#used-in)
 | [`klods-ruby`](https://github.com/druewilding/klods-ruby) | [![gem](https://img.shields.io/gem/v/klods-ruby)](https://rubygems.org/gems/klods-ruby)   | Ruby builder API — same components in Rails/ERB/HAML. |
 | [`apps/docs`](apps/docs)                                  |                                                                                           | Self-generating documentation site.                   |
 
-## Develop
+## Contributing
+
+Bug reports, ideas and pull requests are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to get set up, how klods is put together and how to run the tests, and the [roadmap](ROADMAP.md) has what's planned.
 
 ```sh
 npm install
-npm run dev      # docs site at http://localhost:5173
-npm run build    # builds CSS + TS packages, then docs with SSG pre-rendering
-npm test         # unit tests for klods-js and the docs
+npm run dev      # the docs at http://localhost:5173/docs/
 ```
-
-### Testing
-
-```sh
-# Accessibility audit — axe-core on every docs example, all 4 themes (~1 min)
-cd apps/docs && CI=true npm run test:a11y
-
-```
-
-> Use `CI=true` locally to force a fresh preview server instead of reusing any running dev server.
-
-### Visual regression tests
-
-These take a screenshot of every docs example and compare it with the saved one in `apps/docs/tests/visual/snapshots`. Text is drawn a little differently on each system, so the tests always run in Linux, in [Playwright's Docker image](https://playwright.dev/docs/docker). That way your computer and GitHub make exactly the same pixels, and the screenshots show what Linux readers see, fonts included. The image would draw most text in a Chinese font, so `tests/visual/fonts.conf` swaps in the Liberation fonts, as wide as Arial, Times and Courier.
-
-You need Docker. On a Mac, [OrbStack](https://orbstack.dev) is quick and light:
-
-```sh
-brew install --cask orbstack
-```
-
-Open OrbStack once to finish setting it up, then check it works with `docker run --rm hello-world`. Docker Desktop works too.
-
-Then build the docs, and run the tests:
-
-```sh
-npm run build
-cd apps/docs
-
-npm run test:visual:default  # only the default theme, which is quicker
-npm run test:visual          # everything, in all 4 themes
-npm run test:visual:update   # after a change you meant to make: save new screenshots
-```
-
-The first run downloads the image (about 2 GB). Its version always matches `@playwright/test`'s, so when Playwright is updated, the next run downloads the new one, and the screenshots may need saving again. When a test fails, `npx playwright show-report` shows each change, with the old and new screenshots side by side.
-
-Commit the new screenshots with your change. GitHub runs all of these tests on every pull request, and again on `main`.
 
 ## License
 

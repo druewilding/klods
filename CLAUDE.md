@@ -62,7 +62,7 @@ Never add CSS without a builder. Never add a builder without a docs example. The
 
 4. **Build and verify**: `npm run build` from the repo root — all three packages must succeed
 
-5. **Visual snapshots**: `npm run test:visual:update` in `apps/docs` saves the new example's screenshots. The visual tests run in Linux, in Playwright's Docker image, locally and on GitHub alike, so Docker must be running (see the README)
+5. **Visual snapshots**: `npm run test:visual:update` in `apps/docs` saves the new example's screenshots. The visual tests run in Linux, in Playwright's Docker image, locally and on GitHub alike, so Docker must be running (see CONTRIBUTING.md)
 
 ## CSS conventions
 
