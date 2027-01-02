@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { curve, ticksBetween } from "../src/components/chart.js";
-import { columnChart, lineChart, sparkline } from "../src/index.js";
+import { type ChartSeries, columnChart, lineChart, sparkline } from "../src/index.js";
 
 const items = (...values: Array<number | null>) => values.map((value, i) => ({ label: `L${i}`, value }));
 const all = (html: string, pattern: RegExp) => [...html.matchAll(pattern)].map((match) => match[1]!);
@@ -86,6 +86,23 @@ describe("columnChart", () => {
     expect(words(html)).toEqual(["May: In 4, Out 2", "Jun: In 3"]);
     expect(all(html, /klods-chart-color-(\w+)/g)).toEqual(["1", "rest", "1", "rest", "1"]);
     expect(html).toContain('<ul class="klods-chart__legend"><li><svg class="klods-chart__key"');
+  });
+
+  it("only has a legend for series with a label", () => {
+    const legend = (series: ChartSeries[]) =>
+      [columnChart, lineChart].map((chart) => {
+        const html = chart({ series, items: [{ label: "May", value: [4, 2] }] }).toString();
+        return [html.match(/<ul class="klods-chart__legend">.*?<\/ul>/)?.[0], words(html)[0]] as const;
+      });
+    for (const series of [[], [{ color: 2 }, { color: "rest" }], [{ label: "" }, {}]] as ChartSeries[][]) {
+      for (const shown of legend(series)) expect(shown).toEqual([undefined, "May: 4, 2"]);
+    }
+    for (const [list, said] of legend([{}, { label: "Out", color: "rest" }])) {
+      expect(list!.match(/<li>/g)).toHaveLength(1);
+      expect(list).toContain("klods-chart-color-rest");
+      expect(list).toContain("Out</li>");
+      expect(said).toBe("May: 4, Out 2");
+    }
   });
 
   it("lines up an item without all of its numbers", () => {
