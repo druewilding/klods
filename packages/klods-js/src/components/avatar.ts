@@ -44,7 +44,7 @@ export function avatar(props?: (AvatarProps & KlodsAttrs) | null): KlodsNode {
       .join("");
     content = el("span", { "aria-hidden": "true" }, initials);
   } else {
-    content = userIcon({ size: size === "small" ? "small" : "medium" });
+    content = userIcon({ size });
   }
 
   return el(
