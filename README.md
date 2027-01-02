@@ -28,28 +28,6 @@ the [vanilla demo](https://www.druewilding.com/klods/vanilla.html) for a full ex
 npm install klods-css klods-js
 ```
 
-### Ruby / Rails
-
-```ruby
-# Gemfile
-gem "klods-ruby"
-```
-
-```sh
-bundle install
-```
-
-The Railtie automatically makes all builders available in every ERB view:
-
-```erb
-<%= stack({ gap: 4 }, [
-  card([cardTitle("Hello"), cardBody("Built with klods-ruby.")]),
-  button({ variant: "primary" }, "Get started"),
-]) %>
-```
-
-No imports, no JavaScript required. See the [klods-ruby repo](https://github.com/druewilding/klods-ruby) for full docs.
-
 ```ts
 import "klods-css";
 import { card, cardBody, cardTitle, content, footer, header, page, sidebar } from "klods-js";
@@ -78,6 +56,28 @@ import { code, li, p, pre, ul } from "klods-js";
 p({ class: "klods-muted" }, ["Run ", code("npm i klods-js"), " to get started."]);
 ul([li("Tiny"), li("Themeable"), li("SSR-ready")]);
 ```
+
+### Ruby / Rails
+
+```ruby
+# Gemfile
+gem "klods-ruby"
+```
+
+```sh
+bundle install
+```
+
+The Railtie automatically makes all builders available in every ERB view:
+
+```erb
+<%= stack({ gap: 4 }, [
+  card([card_title("Hello"), card_body("Built with klods-ruby.")]),
+  button({ variant: "primary" }, "Get started"),
+]) %>
+```
+
+No imports, and no JavaScript to write. See the [klods-ruby repo](https://github.com/druewilding/klods-ruby) for full docs, including how to use it with a strict content security policy.
 
 ## Features
 
