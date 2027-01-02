@@ -2,7 +2,9 @@
 
 > Tiny, themeable pieces that snap together like lego.
 
-<img src="apps/docs/public/klods-icon.svg" width="24" height="24" alt="klods logo" />
+<a href="https://www.druewilding.com/klods/">
+  <img src="apps/docs/public/social.jpg" width="1200" alt="klods: build with bricks, beside a pile of screenshots of sites and apps made with it" />
+</a>
 
 `klods` (Danish for _brick_) is a component kit with two independent packages you can use
 separately or together.
