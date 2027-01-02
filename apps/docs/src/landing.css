@@ -480,6 +480,34 @@
   color: var(--klods-color-muted);
 }
 
+/* On a phone, rows of one list instead of a card each */
+@media (max-width: 48rem) {
+  .landing .landing-sites {
+    display: block;
+    border: 1px solid var(--klods-color-border);
+    border-radius: var(--klods-radius-lg);
+  }
+
+  .landing-sites li + li {
+    border-block-start: 1px solid var(--klods-color-border);
+  }
+
+  .landing-sites .landing-site {
+    display: block;
+    padding: var(--klods-space-3) var(--klods-space-4);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: var(--klods-font-size-sm);
+  }
+
+  .landing-site .klods-card__title {
+    margin: 0;
+    font-size: var(--klods-font-size-base);
+  }
+}
+
 /* ── Start building ───────────────────────────────────────────────────── */
 
 /* The same room above and below, even after the section rule above */
