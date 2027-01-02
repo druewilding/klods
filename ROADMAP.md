@@ -159,11 +159,13 @@ Both `klods-js` and `klods-ruby` needed a way to render a button-styled link. Th
 
 ## Phase 7 — Quality & longevity
 
-1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, open dialogs and the landing page's demo; 596 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs test the default theme only; pushes to main test all 4 themes. External images are stubbed so screenshots are fully deterministic.
+1. ✅ **Visual regression tests** — Playwright screenshots every docs example in every theme, plus open menus, open dialogs and the landing page's demo; 596 baseline PNGs. They run in Linux, in Playwright's Docker image, both locally (`npm run test:visual`) and on GitHub, so the snapshots match everywhere. PRs and pushes to main both test all 4 themes. External images are stubbed so screenshots are fully deterministic.
 2. ✅ **a11y audit** — axe-core (via `@axe-core/playwright`) on every docs example in all 4 themes, always runs on every PR/push (~1.1m with 4 parallel workers). Real violations fixed: semantic color contrast tokens (`--klods-color-success-fg`, `--klods-color-danger-fg`, `--klods-color-warning-fg`, `--klods-color-info-fg`) added across all themes; link `color` tied to `--klods-color-link` token so theme overrides take effect. High contrast (`forced-colors: active`) works too: switches, chosen options, active links and tabs, and icons drawn with a background use the system's colors, with visual tests.
 3. **Bundle-size budget** — fail CI if `klods-css` > 25 kB min or `klods-js` ESM > 15 kB min.
 4. **Type tests** — `tsd` or `expect-type` to verify the public API never silently changes.
-5. **Migration & contribution guides** in the repo. The landing page now invites contributions, so a `CONTRIBUTING.md` is the most useful of these.
+5. **Guides** in the repo:
+   - ✅ **Contributing** — `CONTRIBUTING.md`: reporting a bug, getting set up, adding a component, running the tests, and pull request titles.
+   - **Migration** — moving up to a new major version.
 
 ---
 
@@ -239,7 +241,7 @@ All of it is in klods-ruby too, since 1.13.0.
 
 ## Next up
 
-1. **Phase 6 and 7 leftovers** — a contribution guide, a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
+1. **Phase 6 and 7 leftovers** — a bundle-size budget, type tests, CDN docs and CodeSandbox templates.
 2. **Maybe later:**
    - Closable document tabs, like Graft's tab per repository
    - `shortcutLabel()`: ⌘ on a Mac, Ctrl elsewhere, next to `kbd`
@@ -265,7 +267,7 @@ All of it is in klods-ruby too, since 1.13.0.
 
 The lowest-risk, highest-leverage path from here:
 
-1. **Phase 7 leftovers (contribution guide, bundle budget, type tests)**, so each release stays honest.
+1. **Phase 7 leftovers (bundle budget, type tests)**, so each release stays honest.
 2. **Phase 6 leftovers** once the API has settled.
 3. **Stability sweep** — declare APIs, classes and tokens stable.
 
@@ -285,7 +287,7 @@ The lowest-risk, highest-leverage path from here:
 | 4c (button as link)     | ✅ done (CSS-only; documented `a.klods-button` pattern)                                                               |
 | 5 (theming)             | ✅ done (theme builder, scoped tokens, reduced motion, print, density)                                                |
 | 6                       | partial — rails-server-template, express-server-template and pre-rendered docs done; CDN docs and CodeSandbox to come |
-| 7                       | partial — visual regression (✅) and a11y audit (✅) done; bundle budget, type tests, guides still to do              |
+| 7                       | partial — visual regression, a11y audit and contribution guide done; bundle budget, type tests, migration to come     |
 | 8 (stability)           | ongoing                                                                                                               |
 | 9 (app pieces)          | ✅ done (spinner, menu, toolbar, input stack, status bar, icons)                                                      |
 | 10 (docs site)          | ✅ done (landing page, docs at /klods/docs/, shared header and footer)                                                |

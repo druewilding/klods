@@ -1,5 +1,9 @@
 # klods-js
 
+<a href="https://www.druewilding.com/klods/">
+  <img src="https://www.druewilding.com/klods/social.jpg" width="1200" alt="klods: build with bricks, beside a pile of screenshots of sites and apps made with it" />
+</a>
+
 Tiny, typed, lego-like builder API. Pairs with [`klods-css`](../klods-css).
 
 ```sh
@@ -41,7 +45,7 @@ import { code, em, h2, li, p, pre, strong, ul } from "klods-js";
 
 p({ class: "klods-muted" }, ["Run ", code("npm i klods-js"), " to get started."]);
 pre(code('<link rel="stylesheet" href="…" />'));
-ul([li([strong("Tiny"), " — under 10 KB gzipped"]), li([em("Themeable"), " out of the box"])]);
+ul([li([strong("Tiny"), " pieces"]), li([em("Themeable"), " out of the box"])]);
 ```
 
 Available shortcuts include `code`, `pre`, `p`, `span`, `div`, `strong`, `em`, `small`, `kbd`, `mark`, `sub`, `sup`, `time`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `h1`–`h6`, `article`, `figure`, `figcaption`, `blockquote`, `hr`, `br`, `img`, `video`, `audio`, `source`, `iframe`, `label`, `fieldset`, `legend`.
