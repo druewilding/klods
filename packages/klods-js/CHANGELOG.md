@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.1](https://github.com/druewilding/klods/compare/klods-js-v4.6.0...klods-js-v4.6.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* Keep every language's letters in ids, and fit the icon in large avatars ([#236](https://github.com/druewilding/klods/issues/236)) ([a831610](https://github.com/druewilding/klods/commit/a831610df2805864a832e5a5c2873bce051009a1))
+* Leave out the legend when no series has a label ([#235](https://github.com/druewilding/klods/issues/235)) ([3afd489](https://github.com/druewilding/klods/commit/3afd489a1358438048751005578e2214cbd782f3))
+
 ## [4.6.0](https://github.com/druewilding/klods/compare/klods-js-v4.5.0...klods-js-v4.6.0) (2027-01-01)
 
 
