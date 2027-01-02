@@ -23,7 +23,8 @@ export function themeFromUrl(): string {
   return THEMES.some((t) => t.id === theme) ? theme : "";
 }
 
-const withTheme = (href: string, theme = "") => (theme ? `${href}?theme=${theme}` : href);
+// The theme goes before the "#" of a link to a section
+const withTheme = (href: string, theme = "") => (theme ? href.replace(/(?=#|$)/, `?theme=${theme}`) : href);
 
 /**
  * A link to another page of the site that opens in the theme that's chosen.
