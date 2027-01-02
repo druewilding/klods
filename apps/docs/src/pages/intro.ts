@@ -71,7 +71,7 @@ export function renderIntroSection(): KlodsNode {
               code(
                 { class: "hljs language-xml" },
                 raw(
-                  hljs.highlight('<link rel="stylesheet" href="https://unpkg.com/klods-css/dist/klods.min.css">', {
+                  hljs.highlight('<link rel="stylesheet" href="https://unpkg.com/klods-css@2/dist/klods.min.css">', {
                     language: "xml",
                     ignoreIllegals: true,
                   }).value

@@ -5,7 +5,7 @@
  * and copy buttons, without requiring a build step or klods-js.
  *
  * Usage:
- *   <script src="https://unpkg.com/klods-css/dist/klods.js"></script>
+ *   <script src="https://unpkg.com/klods-css@2/dist/klods.js"></script>
  *
  * The helpers are exposed on `window.klods`:
  *   klods.toggleSidebar(buttonEl)
